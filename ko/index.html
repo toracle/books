@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>박정수의 책들</title>
+  <link rel="alternate" hreflang="en" href="../">
+  <link rel="alternate" hreflang="ko" href="./">
+  <link rel="alternate" hreflang="x-default" href="../">
+  <style>
+    :root {
+      --bg: #FAFAF8;
+      --fg: #2C3E50;
+      --muted: #6B7B8D;
+      --accent: #3A6EA5;
+      --card-bg: #FFFFFF;
+      --border: #E0E0E0;
+      --shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+                   "Noto Sans KR", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      background: #FFF;
+      font-size: 0.85rem;
+    }
+    .topbar a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .lang-switch span { color: #9CA3AF; }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      padding: 80px 0 48px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    header .subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .intro {
+      margin-bottom: 48px;
+      color: var(--fg);
+      font-size: 0.95rem;
+    }
+
+    .intro p + p {
+      margin-top: 12px;
+    }
+
+    .books {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 64px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px 28px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+
+    .card .subtitle-text {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--fg);
+      margin-bottom: 16px;
+    }
+
+    .card-links {
+      display: flex;
+      gap: 12px;
+    }
+
+    .card-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 5px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .card-links a:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .card-links a.secondary {
+      border-color: var(--border);
+      color: var(--muted);
+    }
+
+    .card-links a.secondary:hover {
+      background: var(--fg);
+      border-color: var(--fg);
+      color: #fff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 0 48px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      header { padding: 48px 0 32px; }
+      header h1 { font-size: 1.5rem; }
+      .card { padding: 20px; }
+      .card-links { flex-direction: column; }
+      .card-links a { justify-content: center; }
+      .topbar { padding: 10px 16px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="lang-switch">
+    <a href="../">English</a> · <span>KO</span>
+  </span>
+</div>
+
+<div class="container">
+  <header>
+    <h1>박정수의 책들</h1>
+    <div class="subtitle">학습, 성장, 문제 해결에 관한 오픈소스 워크숍 교재</div>
+  </header>
+
+  <section class="intro">
+    <p>
+      각 책은 독립적으로 읽을 수 있지만, 서로 연결된 주제를 다룹니다.
+      내면의 중심을 찾고, 문제를 깊이 들여다보며, 지혜롭게 배우는 것 — 세 가지 여정이 하나의 큰 그림을 이룹니다.
+    </p>
+  </section>
+
+  <section class="books">
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-tag">워크숍</span>
+      </div>
+      <h2>Centering: 내가 나로 건강하게 존재하기</h2>
+      <div class="subtitle-text">프로그래머와 사회 초년생을 위한 내면의 중심 이야기</div>
+      <p>
+        DBT와 Viktor Frankl의 실존주의 심리학을 바탕으로, 무조건적 자기가치를 발견하는 5회 세션.
+        성과나 타인의 인정 없이도 이미 충분한 자신을 발견하는 여정.
+      </p>
+      <div class="card-links">
+        <a href="https://toracle.github.io/centering-book/ko/">읽기</a>
+        <a href="https://github.com/toracle/centering-book" class="secondary">GitHub</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-tag">워크숍</span>
+      </div>
+      <h2>문제를 보는 눈</h2>
+      <div class="subtitle-text">Problem Space / Solution Space 훈련 워크샵</div>
+      <p>
+        풀스택 엔지니어 3–4년차를 위한 8강 워크샵.
+        요구사항이 들어오는 순간 Solution Space로 넘어가는 습관을 인식하고,
+        Problem Space를 깊이 탐색하는 근력을 키웁니다.
+      </p>
+      <div class="card-links">
+        <a href="https://toracle.github.io/problem-solver/ko/">읽기</a>
+        <a href="https://github.com/toracle/problem-solver" class="secondary">GitHub</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-tag">이야기</span>
+      </div>
+      <h2>현자 세이지의 비법</h2>
+      <div class="subtitle-text">한 구도자의 지혜를 얻기 위한 학습 여정</div>
+      <p>
+        배우는 법을 배우고 싶었던 젊은 학자 세이지의 이야기.
+        스무 개의 에피소드를 통해 메타인지, 기억, 동기, 협업, 성찰의 원리를 탐구합니다.
+      </p>
+      <div class="card-links">
+        <a href="https://toracle.github.io/sage-the-learner/ko/">읽기</a>
+        <a href="https://github.com/toracle/sage-the-learner" class="secondary">GitHub</a>
+      </div>
+    </div>
+
+  </section>
+
+  <footer>
+    <a href="https://github.com/toracle/books">GitHub</a>
+    &nbsp;&middot;&nbsp;
+    CC BY-SA 4.0
+  </footer>
+</div>
+
+</body>
+</html>
