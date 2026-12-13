@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Boring Stories About AX · Essays 16–17 · Learning at work and improving tools and systems">
+  <title>Chapter 4. Learning at work and improving tools and systems · Boring Stories About AX</title>
+  <link rel="canonical" href="https://toracle.github.io/books/boring-ax/part-4/">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/boring-ax/part-4/">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/boring-ax/part-4/">
+  <link rel="stylesheet" href="../../ko/unfolding-of-remuda/series.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Book navigation">
+    <a href="../../">Books</a>
+    <a href="../">Series contents</a>
+    <a href="../../ko/boring-ax/part-4/" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+
+  <main class="container">
+    <header class="series-heading">
+      <a class="series-name" href="../">Boring Stories About AX</a>
+      <h1>Chapter 4. Learning at work and improving tools and systems</h1>
+      <p class="byline">Jeongsoo Park</p>
+    </header>
+
+    <nav class="part-toc" aria-labelledby="essay-list">
+      <h2 id="essay-list">In this chapter</h2>
+      <ol start="16">
+        <li><a href="#essay-16">Work by Day, Read by Night? Work and Read, Day and Night</a></li>
+        <li><a href="#essay-17">Everyone Should Be a Life Hacker</a></li>
+      </ol>
+    </nav>
+
+    <article>
+      <section class="episode" id="essay-16" aria-labelledby="essay-16-title">
+        <h2 id="essay-16-title">16. Work by Day, Read by Night? Work and Read, Day and Night</h2>
+        <p class="deck"><em>Learning in small pieces while doing the work</em></p>
+        <p class="byline"><time datetime="2026-12-11">2026-12-11</time></p>
+        <p>There is an old saying: “Plow by day, read by night” (晝耕夜讀). You work the field by day and read at night.</p>
+        <p>For a long time it brought one scene to mind. A poor scholar farms during the day to make a living. At night he lights a lamp and studies. He studies hard, passes the civil service examination, and eventually leaves farming to take up a government post. The saying can mean more than this one story. That was how I understood it.</p>
+        <p>In the scene, the day’s work supports the scholar’s present life, and the night’s study gives him a way out of it. Plowing and reading seem to belong to different worlds.</p>
+        <p>Recently I realized I live a little like that, with a difference. I work and study during the day. I do both at night too. Perhaps I should say <strong>“Plow and read by day, plow and read by night” (晝耕讀夜耕讀).</strong></p>
+        <p>There is a more important difference. My study is tied to the work I am doing now. The work gives me things to study, and the study helps me do the work.</p>
+        <h3>Small questions that come up at work</h3>
+        <p>When I encounter a new concept, I try to find out at least a little about it. I do not set aside much time every time. I may spend five minutes looking it up.</p>
+        <p>What is it? Why did someone come up with it? What problem was it meant to solve? How is it different from other ideas?</p>
+        <p>Even that little effort makes something entirely unfamiliar a bit more familiar.</p>
+        <p>I think of this as learning in small pieces. I do not attempt to master a whole field at once. I look into what makes me curious now. I go back to the rest of my work. If I encounter a similar problem later, I look into it a little further. The pieces accumulate.</p>
+        <p>There is more to this than finding a use for spare minutes. <strong>I am trying to catch a question when it arises in the work.</strong></p>
+        <h3>Work keeps giving me things to learn</h3>
+        <p>When I get into a piece of work, things I do not know keep turning up. A new technology makes me wonder what is going on inside it. A problem makes me want to know why it happened. When I encounter someone’s new method, I want to understand what makes it work. The work gives me things to learn.</p>
+        <p>Starting with a list of topics and working through them in order also has a place. A question that comes up during the work has a different kind of force because I already know why I need the answer.</p>
+        <p>I can imagine what understanding the concept might change for me right now. Even a little study gives me a more concrete understanding than I had before. If I read the same material without a reason to use it, it might leave little impression.</p>
+        <h3>Something I learned months ago connects to a new problem</h3>
+        <p>I had this experience recently with security. I had been thinking about a number of issues, especially the use of long-lived secrets such as API keys.</p>
+        <p>That was when I came across Workload Identity Federation (WIF). It lets a workload use an identity verified elsewhere to access another system. I was interested in how it could reduce dependence on long-lived secret keys.</p>
+        <p>I looked into it a little at a time and tried an actual integration. We were using resources from another service, so I implemented the consuming side of WIF.</p>
+        <p>A few months went by.</p>
+        <p>Then a question came up in a meeting. Could we offer customers who use our service a way to authenticate other than with an API key?</p>
+        <p>That connected with what I had learned months earlier. This time we were on the other side. We needed to implement the provider side that accepts identity information from outside.</p>
+        <p>Because I had learned something about it while implementing the consuming side, the new problem was much easier to understand. I was fitting together the other half of a structure I had originally understood only halfway. If I had never looked into it before, knowing where to start would have been much harder.</p>
+        <p>I had not studied it because I expected this request to turn up months later. I had a need and a question at the time. I followed them, learned a little at a time, and put the idea into practice. Later that experience connected to a new situation.</p>
+        <figure style="--figure-width: 704px">
+          <a href="../assets/ax-16.svg"><img src="../assets/ax-16.svg" alt="Small pieces of learning connect to the other side of a problem months later" width="704" height="242" loading="lazy" decoding="async"></a>
+          <figcaption><em>Implementing the consuming side of WIF gave me a foothold for understanding how to offer authentication to customers later.</em></figcaption>
+        </figure>
+        <h3>The connection comes later</h3>
+        <p>This happens more often than we might think. We learn a little about something without making full use of it right away. Time passes and another problem comes along.</p>
+        <p>The earlier idea comes back. “Oh, that’s what I was looking at then.”</p>
+        <p>Experiences that seemed unrelated connect. It brings me back to Hofstadter’s account of analogy. We compare the new situation with an experience we had before and see a structure the two share.</p>
+        <p>As these bits of learning accumulate, we gain more than knowledge. <strong>We have a wider range of experiences we can connect to a new problem.</strong></p>
+        <p>Some fields take deep, systematic study. Learning in small pieces cannot replace it. It can show us where we need to study more deeply. When we do, the concepts we have come across a little at a time help us understand what we are reading.</p>
+        <h3>Sharpening the axe when there is work to do</h3>
+        <p>I think of the fable of a young man felling trees and an older man sharpening his axe. The young man keeps cutting. The experienced man stops to sharpen his axe and goes back to cutting. While sharpening, he fells no trees, but a keen edge makes the rest of his work easier. The story is widely told, with details that vary.</p>
+        <p>I see a connection with work and study. We feel too busy to study and may keep doing the same work inefficiently because we never learn. We feel we have no time to learn a tool and may keep making the work harder than it has to be.</p>
+        <p>We can keep working and make very small openings for learning without setting the whole job aside.</p>
+        <p>Take five minutes to look up an idea. Try putting a repetitive task into a simple script. Learn one new feature of a tool you already use. Then go back to the work.</p>
+        <h3>Plow and read, day and night</h3>
+        <p>That is why I like saying “plow and read, day and night.” I work and study in the day. I work and study at night.</p>
+        <p>The point is how the activities relate, whatever hours we keep. Working and learning can belong together. Work gives me reasons to study and questions to follow. Study gives me a capacity to do the work better and lets me see what else might be possible. Each advances the other.</p>
+        <p>We often think we study now for a better future. We can also study now to give more care to the work we already do. That little bit of learning can go on to change what is possible in the future.</p>
+        <p><strong>Learn as you work, then use what you learn to change the work itself.</strong> I want to keep that cycle going.</p>
+        <p class="byline"><a href="../../ko/boring-ax/part-4/#essay-16" lang="ko" hreflang="ko">한국어판</a> · <a href="https://wiki.wooridle.net/%EC%A0%95%EC%88%98/%EC%9E%AC%EB%AF%B8%EC%97%86%EB%8A%94%20AX%20%EC%9D%B4%EC%95%BC%EA%B8%B0/16" hreflang="ko">Korean wiki original</a></p>
+      </section>
+
+      <section class="episode" id="essay-17" aria-labelledby="essay-17-title">
+        <h2 id="essay-17-title">17. Everyone Should Be a Life Hacker</h2>
+        <p class="deck"><em>Getting everything we can out of what we have and improving our own tools and systems</em></p>
+        <p class="byline"><time datetime="2026-12-11">2026-12-11</time></p>
+        <p>When I start using a new tool, I tend to explore every corner. I check what features it has, what a menu does, and what happens when I press a button.</p>
+        <p>I do something similar in a new place. Once I set foot inside it, I pay attention to what is there. I do not go around investigating everything in the world. Once something becomes part of my life or work, though, I want to understand what I might do with it.</p>
+        <p>Surely this tool can do more than this. What is this feature for? What if I use it this way? That is how I explore what I already use.</p>
+        <h3>Taking what I have as far as it will go</h3>
+        <p>My main motivation is hardly to learn tools faster than everyone else. Once I start using a tool, I want to see what I can get out of it. It feels a shame to leave a feature unexplored, so I try features one at a time and put them to use. Before long I find myself using the tool a little more deeply than most people.</p>
+        <p>Something interesting happens. The more deeply I use a tool, the more often I run up against its limits. Something that barely inconveniences another person may become a serious problem for me. Combining features, using them heavily, and using the tool in unexpected ways eventually brings me to a limit.</p>
+        <p>I can put up with inconvenience for quite a long time. Still, if I use a tool to its limits, eventually I reach a point where carrying on is too difficult. That is when I fix something or make something new.</p>
+        <h3>It started in Emacs</h3>
+        <p>Remuda began that way. Emacs was my main development tool for years. Once I started using Claude Code, I began spending less and less time in Emacs.</p>
+        <p>I was reluctant to give up Emacs, so I wondered whether I could use Claude Code from inside it.</p>
+        <p>Someone had already written a mode for it. It worked fairly well, but there were things I wanted from it. I could run several sessions, but there was no panel where I could see them all at a glance.</p>
+        <p>So I built one. I was pleased with it. As I used it, other features gradually became necessary.</p>
+        <p>Eventually I hit a fundamental limit. With several Claude Code sessions running inside Emacs, it could no longer keep up with the pseudoterminal output. Output and buffers backed up, and Emacs would stop responding. When that happened, all the sessions running in Emacs were affected at once. I ran into it every few weeks.</p>
+        <p>I put up with it at first. Over time it became too difficult to keep going that way. I realized I needed a fundamentally different approach.</p>
+        <h3>Maybe I could build this fairly quickly</h3>
+        <p>At the same time I thought, “Couldn’t I build this fairly quickly?”</p>
+        <p>It is a great deal of work once you start. Building the details, accommodating exceptions, and getting everything to work reliably take real effort. The underlying structure can be simpler than it looks.</p>
+        <p>I looked at what I actually used in Emacs and found it was only a part of what Emacs could do. Could I build just that part and bring over the features and ideas I already had? Looked at that way, the job no longer felt impossibly vague.</p>
+        <p>I could not have seen it this way from the beginning. I could make that judgment because I had already built other tools.</p>
+        <p>You try making something and find it was easier than you thought. Next time you try something a little bigger. In the process you begin to see what the essential parts of a system actually are.</p>
+        <p>Eventually, something that once felt out of reach starts to look like a project you could take on.</p>
+        <p><strong>Having built something expands what we think we can build next.</strong> It feeds itself. I think I can build because I have built before, and because I think I can, I try building again.</p>
+        <figure style="--figure-width: 720px">
+          <a href="../assets/ax-17.svg"><img src="../assets/ax-17.svg" alt="Using tools deeply and building small things expands what we can do" width="720" height="226" loading="lazy" decoding="async"></a>
+          <figcaption><em>As in the case of Remuda, building something small to get past a limit we found in use can widen what we think we can build next.</em></figcaption>
+        </figure>
+        <h3>From using tools to making them</h3>
+        <p>We usually distinguish people who use tools from people who make them. Developers make software. Users use it.</p>
+        <p>I wonder whether the line has to be so sharp. While using a tool we find awkward parts, missing features, and repetitive work. Could we change something ourselves?</p>
+        <p>We need not become professional developers. We can automate a repetitive task with a small script, change a setting to make a tool more convenient, or write a small program if we need one.</p>
+        <p>The same is true of physical work. A little woodworking, repair, or practice with tools lets us change our surroundings bit by bit. Work that requires specialist knowledge or a qualification for safety still calls for it. Many things are within our reach.</p>
+        <p>Anyone can benefit from the ability to improve a little of their own work and life. I think of this as the attitude of a life hacker.</p>
+        <h3>What comes before technical skill</h3>
+        <p>There is more to it than acquiring a skill.</p>
+        <p>Some people keep using a tool even when it is awkward.</p>
+        <p>“That’s just the way it is,” they think.</p>
+        <p>Other people see a possibility in the same situation.</p>
+        <p>“Could I fix this a bit?”</p>
+        <p>The difference may go beyond whether they can program. It lies in whether they can see their tools and systems as things they can change.</p>
+        <p>I think of that as a kind of discernment: seeing that something we have been given can be changed when there is a reason to change it.</p>
+        <p>The experience of building something small develops that eye further. A job that looked difficult can turn out to be fairly simple once we try. As experiences like that accumulate, we begin to see more things we might be able to change.</p>
+        <h3>Sharpening the axe when there is work to do</h3>
+        <p>I think of the fable of the young man felling trees and the older man sharpening his axe. The young man never stops cutting. The experienced man sharpens his axe partway through. He cuts nothing in those minutes, but a keen edge makes the work easier afterward.</p>
+        <p>I think it applies to improving tools and systems. We say things like:</p>
+        <p>“I’m too busy. I’ll improve it later.” “I’ll automate it after I get this job done.” “I’ll fix the tool when I have time.”</p>
+        <p>That time may never come if the tools and systems we leave as they are keep us busy. It matters to make a little time to sharpen our tools while we are busy.</p>
+        <p>We can change something small without halting work to start a big improvement project. Cut a little repetition, change an awkward setting, or learn one feature. Take the small improvement into the work we are doing now.</p>
+        <h3>Bringing the future into the present</h3>
+        <p>A phrase came to mind: “Bring the future into the present.”</p>
+        <p>When we see a need to improve something, we tend to postpone it. What if we did a very small part of it now? It need not be complete. Improving one part is enough to begin. The change may look insignificant today and still alter what we experience in the future.</p>
+        <p>Suppose we save five minutes a day on a task. It saves five minutes today, tomorrow, the day after, and next week. There may be a more important effect.</p>
+        <p>If we learn a skill while automating the task, we may be able to automate a more complicated job next time. Small improvements do more than reduce a present cost.</p>
+        <p><strong>They can change the range of things we will be able to do and the rate at which we grow.</strong></p>
+        <h3>Everyone needs to be a worker and a builder</h3>
+        <p>I think everyone in the age of AI needs to be a worker and a builder to some degree. We do the work assigned to us and also improve the tools and methods we use to do it.</p>
+        <p>Office workers can automate parts of their own work. People working on the ground can improve their tools and procedures. Managers can change how people work together. This goes beyond professional software development. It starts with seeing the systems we use as amenable to change.</p>
+        <p>AI can expand these possibilities substantially. We can try things with its help that once required learning to program first. It costs less to understand an unfamiliar technology, make a small program, or experiment with a different method.</p>
+        <p>AI itself will not make a life hacker out of us. We need to notice what we could change and be willing to try changing it.</p>
+        <h3>Bringing oneself and things to fulfillment</h3>
+        <p>I come back to the idea of bringing oneself and things to fulfillment (成己成物). Shaping oneself is connected to shaping the world one lives in.</p>
+        <p>We learn new skills while improving a tool. Those skills let us see possibilities for improvement that were invisible to us before. Putting them into practice changes the system we use, and the changed system changes how we work. Our growth and the improvement of our surroundings advance each other.</p>
+        <p>I think this is a defining feature of a life hacker. Getting assigned work done efficiently is only part of it. A life hacker keeps making their work and life a little better.</p>
+        <p><strong>Someone who makes full use of the present and changes it a little at a time. Someone whose small changes build up and alter what will be possible in the future.</strong> I hope more people can become life hackers of that kind in the age of AI.</p>
+        <p class="byline"><a href="../../ko/boring-ax/part-4/#essay-17" lang="ko" hreflang="ko">한국어판</a> · <a href="https://wiki.wooridle.net/%EC%A0%95%EC%88%98/%EC%9E%AC%EB%AF%B8%EC%97%86%EB%8A%94%20AX%20%EC%9D%B4%EC%95%BC%EA%B8%B0/17" hreflang="ko">Korean wiki original</a></p>
+      </section>
+    </article>
+
+    <footer>
+      <nav class="part-navigation" aria-label="Previous and next chapters">
+        <a rel="prev" href="../part-3/">← Chapter 3. Expertise and organizational learning</a>
+        <a rel="next" href="../part-5/">Chapter 5. From relationships to systems change →</a>
+      </nav>
+      <p><a href="../">Series contents</a></p>
+    </footer>
+  </main>
+</body>
+</html>
