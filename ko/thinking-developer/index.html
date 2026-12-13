@@ -10,6 +10,7 @@
   <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/">
   <link rel="alternate" hreflang="x-default" href="https://toracle.github.io/books/thinking-developer/">
   <link rel="stylesheet" href="../../thinking-developer/book.css">
+  <script src="../../thinking-developer/pattern-map.js" defer></script>
 </head>
 <body>
   <nav class="topbar" aria-label="책 목록">
@@ -35,6 +36,37 @@
       </ol>
       <p><a href="#inventory">패턴 목록</a></p>
     </nav>
+
+    <section class="pattern-map" id="pattern-map" aria-labelledby="map-heading" hidden>
+      <h2 id="map-heading">패턴 관계 지도</h2>
+      <p>패턴 하나를 골라 어떤 실천과 맞물리는지 살펴보세요. 지도에서 이름을 누르면 해당 설명으로 이동합니다.</p>
+      <div class="map-control">
+        <label for="map-focus">중심 패턴</label>
+        <select id="map-focus">
+          <option value="">작은 실험과 피드백</option>
+        </select>
+      </div>
+      <div class="map-graph">
+        <svg class="map-edges" aria-hidden="true" focusable="false">
+          <defs>
+            <marker id="map-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+              <path d="M0 0L6 3L0 6Z"/>
+            </marker>
+          </defs>
+          <g class="map-lines"/>
+        </svg>
+        <div class="map-nodes"></div>
+      </div>
+      <p class="map-example">작은 실험은 확인할 것을 좁혀 주고, 촘촘한 피드백 루프는 바로 결과를 보여 줍니다. 실험이 실패해도 초록색 피난처가 있으면 작동하던 상태로 돌아와 다시 시도할 수 있습니다.</p>
+      <ul class="map-legend" role="list">
+        <li><span class="map-line-key" aria-hidden="true"></span>서로 참조</li>
+        <li><span class="map-line-key map-line-key--arrow" aria-hidden="true"></span>화살표 방향으로 참조</li>
+      </ul>
+      <details class="map-references">
+        <summary>연결 목록</summary>
+        <ul></ul>
+      </details>
+    </section>
 
     <section aria-labelledby="narrative">
       <h2 id="narrative">성장의 서사</h2>

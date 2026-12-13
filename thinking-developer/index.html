@@ -10,6 +10,7 @@
   <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/">
   <link rel="alternate" hreflang="x-default" href="https://toracle.github.io/books/thinking-developer/">
   <link rel="stylesheet" href="./book.css">
+  <script src="./pattern-map.js" defer></script>
 </head>
 <body>
   <nav class="topbar" aria-label="Books">
@@ -35,6 +36,37 @@
       </ol>
       <p><a href="#inventory">Pattern Inventory</a></p>
     </nav>
+
+    <section class="pattern-map" id="pattern-map" aria-labelledby="map-heading" hidden>
+      <h2 id="map-heading">Pattern Relationship Map</h2>
+      <p>Choose a pattern to see the practices it connects with. Select any name in the map to read its description.</p>
+      <div class="map-control">
+        <label for="map-focus">Focus pattern</label>
+        <select id="map-focus">
+          <option value="">Small experiments and feedback</option>
+        </select>
+      </div>
+      <div class="map-graph">
+        <svg class="map-edges" aria-hidden="true" focusable="false">
+          <defs>
+            <marker id="map-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+              <path d="M0 0L6 3L0 6Z"/>
+            </marker>
+          </defs>
+          <g class="map-lines"/>
+        </svg>
+        <div class="map-nodes"></div>
+      </div>
+      <p class="map-example">A tiny experiment narrows what you need to check, and a tight feedback loop shows the result quickly. If the experiment fails, the green refuge gives you a working state to return to before you try again.</p>
+      <ul class="map-legend" role="list">
+        <li><span class="map-line-key" aria-hidden="true"></span>Both patterns refer to each other</li>
+        <li><span class="map-line-key map-line-key--arrow" aria-hidden="true"></span>Reference in the direction of the arrow</li>
+      </ul>
+      <details class="map-references">
+        <summary>List of connections</summary>
+        <ul></ul>
+      </details>
+    </section>
 
     <section aria-labelledby="narrative">
       <h2 id="narrative">The Story of Growth</h2>
