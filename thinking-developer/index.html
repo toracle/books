@@ -38,14 +38,17 @@
     </nav>
 
     <section class="pattern-map" id="pattern-map" aria-labelledby="map-heading" hidden>
-      <h2 id="map-heading">Pattern Relationship Map</h2>
-      <p>Choose a pattern to see the practices it connects with. Select any name in the map to read its description.</p>
-      <div class="map-control">
-        <label for="map-focus">Focus pattern</label>
-        <select id="map-focus">
-          <option value="">Small experiments and feedback</option>
-        </select>
-      </div>
+      <h2 id="map-heading">Pattern Atlas</h2>
+      <nav class="map-breadcrumbs" aria-label="Pattern Atlas" hidden></nav>
+      <div class="map-context" hidden></div>
+      <p class="map-intro">Select an area to explore its patterns, or select a line to see the pattern pairs connecting two areas. Thicker lines mean more pairs.</p>
+      <template class="map-copy"
+        data-all="Atlas" data-read="Read entry" data-chapter="Read this chapter"
+        data-area-intro="Choose a pattern to see its immediate connections or read its entry. Unfold the links below the map to cross into another area." data-pattern-intro="These patterns connect directly to this one."
+        data-patterns="patterns" data-pairs="connections"
+        data-area-pairs="Connections between areas" data-pattern-pairs="Connections between patterns"
+        data-area-link="Open area map"></template>
+
       <div class="map-graph">
         <svg class="map-edges" aria-hidden="true" focusable="false">
           <defs>
@@ -57,15 +60,36 @@
         </svg>
         <div class="map-nodes"></div>
       </div>
-      <p class="map-example">A tiny experiment narrows what you need to check, and a tight feedback loop shows the result quickly. If the experiment fails, the green refuge gives you a working state to return to before you try again.</p>
       <ul class="map-legend" role="list">
         <li><span class="map-line-key" aria-hidden="true"></span>Both patterns refer to each other</li>
         <li><span class="map-line-key map-line-key--arrow" aria-hidden="true"></span>Reference in the direction of the arrow</li>
       </ul>
       <details class="map-references">
-        <summary>List of connections</summary>
+        <summary>Connections between areas</summary>
         <ul></ul>
       </details>
+      <section class="map-bridges" aria-labelledby="map-bridges-heading" hidden>
+        <h3 id="map-bridges-heading">Cross into another area</h3>
+        <div></div>
+      </section>
+      <section class="map-trails" aria-labelledby="map-trails-heading">
+        <h3 id="map-trails-heading">Where the areas meet</h3>
+        <article>
+          <h4>From observation to shared investigation</h4>
+          <p>The Present Moment asks you to notice what the system is actually doing. Detective Work uses those observations as evidence to narrow down a hypothesis.</p>
+          <p><a href="?map=present-moment#pattern-map">The Present Moment</a> <span aria-hidden="true">↔</span> <a href="?map=detective-work#pattern-map">Detective Work</a></p>
+        </article>
+        <article>
+          <h4>From language to structure</h4>
+          <p>A Living Vocabulary asks you to revise the words in the code as your understanding changes. These revisions are part of Organic Growth, the practice of refining a working whole a little at a time.</p>
+          <p><a href="?map=living-vocabulary#pattern-map">A Living Vocabulary</a> <span aria-hidden="true">↔</span> <a href="?map=organic-growth#pattern-map">Organic Growth</a></p>
+        </article>
+        <article>
+          <h4>Grow the whole through small runs</h4>
+          <p>A Tight Feedback Loop gives you quick results for each change. That makes it easier to Design Through Tests and discover an interface by trying it out repeatedly.</p>
+          <p><a href="?map=tight-loop#pattern-map">A Tight Feedback Loop</a> <span aria-hidden="true">↔</span> <a href="?map=design-through-test#pattern-map">Design Through Tests</a></p>
+        </article>
+      </section>
     </section>
 
     <section aria-labelledby="narrative">

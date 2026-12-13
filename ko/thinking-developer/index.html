@@ -38,14 +38,17 @@
     </nav>
 
     <section class="pattern-map" id="pattern-map" aria-labelledby="map-heading" hidden>
-      <h2 id="map-heading">패턴 관계 지도</h2>
-      <p>패턴 하나를 골라 어떤 실천과 맞물리는지 살펴보세요. 지도에서 이름을 누르면 해당 설명으로 이동합니다.</p>
-      <div class="map-control">
-        <label for="map-focus">중심 패턴</label>
-        <select id="map-focus">
-          <option value="">작은 실험과 피드백</option>
-        </select>
-      </div>
+      <h2 id="map-heading">패턴 지도</h2>
+      <nav class="map-breadcrumbs" aria-label="패턴 지도" hidden></nav>
+      <div class="map-context" hidden></div>
+      <p class="map-intro">영역 이름을 누르면 그 안의 패턴을, 영역 사이의 선을 누르면 두 영역을 잇는 패턴 쌍을 볼 수 있습니다. 연결된 쌍이 많을수록 선이 굵어집니다.</p>
+      <template class="map-copy"
+        data-all="전체 지도" data-read="본문" data-chapter="이 장 읽기"
+        data-area-intro="패턴을 고르면 가까운 연결과 본문을 볼 수 있습니다. 영역을 건너는 연결은 지도 아래에서 펼쳐 볼 수 있습니다." data-pattern-intro="이 패턴과 직접 이어진 패턴들입니다."
+        data-patterns="패턴" data-pairs="연결"
+        data-area-pairs="영역 간 연결 목록" data-pattern-pairs="패턴 간 연결 목록"
+        data-area-link="영역 지도 열기"></template>
+
       <div class="map-graph">
         <svg class="map-edges" aria-hidden="true" focusable="false">
           <defs>
@@ -57,15 +60,36 @@
         </svg>
         <div class="map-nodes"></div>
       </div>
-      <p class="map-example">작은 실험은 확인할 것을 좁혀 주고, 촘촘한 피드백 루프는 바로 결과를 보여 줍니다. 실험이 실패해도 초록색 피난처가 있으면 작동하던 상태로 돌아와 다시 시도할 수 있습니다.</p>
       <ul class="map-legend" role="list">
         <li><span class="map-line-key" aria-hidden="true"></span>서로 참조</li>
         <li><span class="map-line-key map-line-key--arrow" aria-hidden="true"></span>화살표 방향으로 참조</li>
       </ul>
       <details class="map-references">
-        <summary>연결 목록</summary>
+        <summary>영역 간 연결 목록</summary>
         <ul></ul>
       </details>
+      <section class="map-bridges" aria-labelledby="map-bridges-heading" hidden>
+        <h3 id="map-bridges-heading">다른 영역으로 건너가기</h3>
+        <div></div>
+      </section>
+      <section class="map-trails" aria-labelledby="map-trails-heading">
+        <h3 id="map-trails-heading">영역이 만나는 곳</h3>
+        <article>
+          <h4>관찰에서 공동의 탐구로</h4>
+          <p>시스템에서 실제로 일어나는 일에 주목하는 ‘지금 이 순간’은, 관찰을 증거로 삼아 가설을 좁혀 가는 ‘탐정의 수사’와 연결됩니다.</p>
+          <p><a href="?map=present-moment#pattern-map">지금 이 순간</a> <span aria-hidden="true">↔</span> <a href="?map=detective-work#pattern-map">탐정의 수사</a></p>
+        </article>
+        <article>
+          <h4>말이 바뀌면 구조도 바뀐다</h4>
+          <p>‘살아있는 어휘’는 문제를 새롭게 이해할 때 코드의 말을 고치는 습관입니다. 이 수정은 작동하는 전체를 조금씩 다듬는 ‘유기적 성장’의 일부입니다.</p>
+          <p><a href="?map=living-vocabulary#pattern-map">살아있는 어휘</a> <span aria-hidden="true">↔</span> <a href="?map=organic-growth#pattern-map">유기적 성장</a></p>
+        </article>
+        <article>
+          <h4>작게 실행하며 전체 키우기</h4>
+          <p>‘촘촘한 피드백 루프’가 바꾼 결과를 빨리 보여주면, 테스트를 먼저 써서 인터페이스를 발견하는 ‘테스트로 설계하기’를 반복하기 쉬워집니다.</p>
+          <p><a href="?map=tight-loop#pattern-map">촘촘한 피드백 루프</a> <span aria-hidden="true">↔</span> <a href="?map=design-through-test#pattern-map">테스트로 설계하기</a></p>
+        </article>
+      </section>
     </section>
 
     <section aria-labelledby="narrative">
