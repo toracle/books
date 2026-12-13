@@ -9,8 +9,8 @@
   <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/">
   <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/">
   <link rel="alternate" hreflang="x-default" href="https://toracle.github.io/books/thoughtful-programmer/">
-  <link rel="stylesheet" href="../../thoughtful-programmer/book.css">
-  <script src="../../thoughtful-programmer/pattern-map.js" defer></script>
+  <link rel="stylesheet" href="../../thoughtful-programmer/book.css?v=2">
+  <script src="../../thoughtful-programmer/pattern-map.js?v=2" defer></script>
 </head>
 <body>
   <nav class="topbar" aria-label="책 목록">
@@ -41,7 +41,7 @@
       <h2 id="map-heading">패턴 지도</h2>
       <nav class="map-breadcrumbs" aria-label="패턴 지도" hidden></nav>
       <div class="map-context" hidden></div>
-      <p class="map-intro">영역 이름을 누르면 그 안의 패턴을, 영역 사이의 선을 누르면 두 영역을 잇는 패턴 쌍을 볼 수 있습니다. 연결된 쌍이 많을수록 선이 굵어집니다.</p>
+      <p class="map-intro">영역 이름을 누르면 그 안의 패턴을 볼 수 있습니다. 연결선을 누르면 지도 아래에 패턴 쌍이 펼쳐집니다. 연결된 쌍이 많을수록 선이 굵어집니다.</p>
       <template class="map-copy"
         data-all="전체 지도" data-read="본문" data-chapter="이 장 읽기"
         data-area-intro="패턴을 고르면 가까운 연결과 본문을 볼 수 있습니다. 영역을 건너는 연결은 지도 아래에서 펼쳐 볼 수 있습니다." data-pattern-intro="이 패턴과 직접 이어진 패턴들입니다."
@@ -60,6 +60,14 @@
         </svg>
         <div class="map-nodes"></div>
       </div>
+      <section class="map-bridge-preview" id="map-bridge-preview" aria-labelledby="map-bridge-preview-heading" hidden>
+        <header>
+          <h3 id="map-bridge-preview-heading"></h3>
+          <button type="button">닫기</button>
+        </header>
+        <nav aria-label="영역 지도"></nav>
+        <ul></ul>
+      </section>
       <ul class="map-legend" role="list">
         <li><span class="map-line-key" aria-hidden="true"></span>서로 참조</li>
         <li><span class="map-line-key map-line-key--arrow" aria-hidden="true"></span>화살표 방향으로 참조</li>

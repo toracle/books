@@ -5,6 +5,7 @@ const lines = map.querySelector('.map-lines');
 const referenceList = map.querySelector('.map-references ul');
 const copy = map.querySelector('.map-copy').dataset;
 const svgNamespace = 'http://www.w3.org/2000/svg';
+let selectedBridge = null;
 
 const areas = new Map();
 const patterns = new Map();
@@ -102,7 +103,11 @@ function referenceItems(list, atlas = false) {
   return list.map(({ from, to, mutual, pairs }) => {
     const entry = document.createElement('li');
     if (atlas) {
-      entry.append(pageLink(bridgeLabel(from, to, pairs.length), bridgeHref(from, to)));
+      const link = pageLink(bridgeLabel(from, to, pairs.length), bridgeHref(from, to));
+      link.dataset.bridge = from + ':' + to;
+      link.setAttribute('aria-controls', 'map-bridge-preview');
+      link.setAttribute('aria-expanded', 'false');
+      entry.append(link);
     } else {
       entry.append(mapLink(from), mutual ? ' ↔ ' : ' → ', mapLink(to));
     }
@@ -161,6 +166,61 @@ for (const [index, id] of shownIds.entries()) {
 }
 nodes.replaceChildren(...visibleNodes.values());
 referenceList.replaceChildren(...referenceItems(shownConnections, level === 'atlas'));
+
+const preview = map.querySelector('#map-bridge-preview');
+if (level === 'atlas' && preview) {
+  const referenceDetails = referenceList.closest('details');
+  let referenceTrigger = null;
+
+  function highlightBridge(key) {
+    selectedBridge = key;
+    const bridge = bridges.get(key);
+    for (const [id, node] of visibleNodes) {
+      node.classList.toggle('map-node--connected', id === bridge?.from || id === bridge?.to);
+    }
+    for (const link of map.querySelectorAll('a[data-bridge]')) {
+      const selected = link.dataset.bridge === key;
+      link.classList.toggle('map-bridge--selected', selected);
+      if (link.hasAttribute('aria-expanded')) link.setAttribute('aria-expanded', String(selected));
+    }
+  }
+
+  function closePreview() {
+    preview.hidden = true;
+    highlightBridge(null);
+    referenceTrigger = null;
+  }
+
+  map.addEventListener('click', event => {
+    const trigger = event.target.closest('a[data-bridge]');
+    if (!trigger || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+    const key = trigger.dataset.bridge;
+    const { from, to, pairs } = bridges.get(key);
+    event.preventDefault();
+    highlightBridge(key);
+    referenceTrigger = referenceDetails.contains(trigger) ? trigger : null;
+    preview.querySelector('h3').textContent = bridgeLabel(from, to, pairs.length);
+    preview.querySelector('ul').replaceChildren(...referenceItems(pairs));
+    preview.querySelector('nav').replaceChildren(...[from, to].map(id => {
+      const link = mapLink(id);
+      link.textContent = copy.areaLink + ' · ' + link.textContent;
+      return link;
+    }));
+
+    if (referenceTrigger) referenceTrigger.after(preview);
+    else graph.after(preview);
+    preview.hidden = false;
+  });
+
+  preview.querySelector('button').addEventListener('click', () => {
+    referenceTrigger?.focus({ preventScroll: true });
+    closePreview();
+  });
+  referenceDetails.addEventListener('toggle', () => {
+    if (!referenceDetails.open && referenceDetails.contains(preview)) closePreview();
+  });
+}
 
 // Details provide a second way to read every SVG edge and use its endpoints.
 map.querySelector('.map-legend').hidden = level === 'atlas';
@@ -238,6 +298,8 @@ function drawLinks() {
       const link = document.createElementNS(svgNamespace, 'a');
       link.setAttribute('href', bridgeHref(from, to));
       link.setAttribute('tabindex', '-1');
+      link.dataset.bridge = from + ':' + to;
+      link.classList.toggle('map-bridge--selected', link.dataset.bridge === selectedBridge);
       const title = document.createElementNS(svgNamespace, 'title');
       title.textContent = bridgeLabel(from, to, pairs.length);
       const hitArea = path.cloneNode();
