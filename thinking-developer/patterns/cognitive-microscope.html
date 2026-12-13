@@ -3,119 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Cognitive Microscope</title>
-  <link rel="canonical" href="https://toracle.github.io/books/thinking-developer/patterns/cognitive-microscope.html">
-  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/cognitive-microscope.html">
-  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/cognitive-microscope.html">
-  <link rel="stylesheet" href="../book.css">
+  <title>Continue to the new address</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/cognitive-microscope.html">
+  <script>
+    location.replace(document.querySelector('link[rel="canonical"]').href + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://toracle.github.io/books/thoughtful-programmer/patterns/cognitive-microscope.html"></noscript>
 </head>
 <body>
-  <nav class="topbar" aria-label="Pattern Atlas">
-    <a href="../?map=cognitive-microscope#pattern-map">Pattern Atlas</a>
-    <a href="../../ko/thinking-developer/patterns/cognitive-microscope.html" lang="ko" hreflang="ko">한국어</a>
-  </nav>
-
-  <main class="container detail">
-    <header class="book-header">
-      <h1>The Cognitive Microscope</h1>
-    </header>
-    <details class="contents">
-      <summary>On this page</summary>
-      <ol>
-          <li><a href="#section-8">The Story 1: The Invisible Craft (Programming)</a></li>
-          <li><a href="#section-21">The Story 2: The Slow-Motion Replay (Ordinary Life)</a></li>
-          <li><a href="#section-37">Context</a></li>
-          <li><a href="#section-49">Problem</a></li>
-          <li><a href="#section-61">Solution</a></li>
-          <li><a href="#section-84">The Magnification Practice</a></li>
-          <li><a href="#section-93">Practical Techniques</a></li>
-          <li><a href="#section-104">Connection to Other Patterns</a></li>
-          <li><a href="#section-112">Signs of Success</a></li>
-          <li><a href="#section-119">The Ultimate Insight</a></li>
-      </ol>
-    </details>
-
-    <article class="detail-text">
-<p>Pattern Language for Junior Developers - How to quickly build expertise by closely observing your thought process.</p>
-<h2 id="section-8">The Story 1: The Invisible Craft (Programming)</h2>
-<p>A junior developer named Minsu asked a senior developer, 'How do you find bugs so quickly?'</p>
-<p>Hana smiled and replied, 'It's because I observe what I am doing. I observe what my mind is thinking.'</p>
-<p>Minsu was flustered. 'Aren't thoughts just happening? How can you observe thoughts?'</p>
-<p>Hana pointed to the code. 'When you look at this line, what is happening in your mind? It's not just feeling, 'Ah, it's a bug.' First, you Intake something, then you interpret it (Meaning), judge if it is important (Significance), and only then do you act (Response). Most of the time, this process is too fast to see. It's like you can't see a cell without a microscope.'</p>
-<p>'You use a cognitive microscope,' Hana explained. 'You magnify your thought process. Then you can compress the process of becoming an expert not into years, but into months.'</p>
-<h2 id="section-21">The Story 2: The Slow-Motion Replay (Ordinary Life)</h2>
-<p>Minsu and Hana went to a golf practice range together. No matter how much he swung, the ball kept veering to the right.</p>
-<p><strong>Minsu’s Practice (The Blind Swing):</strong> Minsu kept hitting the ball out of anger. 'I need to hit it harder this time! Let's extend my arm more this time!' Minsu unconsciously moved his body, but he didn't feel at all which muscles were moving how during the moment of his swing. He hit hundreds of balls, but Minsu's posture remained the same.</p>
-<p><strong>Hana’s Practice (The Super Slow-Mo):</strong> One filmed her swing with a high-speed camera and then replayed it in slow motion. 1. Intake: At the moment of impact, look at the angle of the racket. 2. Meaning: "Ah, the wrist is bending 0.1 seconds sooner." 3. Significance: "This minute difference is the key that determines the direction of the ball's spin." 4. Response: In the next swing, consciously adjust the wrist force. She observed her actions by magnifying them with a 'cognitive microscope'. She found and corrected a bad habit with only 10 swings. Hana knew that honing a skill is not about repeating an action, but about observing the instant of the action.</p>
-<h2 id="section-37">Context</h2>
-<p>You are learning programming, but the development of expertise feels slow. Senior developers seem to solve problems in an instant, but we don't see <strong>how they actually think</strong>. Books and tutorials show the <strong>result</strong>, but not the <strong>process</strong>.</p>
-<p>Everyday situation: * You look at the code and feel, "Something is weird about this" - but you cannot explain <em>why</em> it is weird. * You try to solve the problem - but you don't know <em>how</em> you came up with that solution. * Sometimes it works and sometimes it doesn't work - but you don't know what the <em>difference</em> is.</p>
-<p>This is a problem of <em>implicit knowledge</em>. Your mind does many things without you realizing it.</p>
-<h2 id="section-49">Problem</h2>
-<p><em>Thinking is too fast to observe.</em> Experts make dozens of small decisions per second, but most of them are unconscious.</p>
-<p>This creates several conflicts: * <em>Fast intuition vs. Explicit learning:</em> An expert's "just feel it" does not help a beginner. * <em>Implicit process vs. Explicit knowledge:</em> The most valuable knowledge is often implicit. If you cannot see it, you cannot improve it. * <em>Unexplainable expertise:</em> If you cannot explain it, you cannot perceive it at a detailed resolution. If you cannot perceive it, you cannot improve it.</p>
-<p>The actual problem is not talent, but the <strong>resolution of observation</strong>.</p>
-<h2 id="section-61">Solution</h2>
-<p><strong>Make your own cognitive process consciously slower and observe in detail.</strong> Just as you observe cells with a microscope, magnify the thought processes that are usually too fast to see.</p>
-<p>Virginia Satir's Interaction Model provides the lens for this. All cognitive processes can be broken down into four stages:</p>
-<h3 id="section-67">1. Intake (Reception) - "What am I seeing?"</h3>
-<ul>
-<li>Where are my eyes looking on the screen? What words, symbols, or patterns are attracting my attention?</li>
-<li>Specific questions: "Why did this line stand out?" "What caught my attention?"</li>
-</ul>
-<h3 id="section-71">2. Meaning (Attribution) - "How am I interpreting this?"</h3>
-<ul>
-<li>What do you think this code is "doing"? What patterns or structures are you recognizing?</li>
-<li>Specific questions: "What assumptions am I making by looking at this variable name?" "If I am wrong, in what part am I wrong?"</li>
-</ul>
-<h3 id="section-75">3. Significance — “Why does this matter?”</h3>
-<ul>
-<li>Is this a problem, or is it just interesting? Should I deal with it now?</li>
-<li>Specific questions: "Why is this line more suspicious than the others?", "What will happen if I ignore this?"</li>
-</ul>
-<h3 id="section-79">4. Response — “What am I going to do?”</h3>
-<ul>
-<li>What action are you trying to take? Why did you choose this approach?</li>
-<li>Specific questions: "Why try this solution first?", "What if this doesn't work, what's next?"</li>
-</ul>
-<h2 id="section-84">The Magnification Practice</h2>
-<h3 id="section-86">Low Power - Fast Scan</h3>
-<p>"Something is wrong" <span class="math inline">→</span> "Ah, there's no null check" <span class="math inline">→</span> "This is important" <span class="math inline">→</span> "Let's fix it". Suitable for daily tasks but not for learning.</p>
-<h3 id="section-89">High Power (High Magnification) - Detailed Observation</h3>
-<p>Articulate all the subtle signals that a single variable name and a single type provide. This is essential for deep learning and building expertise. It is slow but powerful.</p>
-<h2 id="section-93">Practical Techniques</h2>
-<h3 id="section-95">The Thinking-Out-Loud Log</h3>
-<p>The most powerful practice is to record or speak your thoughts in real-time while working. * 'Think Aloud:': Speak out loud what you are looking at and what you are deciding so that it can be heard by the other person (or a rubber duck). * 'Real-time Capture:': Record before your thoughts disappear. Even if you sustain this for just 6 months, the density of your thoughts will increase tremendously.</p>
-<h3 id="section-100">The Microscope Retrospective</h3>
-<p>Look through the microscope again for 15 minutes after the work is done. Analyze 'Why did I do it in that order?', 'Where did I get stuck, and why did I get stuck?' using techniques like Applied Cognitive Task Analysis (ACTA).</p>
-<h2 id="section-104">Connection to Other Patterns</h2>
-<ul>
-<li>'<a href="present-moment.html">The Present Moment</a>' - The first step to looking through the microscope is to focus on the facts of this very moment. 'Foundation'</li>
-<li><strong><a href="single-focus.html">Single Focus</a></strong> - When aligning the lens to one, the resolution of the microscope is maximized. Multitasking blurs the microscope's focus. 'Condition'</li>
-<li><strong><a href="active-reflection.html">Reflection in Action</a></strong> - The microscope is a real-time reflection tool. Observe while acting, not later. 'Lens of the Scene'</li>
-<li><strong><a href="thinking-mirror.html">A Mirror for Thinking</a></strong> - The observation records of the microscope become a mirror reflecting your thought process. 'Record'</li>
-<li><strong><a href="master-apprentice.html">Master and Apprentice</a></strong> - The teacher observes their cognitive process with a microscope and transmits it to the student. 'Transmission'</li>
-</ul>
-<h2 id="section-112">Signs of Success</h2>
-<ul>
-<li>You can explain your decisions with the resolution of four stages (Intake ~ Response).</li>
-<li>When finding bugs, observe based on evidence rather than guessing.</li>
-<li>Paradoxically, slow observation leads to faster execution (accurate diagnosis).</li>
-<li>Capture the psychological obstacles or biases in your thought process.</li>
-</ul>
-<h2 id="section-119">The Ultimate Insight</h2>
-<p>'When you can observe slowly, you can think quickly.'</p>
-<p>As the resolution increases, the density increases, and as the density increases, the speed increases. That is the essence of mastery. Turn your mind, this black box, into a transparent laboratory through the cognitive microscope.</p>
-<hr />
-    </article>
-
-    <footer>
-      <nav class="detail-neighbors" aria-label="Nearby entries">
-        <a rel="prev" href="single-focus.html">Previous · Single Focus</a>
-        <a rel="next" href="two-worlds.html">Next · The Two Worlds of Problem and Solution</a>
-      </nav>
-      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/CognitiveMicroscope">Korean wiki source</a></p>
-    </footer>
-  </main>
+  <p><a href="https://toracle.github.io/books/thoughtful-programmer/patterns/cognitive-microscope.html">Continue to the new address</a></p>
 </body>
 </html>

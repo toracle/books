@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Technical Community</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/technical-community.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/technical-community.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/technical-community.html">
+  <link rel="stylesheet" href="../book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Pattern Atlas">
+    <a href="../?map=technical-community#pattern-map">Pattern Atlas</a>
+    <a href="../../ko/thoughtful-programmer/patterns/technical-community.html" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>A Technical Community</h1>
+    </header>
+    <details class="contents">
+      <summary>On this page</summary>
+      <ol>
+          <li><a href="#section-8">The Story 1: The Checklist Team vs. The Artisan Guild (Programming)</a></li>
+          <li><a href="#section-19">The Story 2: The Orchestra (Ordinary Life)</a></li>
+          <li><a href="#section-30">Context</a></li>
+          <li><a href="#section-43">Problem</a></li>
+          <li><a href="#section-51">Solution</a></li>
+          <li><a href="#section-77">Real Examples</a></li>
+          <li><a href="#section-86">Common Pitfalls</a></li>
+          <li><a href="#section-95">Connection to Other Patterns</a></li>
+          <li><a href="#section-102">Signs of Success</a></li>
+          <li><a href="#section-109">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p>Pattern Language for Junior Developers - How to Build a Team That Grows Together by Focusing on Technical Excellence Rather Than Rule Compliance</p>
+<h2 id="section-8">The Story 1: The Checklist Team vs. The Artisan Guild (Programming)</h2>
+<p>Two developers, Minsu and Hana, work in different teams.</p>
+<p><strong>Minsu’s Team (The Compliance Team):</strong> Minsu's team prioritizes 'process'. All work is managed by Jira tickets, and there are complex documentation regulations. "We think following the established procedures is expertise." However, team members are not interested in each other's code. Code reviews are merely to find typos, and learning new technologies is considered an individual matter. The team functions, but growth is not felt within it.</p>
+<p><strong>Hana’s Team (The Technical Community):</strong> Hana's team emphasizes 'technical practice'. "We believe writing good code is the best collaboration." This team emphasizes TDD, pair programming, and frequent refactoring over documented procedures. They discuss new technologies during lunch and code reviews become a space for passionate discussions about learning each other's designs. Team members perceive each other as 'colleagues learning together', and as the team's technical level increases, the enjoyment of the work also grows.</p>
+<h2 id="section-19">The Story 2: The Orchestra (Ordinary Life)</h2>
+<p>Minsu and Hana are active in different music clubs.</p>
+<p>Minsu's Club (The Rules Club): Minsu's club is strict about adhering to attendance records and rules. "Being late incurs a fine, and you must keep the sheet music in place." Members follow the rules well but are not very interested in actual playing skill. They can only manage their own parts, not listening to each other's sounds. The performances were always dissonant, and the gatherings were maintained out of a sense of obligation.</p>
+<p><strong>Hana’s Orchestra (The Music Community):</strong> Hana's orchestra is united by the passion for 'musical perfection'. What is more important than rules is "How can we create a more beautiful harmony?" Members stay after practice to listen to each other's performances and share tips, and they enjoy challenging themselves with more difficult pieces. Even with differences in skill, the skilled members lead and the less skilled members are full of the desire to learn. Hana felt that the orchestra had become not just a gathering but a single, giant instrument. Hana knew that a true community is born when pursuing a common excellence.</p>
+<h2 id="section-30">Context</h2>
+<p>We are proceeding with the project in a team unit. We need to decide on the collaboration method (process), and this is the initial stage where the team atmosphere is formed.</p>
+<p>In everyday situations: * We introduce complex management tools (Jira, Confluence) and processes for collaboration, but development actually slows down. * A complacency of "this is enough" spreads among the team members. * There is no culture of sharing new knowledge, and everyone just does their own work. * Even if the code quality is poor, no one points it out.</p>
+<p>Are you creating a team for <strong>managers</strong> or a team for <strong>engineers</strong>?</p>
+<h2 id="section-43">Problem</h2>
+<p><strong>Rigid processes and management-centric culture suppress the creativity of developers and lower technical excellence.</strong></p>
+<ul>
+<li><strong>The Trap of Formalism:</strong> In the rush to close tickets and follow the process, the quality of the actual code is neglected.</li>
+<li><strong>Isolation of Knowledge:</strong> If technical discussions disappear, the team's capability remains the sum of individual capabilities.</li>
+<li><strong>Motivation Decline:</strong> Simple labor without growth tires out developers. Developers want to be treated as 'craftsmen' rather than consumables.</li>
+</ul>
+<h2 id="section-51">Solution</h2>
+<p>Make "technical excellence" and "continuous learning" the core values of the team rather than process adherence.</p>
+<p>The team should be defined not just as a group of workers, but as a 'learning community'.</p>
+<h3 id="section-57">Principle 1: Technical Practices over Management Process</h3>
+<p>Introduce practices that improve technical ability rather than creating rules for management. * TDD, pair programming, and continuous integration (CI) are in themselves the best collaboration tools. * Well-written code is a more accurate means of communication than a hundred documents.</p>
+<h3 id="section-62">Principle 2: Shared Learning</h3>
+<p>Recognize learning as part of the work. * Regularly hold weekly technical seminars, book studies, and code reading groups. * Create a safe atmosphere where people can ask questions without shame about what they do not know.</p>
+<h3 id="section-67">Principle 3: High Standard Peer Review</h3>
+<p>Utilize code review not as a mere inspection process but as an opportunity for education. * Share your thought processes through questions like "Why was this written this way?" (<a href="cognitive-microscope.html">The Cognitive Microscope</a>). * Aim to raise the code level of the entire team.</p>
+<h3 id="section-72">Principle 4: Community of Trust</h3>
+<p>True autonomy is achieved when technical capabilities are mutually trusted. * Create a culture that respects each other's technical pride rather than monitoring and control.</p>
+<h2 id="section-77">Real Examples</h2>
+<h3 id="section-79">Example 1: The Daily Stand-up</h3>
+<p>Minsoo's team focuses on 'reporting' what they did yesterday and what they will do today, whereas Hana's team uses the space for 'discussion' to share technical difficulties and help each other's designs.</p>
+<h3 id="section-82">Example 2: Golden Hour</h3>
+<p>An example of establishing a culture where everyone lightly shares tips or pitfalls learned while working by designating a specific time each week as the 'Golden Hour'.</p>
+<h2 id="section-86">Common Pitfalls</h2>
+<h3 id="section-88">"We are too busy to learn"</h3>
+<p>Teams that do not study end up working more inefficiently and consequently have to work harder. Learning is an investment that pulls future time forward.</p>
+<h3 id="section-91">Elitism</h3>
+<p>Emphasizing technical excellence can create an atmosphere that excludes team members with insufficient skills. A true community aims for a relationship where skill differences are acknowledged and mutually supportive (<a href="master-apprentice.html">Master and Apprentice</a>).</p>
+<h2 id="section-95">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="shared-mind.html">A Shared Mind</a></strong> - The most powerful way to practice knowledge sharing within a technical community is for two minds to merge. <em>Core Practice</em></li>
+<li><strong><a href="flowing-feedback.html">Flowing Feedback</a></strong> - The wisdom of the community spreads throughout the entire team through feedback that flows without blockage. <em>Feedback System</em></li>
+<li><strong><a href="master-apprentice.html">Master and Apprentice</a></strong> - The tacit knowledge of skilled masters is a natural channel for being passed on to the next generation of the community. <em>Transmission</em></li>
+<li><strong><a href="craft-path.html">The Path of the Craft</a></strong> - The community is a warm home that helps each individual walk the path of a master silently. <em>Growth Environment</em></li>
+</ul>
+<h2 id="section-102">Signs of Success</h2>
+<ul>
+<li>Team members engage in technical discussions outside of the company.</li>
+<li>The team's overall technical taste (Coding Standard, Architecture) is consistently formed.</li>
+<li>When a new team member joins, they say, "I learn a lot by coming to this team."</li>
+<li>When a problem occurs, they discuss how to defend technically instead of blaming each other.</li>
+</ul>
+<h2 id="section-109">The Ultimate Insight</h2>
+<p><strong>The team is not just a group that works, but a gathering of companions who explore the truth together.</strong></p>
+<p>Rules move people, but technical passion makes people leap. Study together, discuss together, and beautify the code together. The bond and growth gained in that process is the greatest reward a developer can enjoy.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="Nearby entries">
+        <a rel="prev" href="design-through-test.html">Previous · Design Through Tests</a>
+        <a rel="next" href="participatory-design.html">Next · Designing Together</a>
+      </nav>
+      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/TechnicalCommunity">Korean wiki source</a></p>
+    </footer>
+  </main>
+</body>
+</html>

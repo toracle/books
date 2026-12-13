@@ -3,123 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>A Tiny Experiment</title>
-  <link rel="canonical" href="https://toracle.github.io/books/thinking-developer/patterns/tiny-experiment.html">
-  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/tiny-experiment.html">
-  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/tiny-experiment.html">
-  <link rel="stylesheet" href="../book.css">
+  <title>Continue to the new address</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/tiny-experiment.html">
+  <script>
+    location.replace(document.querySelector('link[rel="canonical"]').href + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://toracle.github.io/books/thoughtful-programmer/patterns/tiny-experiment.html"></noscript>
 </head>
 <body>
-  <nav class="topbar" aria-label="Pattern Atlas">
-    <a href="../?map=tiny-experiment#pattern-map">Pattern Atlas</a>
-    <a href="../../ko/thinking-developer/patterns/tiny-experiment.html" lang="ko" hreflang="ko">한국어</a>
-  </nav>
-
-  <main class="container detail">
-    <header class="book-header">
-      <h1>A Tiny Experiment</h1>
-    </header>
-    <details class="contents">
-      <summary>On this page</summary>
-      <ol>
-          <li><a href="#section-7">The Story 1: Complex Regex (Programming)</a></li>
-          <li><a href="#section-14">The Story 2: The Baker&#x27;s Test (Ordinary Life)</a></li>
-          <li><a href="#section-29">Context</a></li>
-          <li><a href="#section-33">Problem</a></li>
-          <li><a href="#section-44">Solution</a></li>
-          <li><a href="#section-94">The Learning Laboratory</a></li>
-          <li><a href="#section-105">Real Examples</a></li>
-          <li><a href="#section-117">Common Anti-Patterns</a></li>
-          <li><a href="#section-126">The Experiment Mindset</a></li>
-          <li><a href="#section-136">Tools and Techniques</a></li>
-          <li><a href="#section-141">Resulting Context</a></li>
-          <li><a href="#section-146">Connection to Other Patterns</a></li>
-      </ol>
-    </details>
-
-    <article class="detail-text">
-<p><a href="https://wiki.wooridle.net/TinyExperiment?action=AttachFile&amp;do=get&amp;target=TinyExperiment.pdf">TinyExperiment.pdf</a></p>
-<h2 id="section-7">The Story 1: Complex Regex (Programming)</h2>
-<p>A junior developer found himself in a situation where he had to modify a complex regular expression in existing code. <code>/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&amp;])[A-Za-z\d@$!%*?&amp;]{8,}$/</code> He struggled for one hour trying to understand the entire regular expression at once. However, the senior approached it differently. He divided the regular expression into parts (Detachment) and tested each part one by one in a very small test function (Experiment-able). "First, let's check only the lowercase letters. Then, only the numbers." In 15 minutes, he perfectly understood and safely modified the complex pattern regular expression.</p>
-<h2 id="section-14">The Story 2: The Baker's Test (Ordinary Life)</h2>
-<p>Minsu and Hana decided to bake 200 chocolate cookies as wedding favors for a friend.</p>
-<p><strong>Minsu’s Approach (The Big Batch):</strong> Minsu trusted the recipe and made 200 portions of dough all at once. "Since I followed the recipe, it must be delicious, right?" He put the cookies into a giant oven and baked them. However, the cookies that came out of the oven were too hard and overly sweet. All 200 cookies went to the trash, and Minsu wasted both the ingredients and the time.</p>
-<p><strong>Hana’s Approach (The Tiny Experiment):</strong> Hana took just one spoonful of dough and baked exactly 2 cookies in a small oven first. 1. <strong>Separate.</strong> Bake a small sample before baking the rest of the batch. 2. <strong>Observe.</strong> The cookies were underbaked in the middle and too sweet. 3. <strong>Adjust.</strong> Hana reduced the sugar and raised the oven temperature by 10 degrees. After three tiny experiments, Hana found the right flavor and texture. Only then did she bake all 200 cookies with confidence. A few small trials prevented an expensive failure.</p>
-<h2 id="section-29">Context</h2>
-<p>You have to make a change in a large system. You might be unsure where to start in a complex area, find that almost every change breaks something, or need to add a feature or fix existing code.</p>
-<h2 id="section-33">Problem</h2>
-<p><strong>The obstacle of haste</strong></p>
-<p>Most programmers fall into the habit of trying to handle the whole thing <strong>all at once</strong>. The traditional approach follows three steps. First, it has the order of <strong>planning then working then finishing</strong>. Imagining the whole thing in your head and trying to implement it all at once. Second, it is <strong>executing then praying then waiting for the result</strong>. Assuming, "This is probably how it will work," and hoping the program runs well. Third, it repeats <strong>verifying then debugging then retrying</strong>. Repeatedly finding and solving problems only in the actual situation.</p>
-<p>However, this habit creates serious problems. <strong>Feedback is slow</strong>. You push forward without knowing what is wrong or how it works in the whole system. <strong>The cost of mistakes is large</strong>. If something goes wrong, you have to start over. <strong>Learning does not happen</strong>. You miss the mechanism of why it works or doesn't work. <strong>Creativity is blocked</strong>. When the big thing is in front of you, you are overwhelmed and don't know which way to go.</p>
-<p>The actual problem is the <strong>wrong approach</strong> that most of us have regarding large things. To restate this, it is the lack of the ability to <strong>separate the small, working parts from the large whole system</strong>. Looking at a 300-line function, you wonder, "Which way should I go from the complex part?" You approach by saying, "I need to understand the whole system..." When learning a new library, you try to read the entire documentation.</p>
-<h2 id="section-44">Solution</h2>
-<p><strong>The 3-step cycle of TinyExperiment</strong></p>
-<h3 id="section-48">Step 1: Separate the small parts (Detachment)</h3>
-<p>Separate only the independent and small parts from the large whole system. This is the core starting point of TinyExperiment. Separate only <strong>extremely small and specific features</strong> from the entire system, not the whole system.</p>
-<p>There are specific strategies for separation. In "Function Unit Separation," we first extract only the core functionality of 10 lines from a 300-line function. In "Data Unit Separation," we prepare small 3-4 records from the database system. In "Processing Unit Separation," we first perform only the 1st step that yields one result out of 100 steps. In "Dependency Unit Separation," we make this small function operate independently from the outside of the entire system.</p>
-<h3 id="section-54">Step 2: Make it Experiment-able</h3>
-<p>Create an environment where you can test the piece you isolated and see the results quickly. This calls for <strong>bottom-up creativity</strong>. Build the smallest setup you can, outside the live system, where the small function can run on its own.</p>
-<p>There are several examples of creating the experimental environment. "Creating small test scripts" is different from unit testing:</p>
-<pre><code>function testDataParsing() {
-  console.log(&quot;날짜 파싱:&quot;, parseDate(&quot;2024-01-15&quot;) === &quot;2024/01/15&quot; ? &quot;PASS&quot; : &quot;FAIL&quot;);
-  console.log(&quot;빈 데이터:&quot;, handleEmpty(&quot;&quot;) === null ? &quot;PASS&quot; : &quot;FAIL&quot;);&#32;&#32;
-  console.log(&quot;숫자 변환:&quot;, toNumber(&quot;123&quot;) === 123 ? &quot;PASS&quot; : &quot;FAIL&quot;);
-}</code></pre>
-<p>"Testing external API calls" is done as follows:</p>
-<pre><code>// 실제 API 대신 가짜 데이터로 테스트
-const mockData = { users: [{ id: 1, name: &quot;test&quot; }] };
-console.log(&quot;활성화 필터링:&quot;, filterActiveUsers(mockData));</code></pre>
-<p>"Simulating database operations" is done like this:</p>
-<pre><code>// 전체 DB 대신 작은 테스트 데이터로
-const testRows = [
-  { id: 1, status: &#39;active&#39;, score: 85 },
-  { id: 2, status: &#39;inactive&#39;, score: 92 }
-];
-console.log(&quot;상태 필터:&quot;, filterByStatus(testRows, &#39;active&#39;));</code></pre>
-<h3 id="section-87">Step 3: Flying the Experiment Wheel</h3>
-<p>Keep learning through small and fast iterations. Now, quickly cycle through the "Poke <span class="math inline">→</span> Observe <span class="math inline">→</span> Learn <span class="math inline">→</span> Adjust <span class="math inline">→</span> Poke again" cycle.</p>
-<p>Each step of the experiment wheel has a clear purpose. In "Poke," we make a small change. In "Observe," we see the system's reaction. In "Learn," we infer why that result occurred. In "Adjust," we modify the approach for the next change.</p>
-<h2 id="section-94">The Learning Laboratory</h2>
-<p>Why is this small iteration the best learning environment? The true purpose of TinyExperiment is "learning." It allows for understanding by small and fast iterations.</p>
-<p>"Triangulation feedback" occurs. You can see the direct connection between the change and its result. You can immediately correct what results from a wrong change. The answer to the question "Why?" is immediately visible.</p>
-<p>Safe failure is possible. There is only a small scope of failure cost (just wait a few seconds for feedback). Even if it fails, it does not have a big impact, so we try safely. We can learn from the failure.</p>
-<p>You gain the experience of creation. You feel the joy of discovering things yourself rather than following predefined standards. You know 'why' instead of 'the right answer'. The opportunity to discover creative solutions comes.</p>
-<h2 id="section-105">Real Examples</h2>
-<h3 id="section-107">Example 1: Understanding complex regular expressions</h3>
-<p>A case where the principle was grasped quickly and accurately by separating complex patterns and verifying them individually, as in the example above 'Story 1'.</p>
-<h3 id="section-110">Example 2: Finding performance issues</h3>
-<p>A case where a specific data processing point taking 5 seconds out of 8 seconds was found and optimized by measuring the loading process in steps with <code>console.time()</code>.</p>
-<h3 id="section-113">Example 3: Learning a new API</h3>
-<p>A case where the request and response structure were understood in 2 hours by directly calling a single API using <code>curl</code> or Postman, instead of reading 100 pages of documentation.</p>
-<h2 id="section-117">Common Anti-Patterns</h2>
-<p>The first anti-pattern is the <strong>desire to understand the whole thing</strong>. Because of the thought that 'I must understand everything before starting,' we never even begin. The solution is to start by separating only the minimum necessary parts.</p>
-<p>The second anti-pattern is <strong>waiting for a perfect environment</strong>. We spend time only on setting up the environment because we think, 'I must try it in a truly proper testing infrastructure.' It is better to start immediately, even by using console.log.</p>
-<p>The third anti-pattern is <strong>changing too much at once</strong>. If you approach it as 'fix this and fix that...', you won't know which change was effective. The principle is to change one thing at a time.</p>
-<h2 id="section-126">The Experiment Mindset</h2>
-<p>When you internalize TinyExperiment, these kinds of questions naturally arise: * "What is the smallest and most successful thing among these?" * "What parts can I test first?" * "Can I get an answer within 5 minutes?" * "Can I revert it if it fails?" When these questions become habits, you don't stop even when something large is in front of you. You naturally develop a mindset of always finding "where the small starting point is."</p>
-<h2 id="section-136">Tools and Techniques</h2>
-<p>There are several tools used for the experimental environment. <strong>REPL</strong> is an on-the-spot interactive environment. <strong>console.log/print</strong> is the most basic yet powerful tool for experimentation and debugging. <strong>Unit Testing</strong> is a method for experimenting by isolating small parts. <strong>git stash/branch</strong> is for doing experiments in a safe, separate space. <strong>Sandbox</strong> is for utilizing online code experimentation environments. <strong>Profiler</strong> is a tool for performance experimentation.</p>
-<h2 id="section-141">Resulting Context</h2>
-<p>When you internalize TinyExperiment, creativity is not blocked, the learning speed increases, and the fear of failure disappears. The most important change is becoming a "curious programmer".</p>
-<h2 id="section-146">Connection to Other Patterns</h2>
-<ul>
-<li><strong><a href="baby-steps.html">Baby Steps</a></strong>, <strong><a href="green-refuge.html">The Green Refuge</a></strong> - This is the foundation pattern that guarantees small steps and safe feedback. "Foundation"</li>
-<li><strong><a href="design-through-test.html">Design Through Tests</a></strong>, <strong><a href="detective-work.html">Detective Work</a></strong> - Applying experimental methodologies to design and debugging. "Utilization"</li>
-<li><strong><a href="tight-loop.html">A Tight Feedback Loop</a></strong>, <strong><a href="atomic-commit.html">An Atomic Commit</a></strong> - Keeping the cycle of experimentation short and safely recording the results. "Connection"</li>
-<li><strong><a href="cognitive-microscope.html">The Cognitive Microscope</a></strong> - When observing the results of an experiment, you learn more by expanding your cognitive process. 'Observation'</li>
-<li><strong><a href="working-first.html">Make It Work First</a></strong> - TinyExperiment is the most powerful tool for creating working code. 'Execution'</li>
-<li><strong><a href="artisan-mind.html">The Artisan’s Mind</a></strong> - The core of hacker mindset is continuous small experiments. 'Mind'</li>
-</ul>
-<hr />
-    </article>
-
-    <footer>
-      <nav class="detail-neighbors" aria-label="Nearby entries">
-        <a rel="prev" href="working-first.html">Previous · Make It Work First</a>
-        <a rel="next" href="tight-loop.html">Next · A Tight Feedback Loop</a>
-      </nav>
-      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/TinyExperiment">Korean wiki source</a></p>
-    </footer>
-  </main>
+  <p><a href="https://toracle.github.io/books/thoughtful-programmer/patterns/tiny-experiment.html">Continue to the new address</a></p>
 </body>
 </html>

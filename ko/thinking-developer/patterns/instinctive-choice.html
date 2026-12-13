@@ -3,104 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>직관적 선택</title>
-  <link rel="canonical" href="https://toracle.github.io/books/ko/thinking-developer/patterns/instinctive-choice.html">
-  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/instinctive-choice.html">
-  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/instinctive-choice.html">
-  <link rel="stylesheet" href="../../../thinking-developer/book.css">
+  <title>새 주소로 이동</title>
+  <link rel="canonical" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/instinctive-choice.html">
+  <script>
+    location.replace(document.querySelector('link[rel="canonical"]').href + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://toracle.github.io/books/ko/thoughtful-programmer/patterns/instinctive-choice.html"></noscript>
 </head>
 <body>
-  <nav class="topbar" aria-label="패턴 지도">
-    <a href="../?map=instinctive-choice#pattern-map">패턴 지도</a>
-    <a href="../../../thinking-developer/patterns/instinctive-choice.html" lang="en" hreflang="en">English</a>
-  </nav>
-
-  <main class="container detail">
-    <header class="book-header">
-      <h1>직관적 선택</h1>
-    </header>
-    <details class="contents">
-      <summary>이 글의 목차</summary>
-      <ol>
-          <li><a href="#section-8">The Story 1: The Logical Analysis vs. The Snap Judgment (Programming)</a></li>
-          <li><a href="#section-13">The Story 2: The Firefighter&#x27;s Sense (Ordinary Life)</a></li>
-          <li><a href="#section-24">Context</a></li>
-          <li><a href="#section-35">Problem</a></li>
-          <li><a href="#section-43">Solution</a></li>
-          <li><a href="#section-62">Real Examples</a></li>
-          <li><a href="#section-71">Common Pitfalls</a></li>
-          <li><a href="#section-80">Connection to Other Patterns</a></li>
-          <li><a href="#section-87">Signs of Success</a></li>
-          <li><a href="#section-94">The Ultimate Insight</a></li>
-      </ol>
-    </details>
-
-    <article class="detail-text">
-<p><em>주니어 개발자들을 위한 패턴 언어 - 수천 번의 경험이 빚어낸 감각으로 최선의 길을 즉시 찾아내는 법</em></p>
-<h2 id="section-8">The Story 1: The Logical Analysis vs. The Snap Judgment (Programming)</h2>
-<p>두 명의 개발자, 민수와 하나가 '새로운 API의 인터페이스 설계'를 검토하고 있다. 민수는 여러 설계 원칙(SOLID, DRY 등)을 하나씩 대조해본다. 분석하는 데 2시간이 걸렸지만 여전히 확신이 부족하다. 하나는 설계안을 보자마자 3초 만에 말했다. "이건 A안이 맞아요. 예전에 비슷한 걸 해봤을 때 이런 느낌의 구조가 항상 뒤끝이 좋았거든요." 하나는 논리적 분석 이전에 '직관'으로 답을 알았다. 그녀의 뇌는 수천 번의 유사한 패턴을 기억하고 있었고, 상황을 보자마자 가장 적합한 패턴을 매칭해낸 것이다.</p>
-<h2 id="section-13">The Story 2: The Firefighter's Sense (Ordinary Life)</h2>
-<p>민수와 하나는 소방관 훈련을 받고 있다.</p>
-<p><strong>민수의 판단 (The Rule Follower):</strong> 민수는 화재 현장에서 매뉴얼을 떠올린다. "산소 농도 확인, 불꽃의 색깔 확인, 건물의 구조 확인..." 민수가 모든 변수를 논리적으로 분석하며 진입 여부를 결정하려는 찰나, 이미 불길은 거세졌다. 민수는 데이터가 부족하면 결정을 내리지 못했다.</p>
-<p><strong>하나의 판단 (The Instinctive Sense):</strong> 하나는 건물 입구에 서자마자 등골이 오싹해지는 것을 느꼈다. "지금 들어가면 안 돼. 백드래프트(Backdraft)가 올 거야!" 하나는 왜 그런 느낌이 드는지 논리적으로 설명할 순 없었지만, 수많은 화재 현장에서 겪었던 '공기의 흐름'과 '미세한 소리'가 그녀의 무의식에 경고를 보냈다. 하나가 대원들을 물러나게 한 직후, 건물은 거대한 폭발과 함께 화염에 휩싸였다. 수천 번의 실전 경험이 응축되어 '생존의 직관'이 되었음을 하나는 알고 있었다.</p>
-<h2 id="section-24">Context</h2>
-<p><a href="craft-path.html">기예의 길</a>를 오래 걸어왔고, <a href="technical-community.html">기술 공동체</a>에서 다양한 문제를 해결해왔다. 이제는 매번 분석하지 않아도 "이게 맞다"는 느낌이 드는 순간들이 많아지는 숙련 단계다.</p>
-<p>일상적인 상황: * 코드를 보자마자 어디가 문제인지 '느낌'이 온다. * 왜 그런지 설명하기 전에 이미 손이 먼저 움직인다. * 복잡한 설계 회의에서 결정적인 방향을 직관적으로 제시한다. * "그냥 이게 자연스러워 보여요"라는 말을 자주 한다.</p>
-<h2 id="section-35">Problem</h2>
-<p><strong>모든 결정을 논리적 분석에만 의존하면, 의사결정 속도가 느려지고 복합적인 맥락을 놓치기 쉽다.</strong></p>
-<ul>
-<li><strong>분석 마비:</strong> 너무 많은 변수를 고려하느라 제때 결정을 내리지 못합니다.</li>
-<li><strong>맥락의 유실:</strong> 수치나 원칙으로 설명할 수 없는 미묘한 '질(Quality)'의 느낌을 무시하게 됩니다.</li>
-<li><strong>피로도 증가:</strong> 사소한 결정 하나하나에 에너지를 쓰면 정작 중요한 일에 집중할 수 없습니다.</li>
-</ul>
-<h2 id="section-43">Solution</h2>
-<p><strong>경험적 직관에 기반한 빠른 의사결정이 가능하도록, 자신의 "패턴 인식(Pattern Recognition)" 능력을 신뢰하고 개발하라.</strong></p>
-<p>Gary Klein의 '인식 기반 의사결정(Recognition-Primed Decision Making)' 모델을 따르는 것입니다.</p>
-<h3 id="section-49">Principle 1: Trust Your Gut (직관을 믿어라)</h3>
-<p>"왠지 찜찜하다"거나 "이게 깔끔해 보인다"는 느낌을 무시하지 마십시오. 당신의 무의식은 이미 수많은 과거의 성공과 실패를 데이터로 가지고 있습니다. 직관은 뇌가 보내는 고속 계산 결과입니다.</p>
-<h3 id="section-52">Principle 2: Feedback Refines Intuition (피드백으로 직관 벼리기)</h3>
-<p>직관은 틀릴 수 있습니다. 틀렸을 때가 직관을 교정할 최고의 기회입니다. <a href="tight-loop.html">촘촘한 피드백 루프</a>를 통해 결과를 즉시 확인하고, 예상과 다를 때 <a href="active-reflection.html">실천 중의 성찰</a>을 통해 내 감각의 왜곡을 바로잡으십시오.</p>
-<h3 id="section-55">Principle 3: Pattern Hunting (패턴 데이터베이스 구축)</h3>
-<p>평소에 좋은 코드와 나쁜 코드를 의식적으로 많이 보십시오. <a href="pattern-hunting.html">패턴 사냥</a>을 통해 뇌에 '좋은 형태'의 데이터베이스를 쌓으십시오. 데이터베이스가 풍부할수록 당신의 직관은 날카로워집니다.</p>
-<h3 id="section-58">Principle 4: Post-hoc Rationalization (사후 합리화의 활용)</h3>
-<p>직관으로 내린 결정을 나중에 논리로 설명해보려 노력하십시오. "왜 내 직관이 이걸 선택했지?"를 분석하는 과정에서 암묵지가 명시지로 바뀝니다(<a href="cognitive-microscope.html">인지 현미경</a>).</p>
-<h2 id="section-62">Real Examples</h2>
-<h3 id="section-64">Example 1: The Code Smell Sense</h3>
-<p>숙련된 개발자는 코드를 읽기도 전에 들여다보기만 해도 '냄새'를 맡는다. 시각적 패턴 매칭으로 문제 지점을 찾아내는 감각.</p>
-<h3 id="section-67">Example 2: The "Just Right" Interface</h3>
-<p>수많은 이름을 고민해 본 장인은 어떤 이름이 특정 문맥에서 가장 '잘 어울리는지'를 본능적으로 감지한다(<a href="names-as-design.html">이름 짓기라는 설계</a>).</p>
-<h2 id="section-71">Common Pitfalls</h2>
-<h3 id="section-73">"Arrogant Intuition" (오만한 직관)</h3>
-<p>근거 없는 고집을 직관이라고 착각하는 것. 직관은 반드시 검증(<a href="tiny-experiment.html">아주 작은 실험</a>)과 성찰(<a href="thinking-mirror.html">사고의 거울</a>)이 동반되어야 합니다.</p>
-<h3 id="section-76">Lack of Experience (경험 부족)</h3>
-<p>주니어가 수련 없이 성급하게 직관을 사용하는 것. 직관은 날림(Shortcut)이 아니라 '압축된 논리'입니다.</p>
-<h2 id="section-80">Connection to Other Patterns</h2>
-<ul>
-<li><strong><a href="pattern-hunting.html">패턴 사냥</a></strong> - 직관의 재료가 되는 패턴들을 수집하는 활동입니다. <em>재료</em></li>
-<li><strong><a href="artisan-mind.html">장인의 마음</a></strong> - 직관은 기술을 기예로 다루는 장인의 핵심 능력입니다. <em>철학</em></li>
-<li><strong><a href="active-reflection.html">실천 중의 성찰</a></strong> - 수행 중에 직관을 관찰하고 교정하는 기술입니다. <em>교정</em></li>
-<li><strong><a href="cognitive-microscope.html">인지 현미경</a></strong> - 직관이라는 블랙박스 내부를 들여다보는 도구입니다. <em>분석</em></li>
-</ul>
-<h2 id="section-87">Signs of Success</h2>
-<ul>
-<li>문제를 보자마자 몇 가지 해결책이 머릿속에 즉시 떠오른다.</li>
-<li>그중 가장 적절해 보이는 하나를 고르는 데 망설임이 없다.</li>
-<li>결과적으로 내린 결정이 나중에 분석해봐도 최선이었음이 드러난다.</li>
-<li>코딩이 애쓰는 작업(Effort)이 아니라 흐르는 작업(Flow)이 된다.</li>
-</ul>
-<h2 id="section-94">The Ultimate Insight</h2>
-<p><strong>최고의 논리는 직관의 모습으로 나타난다.</strong></p>
-<p>직관은 마법이 아니라, 고도로 숙달된 뇌가 보여주는 효율성의 극치입니다. 자신의 감각을 믿으십시오. 하지만 그 감각이 항상 날카롭게 유지되도록 매일의 수련과 성찰을 게을리하지 마십시오.</p>
-<hr />
-    </article>
-
-    <footer>
-      <nav class="detail-neighbors" aria-label="다음 읽을 글">
-        <a rel="prev" href="craft-path.html">이전 · 기예의 길</a>
-        <a rel="next" href="pattern-hunting.html">다음 · 패턴 사냥</a>
-      </nav>
-      <p><a href="../#inventory">패턴 목록</a> · <a href="https://wiki.wooridle.net/InstinctiveChoice">위키 원문</a></p>
-    </footer>
-  </main>
+  <p><a href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/instinctive-choice.html">새 주소로 이동</a></p>
 </body>
 </html>

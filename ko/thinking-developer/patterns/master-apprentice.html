@@ -3,107 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>스승과 제자</title>
-  <link rel="canonical" href="https://toracle.github.io/books/ko/thinking-developer/patterns/master-apprentice.html">
-  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/master-apprentice.html">
-  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/master-apprentice.html">
-  <link rel="stylesheet" href="../../../thinking-developer/book.css">
+  <title>새 주소로 이동</title>
+  <link rel="canonical" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/master-apprentice.html">
+  <script>
+    location.replace(document.querySelector('link[rel="canonical"]').href + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://toracle.github.io/books/ko/thoughtful-programmer/patterns/master-apprentice.html"></noscript>
 </head>
 <body>
-  <nav class="topbar" aria-label="패턴 지도">
-    <a href="../?map=master-apprentice#pattern-map">패턴 지도</a>
-    <a href="../../../thinking-developer/patterns/master-apprentice.html" lang="en" hreflang="en">English</a>
-  </nav>
-
-  <main class="container detail">
-    <header class="book-header">
-      <h1>스승과 제자</h1>
-    </header>
-    <details class="contents">
-      <summary>이 글의 목차</summary>
-      <ol>
-          <li><a href="#section-8">The Story 1: The Manual Reader vs. The Shadow Observer (Programming)</a></li>
-          <li><a href="#section-19">The Story 2: The Driver&#x27;s License (Ordinary Life)</a></li>
-          <li><a href="#section-30">Context</a></li>
-          <li><a href="#section-43">Problem</a></li>
-          <li><a href="#section-51">Solution</a></li>
-          <li><a href="#section-75">Real Examples</a></li>
-          <li><a href="#section-84">Common Pitfalls</a></li>
-          <li><a href="#section-93">Connection to Other Patterns</a></li>
-          <li><a href="#section-100">Signs of Success</a></li>
-          <li><a href="#section-107">The Ultimate Insight</a></li>
-      </ol>
-    </details>
-
-    <article class="detail-text">
-<p><em>주니어 개발자들을 위한 패턴 언어 - 전문가의 어깨 너머로 배우며 암묵지를 흡수하는 법</em></p>
-<h2 id="section-8">The Story 1: The Manual Reader vs. The Shadow Observer (Programming)</h2>
-<p>두 명의 신입 개발자, 민수와 하나가 '대규모 분산 시스템의 장애 대응'을 배우고 있다.</p>
-<p><strong>민수의 학습법 (The Reader):</strong> 민수는 시스템 매뉴얼과 기술 문서를 탐독했다. "이론은 다 이해했어요. 장애가 나면 A 매뉴얼의 3페이지를 따르면 되겠죠?" 하지만 막상 실전 장애가 터졌을 때 민수는 당황했다. 상황은 매뉴얼과 조금씩 달랐고, 수많은 지표 중 무엇을 먼저 봐야 할지 판단하지 못했다. 지식은 있었지만 전문가의 '감각'이 없었다.</p>
-<p><strong>하나의 학습법 (The Apprentice):</strong> 하나는 시니어 개발자의 옆자리에 붙어 앉았다. (Shadowing) 시니어가 장애를 해결하는 과정을 숨죽여 지켜보았다. 시니어가 어떤 명령어를 먼저 치는지, 로그의 어떤 키워드에 집중하는지 관찰했다. "하나님, 지금 제가 이 지표를 보는 이유는 네트워크 지연이 의심되기 때문이에요." 시니어의 짧은 한마디와 손놀림을 통해, 하나는 책에 나오지 않는 '전문가의 직관'을 흡수했다. 하나는 지식뿐만 아니라 전문가의 '호흡'을 배웠다.</p>
-<h2 id="section-19">The Story 2: The Driver's License (Ordinary Life)</h2>
-<p>민수와 하나는 이제 막 운전면허를 땄다.</p>
-<p><strong>민수의 운전 (The Textbook Driver):</strong> 민수는 운전 교본을 수십 번 읽었다. "핸들은 10시 10분 방향으로 잡고, 브레이크는 서서히 밟는다." 하지만 실제 도로에 나가자 교본대로 되지 않았다. 뒤차의 경적 소리에 당황했고, 언제 차선을 변경해야 할지 그 '타이밍'을 알 수 없었다. 글로 배운 운전은 실전의 흐름을 이기지 못했다.</p>
-<p><strong>하나의 운전 (The Guided Student):</strong> 하나는 운전 경력 20년인 아버지 옆에서 연수를 받았다. 아버지는 핸들을 잡는 법보다 도로의 흐름을 읽는 법을 먼저 가르쳐주셨다. "하나야, 지금 저 앞차의 움직임을 봐. 곧 차선을 바꿀 것 같지?" 하나는 아버지가 언제 가속 페달에서 발을 떼는지, 골목길에서 어떻게 시야를 확보하는지 어깨 너머로 보며 그 감각을 익혔다. 전문가와 함께 도로를 달리는 경험을 통해 하나는 운전의 '암묵지'를 빠르게 흡수했다. 기술은 전수되는 것이 아니라 함께 함으로써 스며드는 것임을 하나는 깨달았다.</p>
-<h2 id="section-30">Context</h2>
-<p><a href="technical-community.html">기술 공동체</a> 안에서 실력을 키우고 싶다. 책과 강의를 통해 많은 지식을 쌓았지만, 실전에서 어떻게 적용해야 할지 막막한 상황이다.</p>
-<p>일상적인 상황: * 이론은 아는데 실전에서는 손이 떨어지지 않는다. * 전문가와 나의 차이가 무엇인지 정확히 모르겠다. * 프로젝트의 '맥락'이나 '관습'을 익히는 데 시간이 오래 걸린다. * 혼자 삽질하며 배우는 것이 너무 느리다고 느껴진다.</p>
-<p>당신은 지금 <strong>명시지(Explicit Knowledge)</strong>의 한계에 부딪혔으며, 이를 넘기 위해 전문가의 <strong>암묵지(Tacit Knowledge)</strong>가 필요하다.</p>
-<h2 id="section-43">Problem</h2>
-<p><strong>프로그래밍의 핵심적인 기술 중 상당수는 문서화하기 어려운 암묵지이며, 이는 혼자 공부해서는 얻기 힘들다.</strong></p>
-<ul>
-<li><strong>지식의 파편화:</strong> 책에 나오는 예제는 너무 깔끔해서 현실의 지저분한 문제를 해결하는 데 큰 도움이 되지 않습니다.</li>
-<li><strong>직관의 부재:</strong> 왜 수많은 선택지 중 '이것'을 선택했는지에 대한 전문가의 감각을 배울 기회가 없습니다.</li>
-<li><strong>성장 정체:</strong> 자신의 코드에 대한 피드백 없이 혼자 일하면 나쁜 습관이 고착화됩니다.</li>
-</ul>
-<h2 id="section-51">Solution</h2>
-<p><strong>관찰, 모방, 안내된 실습을 통해 전문가로부터 직접 배워라.</strong></p>
-<p>스승-제자(Master-Apprentice) 관계는 지식의 전수가 아니라 <strong>전문성의 계승</strong>입니다.</p>
-<h3 id="section-57">Principle 1: Observation and Shadowing (어깨 너머로 배우기)</h3>
-<p>전문가가 일하는 모습을 옆에서 가만히 지켜보십시오. * 그들이 사용하는 도구, 단축키, 검색 키워드, 코드를 읽는 순서를 관찰하십시오. * 질문은 나중에 하되 그들의 '행동 패턴'을 먼저 눈에 담으십시오.</p>
-<h3 id="section-62">Principle 2: Imitation (따라 하기)</h3>
-<p>전문가의 코드를 그대로 따라 쳐보고, 그들의 작업 리듬을 모방하십시오. * 왜 이런 이름을 붙였는지, 왜 이 시점에 리팩토링을 하는지 흉내 내며 그 의도를 체득하십시오. 모방은 가장 빠른 학습법입니다.</p>
-<h3 id="section-66">Principle 3: Guided Practice (지도를 받으며 실습하기)</h3>
-<p>작은 과제를 부여받고 전문가의 코칭 아래 직접 수행하십시오. * <a href="shared-mind.html">공유된 정신</a> (페어 프로그래밍)는 스승과 제자가 실시간으로 소통하는 가장 좋은 장입니다.</p>
-<h3 id="section-70">Principle 4: Reflective Dialogue (성찰적 대화)</h3>
-<p>작업이 끝난 후, 전문가와 왜 그렇게 했는지 대화하십시오. * "아까 그 상황에서 왜 이 지표를 먼저 보셨나요?" 전문가는 자신의 사고 과정을 설명하며 암묵지를 명시지로 변환해 줍니다(<a href="cognitive-microscope.html">인지 현미경</a>).</p>
-<h2 id="section-75">Real Examples</h2>
-<h3 id="section-77">Example 1: Code Review as Mentoring</h3>
-<p>단순히 "이거 고치세요"가 아니라, 시니어가 자신의 화면을 공유하며 직접 리팩토링하는 과정을 보여준다. 주니어는 시니어의 사고 흐름을 실시간으로 목격한다.</p>
-<h3 id="section-80">Example 2: Pair Programming with a Master</h3>
-<p>복잡한 버그를 잡을 때 시니어와 주니어가 한 조가 된다. 시니어는 Navigator로서 전략을 설명하고, 주니어는 Driver로서 전술을 실행한다.</p>
-<h2 id="section-84">Common Pitfalls</h2>
-<h3 id="section-86">"I'm annoying them" (방해될까 봐 미안해요)</h3>
-<p>진정한 전문가는 자신의 지식을 전수하는 것에서 큰 보람을 느낍니다. 예의를 갖추되 적극적으로 다가가십시오.</p>
-<h3 id="section-89">Blind Obedience (맹목적인 추종)</h3>
-<p>전문가의 방식을 왜 그런지 생각하지 않고 무조건 따르는 것. 항상 '의도'를 파악하려고 노력해야 합니다.</p>
-<h2 id="section-93">Connection to Other Patterns</h2>
-<ul>
-<li><strong><a href="technical-community.html">기술 공동체</a></strong> - 스승-제자 관계가 활발한 팀이 가장 강력한 기술 공동체입니다. <em>문화적 토양</em></li>
-<li><strong><a href="shared-mind.html">공유된 정신</a></strong> - 페어 프로그래밍은 마스터-어프렌티스 관계를 실천하는 최고의 도구입니다. <em>실천</em></li>
-<li><strong><a href="flowing-feedback.html">흐르는 피드백</a></strong> - 스승의 피드백은 제자의 성장을 가속화하는 촉매와 같습니다. <em>촉매</em></li>
-<li><strong><a href="cognitive-microscope.html">인지 현미경</a></strong> - 스승의 인지 과정을 들여다보는 것이 이 패턴의 핵심입니다. <em>인지적 수단</em></li>
-</ul>
-<h2 id="section-100">Signs of Success</h2>
-<ul>
-<li>코드를 짤 때 "마스터라면 이 상황에서 어떻게 했을까?"를 상상하게 된다.</li>
-<li>전문가의 작업 속도와 품질에 서서히 근접해간다.</li>
-<li>팀 전체에 "배우고 가르치는 것"이 자연스러운 문화로 자리 잡는다.</li>
-<li>언젠가 당신이 누군가의 마스터가 되어 지식을 전수하고 있다.</li>
-</ul>
-<h2 id="section-107">The Ultimate Insight</h2>
-<p><strong>전문성은 책에 적히는 순간 생명력을 잃는다. 오직 사람과 사람 사이의 만남을 통해서만 살아있는 채로 전달된다.</strong></p>
-<p>스승을 찾으십시오. 그들의 기술뿐만 아니라 철학과 태도를 배우십시오. 혼자서 10년 걸릴 길을 전문가의 손을 잡고 1년 만에 통과하십시오. 그것이 거장의 어깨 위에서 세상을 보는 방법입니다.</p>
-<hr />
-    </article>
-
-    <footer>
-      <nav class="detail-neighbors" aria-label="다음 읽을 글">
-        <a rel="prev" href="flowing-feedback.html">이전 · 흐르는 피드백</a>
-        <a rel="next" href="craft-path.html">다음 · 기예의 길</a>
-      </nav>
-      <p><a href="../#inventory">패턴 목록</a> · <a href="https://wiki.wooridle.net/MasterApprentice">위키 원문</a></p>
-    </footer>
-  </main>
+  <p><a href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/master-apprentice.html">새 주소로 이동</a></p>
 </body>
 </html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Designing Together</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/participatory-design.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/participatory-design.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/participatory-design.html">
+  <link rel="stylesheet" href="../book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Pattern Atlas">
+    <a href="../?map=participatory-design#pattern-map">Pattern Atlas</a>
+    <a href="../../ko/thoughtful-programmer/patterns/participatory-design.html" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>Designing Together</h1>
+    </header>
+    <details class="contents">
+      <summary>On this page</summary>
+      <ol>
+          <li><a href="#section-8">The Story 1: The Ivory Tower vs. The Shared Blueprint (Programming)</a></li>
+          <li><a href="#section-19">The Story 2: The Family Dinner (Ordinary Life)</a></li>
+          <li><a href="#section-30">Context</a></li>
+          <li><a href="#section-43">Problem</a></li>
+          <li><a href="#section-51">Solution</a></li>
+          <li><a href="#section-78">Real Examples</a></li>
+          <li><a href="#section-87">Common Pitfalls</a></li>
+          <li><a href="#section-96">Connection to Other Patterns</a></li>
+          <li><a href="#section-103">Signs of Success</a></li>
+          <li><a href="#section-110">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p>Pattern Language for Junior Developers - How to Create a Living Space by Building, Feedbacking, and Living with Users</p>
+<h2 id="section-8">The Story 1: The Ivory Tower vs. The Shared Blueprint (Programming)</h2>
+<p>Two developers, Minsu and Hana, are designing a 'Hospital Reservation System'.</p>
+<p><strong>Minsu’s Design (The Ivory Tower):</strong> Minsu is an expert. He sat alone in his room and drew blueprints using the latest architecture and elegant UI components. "The doctors will like it if I make it perfect, right?" However, when the doctors saw the result a month later, they were flustered. "We need to look at the patient charts while making reservations, and we have to keep switching screens. This is unusable." Minsu had to return to his room and redo the design.</p>
+<p><strong>Hana’s Design (The Shared Blueprint):</strong> Hana went to the hospital. She sat alongside the doctors and nurses and listened to the pattern language they used. "God, the 'Appointment During Treatment' pattern is important." Hana drew clumsy pictures on a piece of paper and asked, "What if we put a small 'Reservation Quick Menu' next to the chart?" Hana did not complete the design in advance. She incorporated the sense of the field into the design by <strong>driving stakes and tying threads</strong> with the users. A month later, the doctors were thrilled to see the system they had built together.</p>
+<h2 id="section-19">The Story 2: The Family Dinner (Ordinary Life)</h2>
+<p>Minsu and Hana decided to prepare a meal for a family gathering that evening.</p>
+<p><strong>Minsu’s Cooking (The Surprise Chef):</strong> Minsu wanted to surprise his family, so he decided the menu alone and went grocery shopping. He locked the kitchen door and struggled for three hours to complete a splendid 'Seafood Dish'. "Ta-da! It must be delicious, right?" However, the family sitting at the table made awkward expressions. It turned out that his nephew had a seafood allergy, and his mother was undergoing dental treatment for several days and could not eat hard foods. Minsu's sincerity had become a 'splendid castle' that no one could inhabit.</p>
+<p><strong>Hana’s Cooking (The Participatory Meal):</strong> One time, before buying ingredients, Hana gathered the family in the living room. "What would you like to eat for dinner tonight? Is there anything you can't eat?" Hana listened to the family's stories and adjusted the menu on the spot. "Since Mother doesn't feel well, I will serve soft sweet pumpkin porridge." While cooking, Hana also asked the family for their taste to adjust the seasoning. The dinner they made together became the warmest and most delicious 'living feast' for everyone. Hana realized once again that true design begins with the conversation with the people who will live there.</p>
+<h2 id="section-30">Context</h2>
+<p>We are trying to understand the problem space through <a href="two-worlds.html">The Two Worlds of Problem and Solution</a> and building the domain language with <a href="language-building.html">Building a Language</a>. Now, we are in a situation where we need to make concrete design decisions.</p>
+<p>Everyday situation: * Starting implementation just by looking at the requirements document. * Coding by guessing, "the user will probably use it like this." * Developers thought it was perfect, but actual users found it difficult. * Not considering how technical decisions affect the user experience (UX).</p>
+<p>You are building a house without asking the opinion of the people who will live in it.</p>
+<h2 id="section-43">Problem</h2>
+<p><strong>Professional design that excludes the user, while perhaps technically excellent, destroys the lives of those who actually reside there.</strong></p>
+<ul>
+<li><strong>Dead space:</strong> A system that does not align with the user's actual events causes stress and is eventually ignored.</li>
+<li><strong>The swamp of rework:</strong> The situation where actual requirements are discovered later, leading to the need to restructure the entire system repeatedly.</li>
+<li><strong>Absence of Empathy:</strong> Developers become slaves to the tools, becoming engrossed only in technical satisfaction and ignoring the suffering of the user.</li>
+</ul>
+<h2 id="section-51">Solution</h2>
+<p>Involve actual residents (users/colleagues) in the entire process of design and construction, and make decisions by resonating with their senses in the field.</p>
+<p>Christopher Alexander argued that "people should build the homes they live in themselves." In software, the developer is merely an assistant providing tools and languages; the real designer should be the user.</p>
+<h3 id="section-57">Principle 1: Design with, not for</h3>
+<p>Treat users not as 'subjects of investigation' but as 'co-designers'. * Do not take the design away when it is finished. Show them a rough drawing (<a href="rough-whole-first.html">The Rough Whole First</a>) and let them fix it themselves. * Make the language they use become the pattern language of the system.</p>
+<h3 id="section-62">Principle 2: On-site Imagination</h3>
+<p>Do not only think in front of the monitor; go to the ground (site) where the actual software is being used. * Observe how the user works and feel their rhythm. * Asking on the spot in the field, "What if we had this button here?" is better than a hundred meetings.</p>
+<h3 id="section-67">Principle 3: Shared Language</h3>
+<p>Do not overwhelm users with technical jargon. * Make users use the domain language created through <a href="language-building.html">Building a Language</a> as well. * Only when a common language is established can in-depth discussions be possible.</p>
+<h3 id="section-72">Principle 4: Construction as Dialogue</h3>
+<p>The implementation process must also be a gradual dialogue. * Show the progress of growing little by little (<a href="organic-growth.html">Organic Growth</a>), and let them touch it themselves to feel whether it is "alive or dead". * <strong>Scope Negotiation:</strong> About 30 to 40 minutes before the work is finished, if it seems difficult to complete as expected, immediately inform the user (or interviewer/colleague) of the situation and discuss "where to focus and what to discard". Accurately estimate your capabilities and time and present alternatives is the attitude of a true expert.</p>
+<h2 id="section-78">Real Examples</h2>
+<h3 id="section-80">Example 1: Pair Design with Users</h3>
+<p>In the planning stage, the designer, developer, and domain expert decide the architecture on the spot while looking at one screen. To the question, "What if this data were shown here?", the developer immediately answers the technical feasibility, and the expert answers the work usefulness.</p>
+<h3 id="section-83">Example 2: The Living Prototype</h3>
+<p>Take the working prototype to the site. Observe the expressions of the user actually pressing the button. Capture the moment of hesitation and modify the logic or UI right there. This is the practice of true <a href="present-moment.html">The Present Moment</a>.</p>
+<h2 id="section-87">Common Pitfalls</h2>
+<h3 id="section-89">"Users don't know what they want"</h3>
+<p>They may not know 'how' to technically implement it, but they know better than anyone 'how' their lives should be made easier. Trust their instinctive sense.</p>
+<h3 id="section-92">Fear of Interruption</h3>
+<p>Worrying that the code will become messy if the user keeps changing their words. If there are <a href="baby-steps.html">Baby Steps</a> and <a href="clean-isolation.html">Clean Isolation</a>, they are not afraid of change. Rather, making something wrong is the biggest waste.</p>
+<h2 id="section-96">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="two-worlds.html">The Two Worlds of Problem and Solution</a></strong> - Inviting the user, who is the owner of the problem space, to the threshold of the solution space. 'Bridge'</li>
+<li><strong><a href="language-building.html">Building a Language</a></strong> - The process of creating a living language shared by the entire community. 'Tools'</li>
+<li><strong><a href="organic-growth.html">Organic Growth</a></strong> - The system grows by taking the user's feedback as nourishment. 'Power'</li>
+<li><strong><a href="rough-whole-first.html">The Rough Whole First</a></strong> - Leaving room for the user to intervene (awkwardness) is the core of participation. 'Attitude'</li>
+</ul>
+<h2 id="section-103">Signs of Success</h2>
+<ul>
+<li>The user looks at the system and feels excited, 'This is exactly what I wanted!'</li>
+<li>The developer clearly understands the business value of the technical decision.</li>
+<li>Feedback after deployment, 'It wasn't this,' is significantly reduced.</li>
+<li>The system operates in harmony with the actual events of the domain.</li>
+</ul>
+<h2 id="section-110">The Ultimate Insight</h2>
+<p><strong>The most beautiful house is the one where the people living there themselves hammered the nails and built the bricks together.</strong></p>
+<p>The developer should not be a power holder showing off knowledge, but a sculptor who realizes people's desires. Listen to the voices of the users and place them at the center of the design. The system they love is the truly living system.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="Nearby entries">
+        <a rel="prev" href="technical-community.html">Previous · A Technical Community</a>
+        <a rel="next" href="shared-mind.html">Next · A Shared Mind</a>
+      </nav>
+      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/ParticipatoryDesign">Korean wiki source</a></p>
+    </footer>
+  </main>
+</body>
+</html>

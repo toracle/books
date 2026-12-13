@@ -3,104 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Intuitive Choice</title>
-  <link rel="canonical" href="https://toracle.github.io/books/thinking-developer/patterns/instinctive-choice.html">
-  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/instinctive-choice.html">
-  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/instinctive-choice.html">
-  <link rel="stylesheet" href="../book.css">
+  <title>Continue to the new address</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/instinctive-choice.html">
+  <script>
+    location.replace(document.querySelector('link[rel="canonical"]').href + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://toracle.github.io/books/thoughtful-programmer/patterns/instinctive-choice.html"></noscript>
 </head>
 <body>
-  <nav class="topbar" aria-label="Pattern Atlas">
-    <a href="../?map=instinctive-choice#pattern-map">Pattern Atlas</a>
-    <a href="../../ko/thinking-developer/patterns/instinctive-choice.html" lang="ko" hreflang="ko">한국어</a>
-  </nav>
-
-  <main class="container detail">
-    <header class="book-header">
-      <h1>Intuitive Choice</h1>
-    </header>
-    <details class="contents">
-      <summary>On this page</summary>
-      <ol>
-          <li><a href="#section-8">The Story 1: The Logical Analysis vs. The Snap Judgment (Programming)</a></li>
-          <li><a href="#section-13">The Story 2: The Firefighter&#x27;s Sense (Ordinary Life)</a></li>
-          <li><a href="#section-24">Context</a></li>
-          <li><a href="#section-35">Problem</a></li>
-          <li><a href="#section-43">Solution</a></li>
-          <li><a href="#section-62">Real Examples</a></li>
-          <li><a href="#section-71">Common Pitfalls</a></li>
-          <li><a href="#section-80">Connection to Other Patterns</a></li>
-          <li><a href="#section-87">Signs of Success</a></li>
-          <li><a href="#section-94">The Ultimate Insight</a></li>
-      </ol>
-    </details>
-
-    <article class="detail-text">
-<p>Pattern Language for Junior Developers - Finding the Best Path Instantly with the Sense Forged by Thousands of Experiences</p>
-<h2 id="section-8">The Story 1: The Logical Analysis vs. The Snap Judgment (Programming)</h2>
-<p>Two developers, Minsu and Hana, are reviewing 'the interface design of a new API'. Minsu compares various design principles (SOLID, DRY, etc.) one by one. It took two hours to analyze, but he still lacked certainty. Hana, upon seeing the design, immediately said, "This is option A. When I've done similar things before, this kind of structure always turned out well." Hana knew the answer through 'intuition' before logical analysis. Her brain remembered thousands of similar patterns, and as soon as she saw the situation, she matched it with the most suitable pattern.</p>
-<h2 id="section-13">The Story 2: The Firefighter's Sense (Ordinary Life)</h2>
-<p>Minsu and Hana are undergoing firefighter training.</p>
-<p><strong>Minsu’s Judgment (The Rule Follower):</strong> Minsu recalls the manual at the fire scene. "Check oxygen concentration, check the color of the flame, check the building structure..." Just as Minsu was trying to decide whether to enter by logically analyzing all the variables, the flames had already intensified. Minsu could not make a decision when the data was insufficient.</p>
-<p><strong>Hana’s Judgment (The Instinctive Sense):</strong> Hana felt a chill as soon as she stood at the building entrance. "Don't go in now. Backdraft is going to happen!" Although Hana could not logically explain why she felt that way, the 'flow of air' and 'subtle sounds' she had experienced in countless fire scenes sent a warning to her subconscious. Immediately after Hana made the firefighters retreat, the building was engulfed in flames with a massive explosion. Hana knew that thousands of practical experiences had condensed into an 'instinct for survival'.</p>
-<h2 id="section-24">Context</h2>
-<p>You have spent years following the <a href="craft-path.html">The Path of the Craft</a> and solving a wide range of problems in a <a href="technical-community.html">A Technical Community</a>. You are now at a stage of the craft where you often sense “this is right” without having to analyze the decision from scratch.</p>
-<p>Everyday situations: * As soon as looking at the code, one gets a 'feeling' of where the problem is. * The hand moves first before explaining why. * Instinctively presents the decisive direction in complex design meetings. * Often says, "It just seems natural."</p>
-<h2 id="section-35">Problem</h2>
-<p><strong>If you rely only on logical analysis for all decisions, the speed of decision-making slows down, and it is easy to miss complex contexts.</strong></p>
-<ul>
-<li><strong>Analysis Paralysis:</strong> You cannot make decisions in time because you consider too many variables.</li>
-<li><strong>Loss of Context:</strong> You ignore the subtle 'quality' feeling that cannot be explained by numbers or principles.</li>
-<li><strong>Increased Fatigue:</strong> If you spend energy on every minor decision, you cannot concentrate on what is truly important.</li>
-</ul>
-<h2 id="section-43">Solution</h2>
-<p><strong>Trust your "Pattern Recognition" ability to enable fast decision-making based on experiential intuition, and develop it.</strong></p>
-<p>This follows Gary Klein's 'Recognition-Primed Decision Making' model.</p>
-<h3 id="section-49">Principle 1: Trust Your Gut</h3>
-<p>Do not ignore feelings like "something feels off" or "this looks clean." Your subconscious already holds data of numerous past successes and failures. Intuition is the high-speed calculation result sent by the brain.</p>
-<h3 id="section-52">Principle 2: Feedback Refines Intuition</h3>
-<p>Intuition can be wrong. When it is wrong, it is the best opportunity to correct the intuition. Check the results immediately through <a href="tight-loop.html">A Tight Feedback Loop</a>, and if they differ from your expectation, correct the distortion of your senses through <a href="active-reflection.html">Reflection in Action</a>.</p>
-<h3 id="section-55">Principle 3: Pattern Hunting</h3>
-<p>Observe many good code and bad code habitually. Build a database of 'good forms' in the brain through <a href="pattern-hunting.html">Hunting for Patterns</a>. The richer the database, the sharper your intuition becomes.</p>
-<h3 id="section-58">Principle 4: Post-hoc Rationalization</h3>
-<p>Try to explain the decision made by intuition with logic later. In the process of analyzing "Why did my intuition choose this?", the tacit knowledge turns into an explicit one (<a href="cognitive-microscope.html">The Cognitive Microscope</a>).</p>
-<h2 id="section-62">Real Examples</h2>
-<h3 id="section-64">Example 1: The Code Smell Sense</h3>
-<p>An experienced developer smells the code just by looking at it before reading it. The sense of finding the problem spot through visual pattern matching.</p>
-<h3 id="section-67">Example 2: The "Just Right" Interface</h3>
-<p>The master, who has pondered numerous names, instinctively senses which name 'fits best' in a specific context (<a href="names-as-design.html">Naming as Design</a>).</p>
-<h2 id="section-71">Common Pitfalls</h2>
-<h3 id="section-73">"Arrogant Intuition"</h3>
-<p>Mistaking unfounded stubbornness for intuition. Intuition must be accompanied by verification (<a href="tiny-experiment.html">A Tiny Experiment</a>) and reflection (<a href="thinking-mirror.html">A Mirror for Thinking</a>).</p>
-<h3 id="section-76">Lack of Experience</h3>
-<p>A junior hastily using intuition without practice. Intuition is not a shortcut but 'compressed logic'.</p>
-<h2 id="section-80">Connection to Other Patterns</h2>
-<ul>
-<li><strong><a href="pattern-hunting.html">Hunting for Patterns</a></strong> - The activity of collecting the patterns that become the material for intuition. 'Material'.</li>
-<li><strong><a href="artisan-mind.html">The Artisan’s Mind</a></strong> - Intuition is the master's core ability to handle technology as a craft. 'Philosophy'.</li>
-<li><strong><a href="active-reflection.html">Reflection in Action</a></strong> - The skill of observing and correcting intuition during practice. 'Correction'.</li>
-<li><strong><a href="cognitive-microscope.html">The Cognitive Microscope</a></strong> - A tool for looking inside the black box called intuition. 'Analysis'.</li>
-</ul>
-<h2 id="section-87">Signs of Success</h2>
-<ul>
-<li>When a problem is seen, several solutions immediately come to mind.</li>
-<li>There is no hesitation in choosing the one that seems most appropriate among them.</li>
-<li>Ultimately, the decision made reveals that it was the best even when analyzed later.</li>
-<li>It becomes a flowing process rather than the work that coding struggles with (Effort).</li>
-</ul>
-<h2 id="section-94">The Ultimate Insight</h2>
-<p><strong>The best logic appears in the form of intuition.</strong></p>
-<p>Intuition is not magic, but the pinnacle of efficiency shown by a highly trained brain. Trust your senses. But do not neglect daily practice and reflection so that those senses remain sharp.</p>
-<hr />
-    </article>
-
-    <footer>
-      <nav class="detail-neighbors" aria-label="Nearby entries">
-        <a rel="prev" href="craft-path.html">Previous · The Path of the Craft</a>
-        <a rel="next" href="pattern-hunting.html">Next · Hunting for Patterns</a>
-      </nav>
-      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/InstinctiveChoice">Korean wiki source</a></p>
-    </footer>
-  </main>
+  <p><a href="https://toracle.github.io/books/thoughtful-programmer/patterns/instinctive-choice.html">Continue to the new address</a></p>
 </body>
 </html>

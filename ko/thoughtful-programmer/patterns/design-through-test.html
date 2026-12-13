@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>테스트로 설계하기</title>
+  <link rel="canonical" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/design-through-test.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/design-through-test.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/design-through-test.html">
+  <link rel="stylesheet" href="../../../thoughtful-programmer/book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="패턴 지도">
+    <a href="../?map=design-through-test#pattern-map">패턴 지도</a>
+    <a href="../../../thoughtful-programmer/patterns/design-through-test.html" lang="en" hreflang="en">English</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>테스트로 설계하기</h1>
+    </header>
+    <details class="contents">
+      <summary>이 글의 목차</summary>
+      <ol>
+          <li><a href="#section-8">The Story 1: The Imtestable Fortress vs. The User&#x27;s Wish (Programming)</a></li>
+          <li><a href="#section-27">The Story 2: The Cardboard Sofa (Ordinary Life)</a></li>
+          <li><a href="#section-38">Context</a></li>
+          <li><a href="#section-51">Problem</a></li>
+          <li><a href="#section-58">Solution</a></li>
+          <li><a href="#section-82">Real Examples</a></li>
+          <li><a href="#section-91">Common Pitfalls</a></li>
+          <li><a href="#section-100">Connection to Other Patterns</a></li>
+          <li><a href="#section-107">Signs of Success</a></li>
+          <li><a href="#section-114">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p><em>주니어 개발자들을 위한 패턴 언어 - 테스트를 검증 도구가 아닌 설계 도구로 사용하는 방법</em></p>
+<h2 id="section-8">The Story 1: The Imtestable Fortress vs. The User's Wish (Programming)</h2>
+<p>두 명의 개발자, 민수와 하나가 '주문 할인 계산기'를 만들고 있다.</p>
+<p><strong>민수의 접근 (Implementation First):</strong> 민수는 할인 로직의 모든 복잡한 경우의 수를 생각하며 <code>DiscountManager</code> 클래스를 구현했다. "데이터베이스에서 사용자 등급을 가져오고, 현재 진행 중인 이벤트를 API로 조회하고..." 코드를 다 짠 후, 그는 테스트를 작성하려고 했다. "어... 테스트에서 데이터베이스 연결을 어떻게 흉내 내지? API 서버가 죽으면 테스트도 실패하나?" 민수의 코드는 외부 세상과 너무 단단히 결합되어 있어서, 테스트를 하려면 거대한 설정이 필요했다. 결국 그는 테스트 작성을 포기했다.</p>
+<p><strong>하나의 접근 (Test First):</strong> 하나는 구현을 시작하기 전에, 자신이 이 코드를 <strong>어떻게 사용하고 싶은지</strong> 상상하며 테스트부터 적었다.</p>
+<pre><code>test &quot;VIP user gets 10% discount&quot; {
+  calculator = DiscountCalculator(user_grade=&quot;VIP&quot;)
+  price = calculator.apply(10000)
+  assert price == 9000
+}</code></pre>
+<p>"데이터베이스? API? 그건 나중에 생각하자. 지금 중요한 건 계산 로직이야." 하나는 테스트가 요구하는 대로 <code>DiscountCalculator</code>를 만들었다. 필요한 데이터는 생성자로 받게 설계되었다. 결과적으로 하나의 코드는 외부 의존성 없이 순수한 로직만 남았고, 사용하기 쉬웠으며, 테스트하기도 쉬웠다.</p>
+<h2 id="section-27">The Story 2: The Cardboard Sofa (Ordinary Life)</h2>
+<p>민수와 하나는 거실에 놓을 커다란 '코너 소파'를 사려고 고민 중이다.</p>
+<p><strong>민수의 구매 (The Buy First):</strong> 민수는 가구 매장에서 본 소파의 세련된 디자인에 매료되어 즉시 주문했다. "우리 거실에 놓으면 정말 멋질 거야." 며칠 뒤 소파가 배달되었지만, 문제가 생겼다. 소파가 생각보다 너무 커서 거실의 통로를 막아버렸고, TV와의 거리도 너무 가까워 눈이 아팠다. 민수는 거실 가구 배치를 전부 다시 고민하거나 비싼 위약금을 물고 반품해야 하는 상황에 처했다.</p>
+<p><strong>하나의 구매 (The Simulation First):</strong> 하나는 소파를 주문하기 전, 재활용 분리수거장에서 큰 종이 박스들을 모아왔다. 그녀는 소파가 놓일 자리에 박스들을 소파 크기만큼 쌓아두고 며칠을 생활해 보았다. "음, 박스가 여기 있으니 베란다 나갈 때 조금 불편하네. 소파 길이를 20cm만 줄인 모델로 사야겠어." 하나는 실제 물건을 들여놓기 전에 '사용 경험'을 먼저 테스트해 봄으로써, 자신의 거실에 가장 완벽하게 어울리는 설계를 찾아냈다. 소망하는 결과를 미리 시뮬레이션하는 것이 최선의 선택을 만드는 길임을 하나는 알고 있었다.</p>
+<h2 id="section-38">Context</h2>
+<p>새로운 기능을 구현해야 한다. 요구사항은 어느 정도 이해했다(<a href="tiny-experiment.html">아주 작은 실험</a> &amp; <a href="two-worlds.html">문제와 해결의 두 세계</a>). 이제 코드를 작성하려고 한다.</p>
+<p>일상적인 상황: * "구현 다 하고 테스트 짜야지"라고 생각한다. * 막상 구현 후 테스트를 짜려니, 의존성 주입이 어려워 막막하다. * 코드가 복잡해져서 "이걸 어떻게 호출해야 하지?" 스스로도 헷갈린다. * 테스트 코드가 비즈니스 로직보다 더 복잡해진다(Mock 떡칠).</p>
+<p>당신은 테스트를 <strong>숙제(Verification)</strong>로 여기고 있다. 하지만 테스트는 <strong>설계(Design)</strong>의 기회다.</p>
+<h2 id="section-51">Problem</h2>
+<p><strong>구현을 먼저 하면, "작동하는 코드"는 얻을 수 있지만 "사용하기 편한 코드"는 얻기 힘들다.</strong></p>
+<p>구현 관점에서 코드를 짜면 내부 구현의 편의성을 우선하게 된다. "여기서 DB 바로 조회하면 편하겠네"라고 생각하는 순간 결합도는 높아지고, 나중에 이 코드를 사용하는 쪽(클라이언트)이나 테스트 코드에서 보면 사용하기가 끔찍하게 불편하다는 것을 발견한다.</p>
+<h2 id="section-58">Solution</h2>
+<p><strong>코드를 작성하기 전에, 그 코드를 사용하는 테스트를 먼저 작성하라.</strong></p>
+<p>Allen Holub은 "Design by Coding"을 강조했다. 설계(Design)는 도면을 그리는 것이 아니라 코드를 작성하는 과정 그 자체다. 따라서 테스트를 먼저 작성하는 것은 구현 전에 설계를 수행하는 가장 구체적인 활동이다.</p>
+<h3 id="section-64">Principle 1: Coding IS Design (코딩이 곧 설계다)</h3>
+<p>실제 설계 결정은 코드를 타이핑하는 순간 일어난다. * 테스트를 작성하는 것은 "무엇을 만들 것인가(Spec)"와 "어떻게 사용할 것인가(Interface)"를 결정하는 <strong>설계 행위</strong>입니다. * 구현 코드를 작성하는 것은 그 설계를 만족시키는 <strong>건축(Construction) 행위</strong>입니다.</p>
+<h3 id="section-69">Principle 2: Test is the First Client (테스트는 첫 번째 클라이언트다)</h3>
+<p>테스트 코드는 당신이 만드는 모듈의 첫 번째 사용자입니다. * 테스트를 짜기 힘들다면 당신의 설계가 나쁜 것입니다. * 테스트에서 준비 과정(Setup)이 너무 길다면 의존성이 너무 많은 것입니다. * 테스트 이름을 짓기 어렵다면 함수가 너무 많은 일을 하는 것입니다.</p>
+<h3 id="section-75">Principle 3: Wishful Thinking (소망적 사고)</h3>
+<p>구현 방법을 고민하지 말고, <strong>"이런 인터페이스가 있었으면 좋겠다"</strong>는 소망을 코드로 적으십시오. 소망대로 테스트를 작성하면, 코드는 자연스럽게 느슨한 결합과 높은 응집도를 가지게 됩니다.</p>
+<h3 id="section-78">Principle 4: Externalize Dependencies (의존성 드러내기)</h3>
+<p>테스트를 먼저 짜면 숨겨진 의존성을 사용할 수 없습니다. 자연스럽게 필요한 모든 것을 인자나 생성자로 받게 되며, 이것이 바로 의존성 주입(DI)의 본질입니다.</p>
+<h2 id="section-82">Real Examples</h2>
+<h3 id="section-84">Example 1: Decoupling Time</h3>
+<p>"오후 10시 이후에는 주문 불가" 로직에서 시스템 시간을 직접 쓰는 대신 <code>Clock</code> 인터페이스를 주입받도록 설계하여, 테스트에서 시간을 마음대로 조작할 수 있게 함.</p>
+<h3 id="section-87">Example 2: Interface Discovery</h3>
+<p>복잡한 파싱 로직을 구현하기 전, 파일 경로를 넘길지 <code>File</code> 객체를 넘길지 테스트 코드를 먼저 써보며 가장 사용하기 편한 API 구조를 결정함.</p>
+<h2 id="section-91">Common Pitfalls</h2>
+<h3 id="section-93">"Test First takes too long" (너무 오래 걸려요)</h3>
+<p>처음에는 느리지만, 디버깅 시간과 나중에 구조를 뜯어고치는 시간을 포함하면 훨씬 빠릅니다.</p>
+<h3 id="section-96">Testing Implementation Details</h3>
+<p>테스트가 "어떻게(How)"를 검증하면 안 됩니다. 행동(Behavior)과 인터페이스(Interface)를 테스트하십시오.</p>
+<h2 id="section-100">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="baby-steps.html">아기 걸음</a></strong> - 테스트를 하나 만들고(Red), 구현하고(Green), 리팩토링하는 사이클이 BabyStep의 리듬입니다. <em>실천</em></li>
+<li><strong><a href="tiny-experiment.html">아주 작은 실험</a></strong> - 설계를 확신할 수 없을 때, 테스트로 "사용 경험"을 실험해봅니다. <em>검증</em></li>
+<li><strong><a href="clean-isolation.html">깨끗한 격리</a></strong> - 테스트하기 쉬운 코드는 격리된 코드입니다. DesignThroughTest는 격리를 유도합니다. <em>결과</em></li>
+<li><strong><a href="language-building.html">우리만의 언어 짓기</a></strong> - 테스트 코드는 도메인 언어로 쓰여진 첫 번째 문서입니다. <em>표현</em></li>
+</ul>
+<h2 id="section-107">Signs of Success</h2>
+<ul>
+<li>코드를 구현할 때 "이거 어떻게 테스트하지?"라는 고민을 하지 않는다.</li>
+<li>클래스나 함수의 의존성이 명확하게 생성자에 드러난다.</li>
+<li>테스트 코드가 문서처럼 읽혀서, 사용법을 알기 위해 테스트를 본다.</li>
+<li>모듈 간의 결합도가 낮아서 하나만 떼어내어 재사용하기 쉽다.</li>
+</ul>
+<h2 id="section-114">The Ultimate Insight</h2>
+<p><strong>테스트는 버그를 찾기 위한 것이 아닙니다. 테스트는 설계의 결함을 찾기 위한 것입니다.</strong></p>
+<p>테스트를 먼저 작성하는 순간, 당신은 구현자가 아니라 사용자가 됩니다. 사용자 관점에서 설계된 코드는 언제나 구현자 관점에서 설계된 코드보다 낫습니다.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="다음 읽을 글">
+        <a rel="prev" href="clean-isolation.html">이전 · 깨끗한 격리</a>
+        <a rel="next" href="technical-community.html">다음 · 기술 공동체</a>
+      </nav>
+      <p><a href="../#inventory">패턴 목록</a> · <a href="https://wiki.wooridle.net/DesignThroughTest">위키 원문</a></p>
+    </footer>
+  </main>
+</body>
+</html>

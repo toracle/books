@@ -3,100 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Present Moment</title>
-  <link rel="canonical" href="https://toracle.github.io/books/thinking-developer/patterns/present-moment.html">
-  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/present-moment.html">
-  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/present-moment.html">
-  <link rel="stylesheet" href="../book.css">
+  <title>Continue to the new address</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/present-moment.html">
+  <script>
+    location.replace(document.querySelector('link[rel="canonical"]').href + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://toracle.github.io/books/thoughtful-programmer/patterns/present-moment.html"></noscript>
 </head>
 <body>
-  <nav class="topbar" aria-label="Pattern Atlas">
-    <a href="../?map=present-moment#pattern-map">Pattern Atlas</a>
-    <a href="../../ko/thinking-developer/patterns/present-moment.html" lang="ko" hreflang="ko">한국어</a>
-  </nav>
-
-  <main class="container detail">
-    <header class="book-header">
-      <h1>The Present Moment</h1>
-    </header>
-    <details class="contents">
-      <summary>On this page</summary>
-      <ol>
-          <li><a href="#section-8">The Story: The Mental Model vs. The Raw Reality</a></li>
-          <li><a href="#section-27">Context</a></li>
-          <li><a href="#section-40">Problem</a></li>
-          <li><a href="#section-49">Solution</a></li>
-          <li><a href="#section-76">Real Examples</a></li>
-          <li><a href="#section-94">Common Pitfalls</a></li>
-          <li><a href="#section-109">Connection to Other Patterns</a></li>
-          <li><a href="#section-116">Signs of Success</a></li>
-          <li><a href="#section-123">The Ultimate Insight</a></li>
-      </ol>
-    </details>
-
-    <article class="detail-text">
-<p>Pattern Language for Junior Developers - How to face what is actually happening instead of thinking 'it must be this way'</p>
-<h2 id="section-8">The Story: The Mental Model vs. The Raw Reality</h2>
-<p>Two developers, Minsu and Hana, are seeing an error in 'payment amount calculation'.</p>
-<p><strong>Minsu’s Approach (The Wishful Thinker):</strong> Minsu stares at the code and mutters. "This must be 10,000 won. The logic is perfect." He doesn't believe what is written in the log, <code>0원</code>. "Is the server strange? Is it a cache problem?" Minsu cannot accept the fact that his code is wrong, so he wastes time suspecting other places (server settings, framework bugs). He is trapped in what 'should be'.</p>
-<p><strong>Hana’s Approach (The Observer):</strong> One is to read the log printed on the monitor exactly as it is. It says <code>0원</code> in the log. It's different from what I think, but this is the truth now. She decided to abandon her belief (Mental Model) and follow reality. To get 0 won... this <code>if</code> must be <code>false</code>. Then this variable means <code>null</code>? Instead of trusting the code, Hana trusted the execution result. She found that the input data was empty in 5 minutes.</p>
-<h2 id="section-27">Context</h2>
-<p>A bug has occurred or the code does not operate as intended. I want to do <a href="detective-work.html">Detective Work</a>, but I just don't understand.</p>
-<p>Everyday situation: * 'Why isn't this working? I clearly coded it correctly!' she shouts. * She closes it without reading the error message. * You begin to suspect the compiler or library, not your own code. * When simulating in your mind, it is perfect, so you cannot even imagine what went wrong.</p>
-<p>You are not seeing the execution (terrain) while looking at the code (map).</p>
-<h2 id="section-40">Problem</h2>
-<p>If you obsess over what you think 'should happen,' you cannot see what is 'actually happening' right now.</p>
-<p>Our brain does not see reality as it is, but has a tendency to see it as we expect (confirmation bias). * Ignore evidence: You ignore the clear error messages logged and tell yourself, 'this doesn't matter.' * Hypothetical problem solving: The actual bug is in A, but you assume B is the problem and fix B. * Denial of reality: The pride that 'my logic is perfect' hides the truth.</p>
-<h2 id="section-49">Solution</h2>
-<p>Let go of both expectations and assumptions, and accept only the phenomena visible before you (Data, Log, Error) as the sole truth.</p>
-<p>Just as in meditation, focus on the breath in programming, you must focus on the <strong>data</strong>.</p>
-<h3 id="section-55">Principle 1: The Map is Not the Territory</h3>
-<p>The code you write (Source Code) is just the map. The actual running process (Process) is the territory. * If the map is different from the territory, the map is wrong. * Do not look at the code; check the state of the running process (memory, variable values).</p>
-<h3 id="section-60">Principle 2: Read the Error Message Out Loud</h3>
-<p>The error message is the most honest letter the system sends you. * Do not skim it carelessly. * "NullPointerException at line 45" is the clear fact that "the variable on line 45 is empty." Do not reply with "That can't be right."</p>
-<h3 id="section-65">Principle 3: Verify Your Assumptions</h3>
-<p>Do not think, "This variable must be 5." * Do not believe anything until you have visually confirmed <code>5</code> after doing <code>print(x)</code>. * All bugs occur when what you assumed was 'obvious' is not obvious.</p>
-<h3 id="section-70">Principle 4: Humble Observation</h3>
-<p>Acknowledge that you might be wrong. * "The computer does not lie. I must have missed something." * This mindset guides you to the correct path of <a href="detective-work.html">Detective Work</a>.</p>
-<h2 id="section-76">Real Examples</h2>
-<h3 id="section-78">Example 1: The "Impossible" Bug</h3>
-<p>"The data is not in the DB. The storage code is perfect!" Delusion (Minsu):"Did the transaction roll back? Is it a DB driver bug?" (Blaming the distant) Present Moment (Hana):"Was the save function called? Let's print a log." -&gt; The log is not printed. -&gt; "The call didn't happen. Why?" -&gt; The condition of <code>if</code> was wrong. (The closest truth)</p>
-<h3 id="section-86">Example 2: The Silent Failure</h3>
-<p>I pressed the button but there is no reaction. Delusion (Minsu):"Did the event listener get disconnected? Is it a browser compatibility issue?" Present Moment (Hana):"Let's open the Console tab." -&gt; Red error message: <code>ReferenceError: x is not defined</code> -&gt; "Ah, there was a typo." (Resolved in 3 seconds)</p>
-<h2 id="section-94">Common Pitfalls</h2>
-<h3 id="section-96">"It worked yesterday!"</h3>
-<p>What worked yesterday is not important. What is important is that it doesn't work now. Do not cling to the past, but analyze the current state.</p>
-<h3 id="section-100">Skipping Verification</h3>
-<p>You don't need to look here, it's too simple. Bugs are hidden in the place you don't need to look. As Sherlock Holmes said, 'Formulating a theory before obtaining the data is a grave mistake.'</p>
-<h3 id="section-104">Over-thinking</h3>
-<p>You write complex scenarios in your head before even verifying the phenomenon. Stop thinking and move your hands. Log it, run the debugger.</p>
-<h2 id="section-109">Connection to Other Patterns</h2>
-<ul>
-<li><a href="detective-work.html">Detective Work</a> - This is the starting point of investigation, observing the phenomenon exactly as it is before forming a hypothesis. 'Investigation Principle'</li>
-<li><a href="root-hunting.html">Hunting for Root Causes</a> - You must face the apparent phenomenon to find its deeper roots. 'Starting Point'</li>
-<li><a href="active-reflection.html">Reflection in Action</a> - The mind that observes what is happening now leads to real-time reflection. 'Cognitive Basis'</li>
-<li><a href="cognitive-microscope.html">The Cognitive Microscope</a> - This is the lens that expands the cognitive process of this very moment. 'Tool'</li>
-</ul>
-<h2 id="section-116">Signs of Success</h2>
-<ul>
-<li>Instead of saying, 'Why isn't it working?' say, 'What is written in the log?'</li>
-<li>The time spent staring blankly at the code decreases, and the time spent executing something (log, test) increases.</li>
-<li>When a colleague asks about a bug, reply, 'Wait a moment, I will check the phenomenon first.'</li>
-<li>Debugging time is dramatically reduced.</li>
-</ul>
-<h2 id="section-123">The Ultimate Insight</h2>
-<p>The first step in problem-solving is to acknowledge the fact that there is a problem as it is.</p>
-<p>Forget the ideal code in your head. The ugly code on the screen spitting out errors is the only reality you have to deal with. Only when you face that reality can you create change.</p>
-<hr />
-    </article>
-
-    <footer>
-      <nav class="detail-neighbors" aria-label="Nearby entries">
-        <a rel="prev" href="artisan-mind.html">Previous · The Artisan’s Mind</a>
-        <a rel="next" href="single-focus.html">Next · Single Focus</a>
-      </nav>
-      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/PresentMoment">Korean wiki source</a></p>
-    </footer>
-  </main>
+  <p><a href="https://toracle.github.io/books/thoughtful-programmer/patterns/present-moment.html">Continue to the new address</a></p>
 </body>
 </html>

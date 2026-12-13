@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organic Growth</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/organic-growth.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/organic-growth.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/organic-growth.html">
+  <link rel="stylesheet" href="../book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Pattern Atlas">
+    <a href="../?map=organic-growth#pattern-map">Pattern Atlas</a>
+    <a href="../../ko/thoughtful-programmer/patterns/organic-growth.html" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>Organic Growth</h1>
+    </header>
+    <details class="contents">
+      <summary>On this page</summary>
+      <ol>
+          <li><a href="#section-8">The Story 1: The Frankenstein Monster vs. The Growing Tree (Programming)</a></li>
+          <li><a href="#section-19">The Story 2: The Old City (Ordinary Life)</a></li>
+          <li><a href="#section-30">Context</a></li>
+          <li><a href="#section-43">Problem</a></li>
+          <li><a href="#section-52">Solution</a></li>
+          <li><a href="#section-75">Real Examples</a></li>
+          <li><a href="#section-84">Common Pitfalls</a></li>
+          <li><a href="#section-93">Connection to Other Patterns</a></li>
+          <li><a href="#section-101">Signs of Success</a></li>
+          <li><a href="#section-108">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p>Pattern Language for Junior Developers - How to Build Software Through Organic Growth, Not Mechanical Assembly</p>
+<h2 id="section-8">The Story 1: The Frankenstein Monster vs. The Growing Tree (Programming)</h2>
+<p>Two developers, Minsu and Hana, are building a 'blog system'.</p>
+<p><strong>Minsu’s Approach (The Machine Assembly):</strong> Minsu is planned. "Perfect design comes first." He created the DB schema in week 1, all API endpoints in week 2, and front-end components in week 3. When he tried to connect all the layers in week 4, disaster began. The data formats did not match, and in actual use, the DB design conflicted with the UX. The assembled monster (Frankenstein) groaned, and Minsu had to spend two more weeks just on modifications.</p>
+<p><strong>Hana’s Approach (The Organic Growth):</strong> Hana started differently. "Let's just display a single line of text on the screen." She created a <strong>Walking Skeleton</strong> that spanned the DB-Server-Client in day 1. On day 2, she made it save the actual blog post title, and on day 3, she added the list functionality. Hana had a "working blog" for the entire four weeks. Although it was clumsy at first, the system grew by branching out little by little every day, and after four weeks, it had become the most solid and natural final form.</p>
+<h2 id="section-19">The Story 2: The Old City (Ordinary Life)</h2>
+<p>Minsu and Hana are traveling through an old 'city' in Europe.</p>
+<p><strong>Minsu’s Observation (The Grid City):</strong> Minsu likes the grid-like pattern of a new city, as if measured with a ruler. "Everything must be arranged according to plan to be efficient." However, such cities can sometimes be bleak and cause discomfort because they do not align with people's actual walking paths. The buildings are splendid but are disconnected and fail to achieve harmony.</p>
+<p><strong>Hana’s Discovery (The Living City):</strong> Hana felt the vitality in the alleys of an old downtown area that had naturally formed over hundreds of years. "This city was not built all at once. Houses grew one by one around the square, and shops emerged along the paths people walked, growing organically. Hana realized that the city, which was not a finished form from the start, gradually added to and transformed itself according to necessity to find overall harmony, and that a city that grew organically gains greater solidity and beauty as time passes.</p>
+<h2 id="section-30">Context</h2>
+<p>Starting a new project or a large feature. There are many components to create (DB, API, UI, logic) and you are worried about how to structure the whole thing.</p>
+<p>Everyday situation: * Think, "Let's start by perfectly designing the DB schema." * Frontend and backend developers work on their respective parts separately and try to combine them on the last day. * Individual components are perfectly tested, but unexpected problems pour out during the integration process. * It seemed like progress was fast in the early stages of the project, but the schedule becomes infinitely extended in the later stage of Integration Hell.</p>
+<p>You are building software as if assembling <strong>consumer goods</strong>. However, software must be grown like a <strong>living organism</strong>.</p>
+<h2 id="section-43">Problem</h2>
+<p><strong>The attempt to complete each part separately and integrate them at the end calls for "Integration Hell" and drains the system's vitality.</strong></p>
+<p>The sum of the parts is not the whole. * <strong>Delayed Feedback:</strong> Fatal flaws in the architecture are only revealed when all layers are actually connected. If you connect them at the end, you pay the price too late. * <strong>Accumulation of Wrong Hypotheses:</strong> Components created by each person in imagination, without being connected, have a very high probability of being inconsistent in the actual environment. * <strong>Loss of Wholeness:</strong> An assembled system is merely a list of components and fails to harmoniously contain the ultimate value the system aims for.</p>
+<h2 id="section-52">Solution</h2>
+<p>First, build the smallest whole that is functioning, and gradually differentiate and grow that "embryo".</p>
+<p>Christopher Alexander said, "Just as a city must grow like a tree, structures must also start from a seed and differentiate gradually."</p>
+<h3 id="section-58">Principle 1: Walking Skeleton</h3>
+<p>The first thing to do is connect the thinnest thread that spans the system's <strong>End-to-End</strong>. * Make the state where "Hello World" is displayed by connecting the DB - Server - UI as the first priority. Once the skeleton is established and the neural network is connected, adding the flesh (Feature) on top is very easy and safe.</p>
+<h3 id="section-62">Principle 2: Vertical Slicing</h3>
+<p>Do not complete functions by layering them horizontally, but differentiate them vertically by function. * <strong>Bad:</strong> Create all tables -&gt; Create all APIs -&gt; Create all UIs. * <strong>Good:</strong> Create the thin whole of "Login" -&gt; Add the thin whole of "Writing". As each function is completed, the system grows as a "living whole".</p>
+<h3 id="section-67">Principle 3: Refactor as You Grow</h3>
+<p>Just as a tree must have a thicker trunk as it grows, a system must change its internal structure as it grows. * Do not force MSA or a complex layer structure from the beginning. Start with <a href="direct-path.html">A Direct Path to the Problem</a>, and when complexity causes pain, use <a href="complexity-taming.html">Taming Complexity</a> tools to branch out.</p>
+<h3 id="section-71">Principle 4: Protect the Wholeness</h3>
+<p>At every moment of development, the system must be in a working state. <a href="baby-steps.html">Baby Steps</a> and <a href="safety-net.html">A Safety Net</a> are safety mechanisms that help organic growth not be destructive.</p>
+<h2 id="section-75">Real Examples</h2>
+<h3 id="section-77">Example 1: E-commerce System</h3>
+<p>A two-hour task where you hardcode one product on the screen and pressing the 'purchase' button results in 'order complete' is the start of a shopping mall. We gradually branch out this embryo by linking it to the DB and payment.</p>
+<h3 id="section-80">Example 2: Gall's Law</h3>
+<p>"A working complex system evolved from a simple system that works without exception. A system designed complex from the start will never work, and it cannot be fixed to work."</p>
+<h2 id="section-84">Common Pitfalls</h2>
+<h3 id="section-86">"But the code is dirty!"</h3>
+<p>The code in the initial embryo stage may be clumsy. However, according to the <a href="working-first.html">Make It Work First</a> principle, making a working reality is the priority. It must be alive to be improved.</p>
+<h3 id="section-89">Fear of Rework</h3>
+<p>"It's a loss if you redo it later." That is not true. Solidifying a bad design results in much greater loss when discovered later. Gradual growth is the most economical way to minimize rework costs.</p>
+<h2 id="section-93">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="strong-center.html">A Strong Center</a></strong> - Growth is not disorderly expansion. The system must branch out within the gravity emitted by a strong center. <em>Roots and stem</em></li>
+<li><strong><a href="rough-whole-first.html">The Rough Whole First</a></strong> - Start from a clumsy whole rather than trying to fit a perfect piece, and then subdivide. <em>Growth method</em></li>
+<li><strong><a href="direct-path.html">A Direct Path to the Problem</a></strong> - Keep the path simple so that unnecessary detours do not arise in the growing process. <em>Pruning</em></li>
+<li><strong><a href="baby-steps.html">Baby Steps</a></strong> - Organic growth is a continuous evolution created by the accumulation of numerous small steps. <em>Cell Division</em></li>
+<li><strong><a href="living-vocabulary.html">A Living Vocabulary</a></strong> - When the system grows and takes on new forms, its vocabulary should also evolve together. <em>Parallel Growth of Vocabulary</em></li>
+</ul>
+<h2 id="section-101">Signs of Success</h2>
+<ul>
+<li>Always possess a system that is demonstrable right from the start of the project.</li>
+<li>There is no need for a separate schedule called "integration testing period." It is integrated every day.</li>
+<li>Planners or users get excited while watching the system grow.</li>
+<li>The architecture naturally evolves in response to necessity.</li>
+</ul>
+<h2 id="section-108">The Ultimate Insight</h2>
+<p><strong>Complex systems are not designed, but evolve.</strong></p>
+<p>Do not try to assemble a giant building all at once. Plant small seeds and water them every day. The process of an awkward start transforming into a solid whole is the true beauty of software development.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="Nearby entries">
+        <a rel="prev" href="rough-whole-first.html">Previous · The Rough Whole First</a>
+        <a rel="next" href="direct-path.html">Next · A Direct Path to the Problem</a>
+      </nav>
+      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/OrganicGrowth">Korean wiki source</a></p>
+    </footer>
+  </main>
+</body>
+</html>

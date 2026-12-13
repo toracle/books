@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>엉성한 전체부터</title>
+  <link rel="canonical" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/rough-whole-first.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/rough-whole-first.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/rough-whole-first.html">
+  <link rel="stylesheet" href="../../../thoughtful-programmer/book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="패턴 지도">
+    <a href="../?map=rough-whole-first#pattern-map">패턴 지도</a>
+    <a href="../../../thoughtful-programmer/patterns/rough-whole-first.html" lang="en" hreflang="en">English</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>엉성한 전체부터</h1>
+    </header>
+    <details class="contents">
+      <summary>이 글의 목차</summary>
+      <ol>
+          <li><a href="#section-8">The Story 1: The Dashboard Sketch (Programming)</a></li>
+          <li><a href="#section-19">The Story 2: The IKEA Table (Ordinary Life)</a></li>
+          <li><a href="#section-30">Context</a></li>
+          <li><a href="#section-41">Problem</a></li>
+          <li><a href="#section-49">Solution</a></li>
+          <li><a href="#section-71">Real Examples</a></li>
+          <li><a href="#section-80">Common Pitfalls</a></li>
+          <li><a href="#section-91">Connection to Other Patterns</a></li>
+          <li><a href="#section-98">Signs of Success</a></li>
+          <li><a href="#section-105">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p><em>주니어 개발자들을 위한 패턴 언어 - 완벽한 조각을 맞추기보다 엉성한 전체에서 시작하여 세분화하는 법</em></p>
+<h2 id="section-8">The Story 1: The Dashboard Sketch (Programming)</h2>
+<p>두 명의 개발자, 민수와 하나가 '대시보드 화면'을 개발하고 있다.</p>
+<p><strong>민수의 방식 (The Jigsaw Puzzle):</strong> 민수는 완벽주의자다. 그는 왼쪽 상단의 '사용자 프로필' 컴포넌트부터 완벽하게 만들기 시작했다. 아바타 이미지의 그림자 값, 테두리 두께 등을 이틀 내내 공들여 다듬었다. 하지만 정작 대시보드 전체를 조립했을 때, 프로필 컴포넌트가 너무 커서 다른 차트들이 들어갈 자리가 없음을 깨달았다. 민수는 정성껏 만든 조각을 다시 깎아내야 했다.</p>
+<p><strong>하나의 방식 (The Sketch):</strong> 하나는 화가처럼 시작했다. 먼저 화면 전체를 텅 빈 박스 4개로 채워 전체 구도를 잡았다. 그 안의 여백과 배치가 조화로운지 먼저 확인한 후, 하나씩 진짜 코드로 교체해 나갔다. 하나는 단 한 번도 조각을 깎아낼 필요가 없었다. 시스템은 처음부터 '전체'로서 존재했고, 시간이 흐름에 따라 더 정교하게 <strong>분화(Differentiation)</strong>되었을 뿐이다.</p>
+<h2 id="section-19">The Story 2: The IKEA Table (Ordinary Life)</h2>
+<p>민수와 하나는 집에서 사용할 식탁을 함께 조립하고 있다.</p>
+<p><strong>민수의 조립 (The Tight Bolt):</strong> 민수는 매뉴얼대로 단단히 고정하고 싶어 한다. 그는 첫 번째 다리를 프레임에 끼우고 나사를 끝까지 꽉 조였다. "흔들리지 않게 해야지." 하지만 네 번째 다리까지 조립하고 상판을 덮으려 하자, 구멍이 미세하게 어긋나 있었다. 나사를 너무 일찍 꽉 조여버린 탓에 프레임이 유연하게 움직이지 않았고, 민수는 상판을 끼우기 위해 모든 나사를 다시 풀어야 했다.</p>
+<p><strong>하나의 조립 (The Soft Fastening):</strong> 하나는 다르게 행동했다. 나사를 손으로만 살짝 돌려 '느슨하게' 걸어두었다. 다리들은 조금씩 흔들거렸지만 덕분에 여유 공간(Buffer)이 생겼다. 상판을 얹자 느슨한 다리들이 조금씩 움직이며 상판 구멍에 완벽하게 들어맞았다. 모든 조각이 제 자리를 잡은 것을 확인한 후에야 하나는 모든 나사를 단단히 조였다. 기예는 '느슨한 전체'에서 시작해 '단단한 부분'으로 나아가는 것임을 하나는 알고 있었다.</p>
+<h2 id="section-30">Context</h2>
+<p><a href="organic-growth.html">유기적 성장</a>를 실천하며 시스템을 구축하고 있다. <a href="strong-center.html">강한 중심</a>를 잡았지만, 그 중심에서 어떻게 확장을 시작해야 할지 고민 중이다. 코딩뿐만 아니라 가구를 조립하거나 글을 쓰는 등 무언가 구조를 만드는 모든 상황에 해당한다.</p>
+<p>일상적인 상황: * 작은 기능 하나는 완벽한데, 전체를 합치면 어색하거나 아키텍처가 꼬인다. * "일단 이것부터 제대로 만들고 다음으로 넘어가자"는 유혹을 느낀다. * 프로젝트 초반에 세부 사항(UI 픽셀, 특정 알고리즘 최적화)에 너무 많은 시간을 쓴다. * 전체 그림을 보지 못해 나중에 큰 구조적 변경을 해야 하는 상황이 발생한다.</p>
+<h2 id="section-41">Problem</h2>
+<p><strong>부분을 너무 일찍 완벽하게(Hardened) 만들면, 전체적인 조화(Wholeness)를 맞추기 위한 유연성이 사라진다.</strong></p>
+<ul>
+<li><strong>유연성 부족:</strong> 조각이 너무 일찍 굳어지면, 나중에 전체 구조에 맞춰 수정하기가 매우 힘들어진다.</li>
+<li><strong>재작업의 비용:</strong> IKEA 테이블처럼, 나중에 전체가 안 맞으면 처음부터 다 풀어야 한다.</li>
+<li><strong>피드백 지연:</strong> "진짜 전체 모습"을 프로젝트 후반부에나 볼 수 있게 되어, 치명적인 구조적 결함을 너무 늦게 발견한다.</li>
+</ul>
+<h2 id="section-49">Solution</h2>
+<p><strong>완벽한 부분보다 엉성하더라도 "전체 구조"를 먼저 만들고, 나사를 느슨하게 조인 상태(Soft Fastening)로 세부 사항을 점진적으로 분화시켜라.</strong></p>
+<p>Christopher Alexander는 생명체의 발달이 세포들을 조립하는 것이 아니라, 배아라는 전체가 점점 나누어지며(Differentiation) 장기를 만드는 과정임을 강조했다.</p>
+<h3 id="section-55">Principle 1: Meta-Planning with TODO.md (메타플래닝)</h3>
+<p>코딩을 시작하기 전, 반드시 <strong>TODO.md</strong> 파일을 만들어 작업의 전체 지도를 그리십시오. 해야 할 일들을 나열하고 우선순위를 정하는 행위 자체가 시스템의 전체성을 파악하는 첫 번째 분화 과정입니다.</p>
+<h3 id="section-58">Principle 2: Soft Fastening (나사를 느슨하게 유지하기)</h3>
+<p>처음부터 코드를 '확정' 짓지 마라. * 인터페이스는 만들되 내부 구현은 가짜(Mock)로 채워라. * 클래스 사이의 관계를 확정하기 전까지는 결합을 느슨하게 유지하라. * "나중에 바뀔 수 있다"는 여백을 남겨두어야 전체적인 균형을 맞출 수 있다.</p>
+<h3 id="section-64">Principle 3: Embryonic Growth (배아적 성장)</h3>
+<p>시스템은 처음부터 '전체'여야 한다. 아주 단순하고 기능이 거의 없더라도, 입력부터 출력까지 연결된 <strong>전체 흐름(Walking Skeleton)</strong>을 가장 먼저 확보하라.</p>
+<h3 id="section-67">Principle 4: Differentiation over Assembly (조립이 아닌 분화)</h3>
+<p>바깥에서 조각을 가져와 붙이지 말고, 안에서 나누어라. 거대한 클래스를 먼저 만들고, 그 내부가 복잡해지면 그때 클래스를 쪼개라. 이것이 조립(Assembly)과 분화(Differentiation)의 차이다.</p>
+<h2 id="section-71">Real Examples</h2>
+<h3 id="section-73">Example 1: IKEA Furniture Assembly</h3>
+<p>나사를 한 번에 꽉 조이지 않고 모든 부품을 일단 걸어두는 것. 전체 수평과 구멍이 맞는지 확인한 후에 마지막으로 단단히 조이는 행위는 공학의 기본이다.</p>
+<h3 id="section-76">Example 2: Web Dashboard</h3>
+<p>민수는 왼쪽 상단 프로필 사진의 그림자 값부터 결정하려 하지만, 하나는 화면 전체에 텅 빈 박스 4개를 먼저 배치한다. 전체 레이아웃이 확정된 후에야 하나씩 진짜 컴포넌트로 채워 나간다.</p>
+<h2 id="section-80">Common Pitfalls</h2>
+<h3 id="section-82">"Premature Hardening" (조기 경화)</h3>
+<p>너무 일찍 라이브러리를 확정하거나, DB 스키마를 고정해버리는 것. * 엉성한 전체가 충분히 검증될 때까지는 '유연한 나사' 상태를 유지하라.</p>
+<h3 id="section-86">"It looks unprofessional" (너무 허술해 보여요)</h3>
+<p>엉성한 상태를 보여주는 것에 대한 두려움. * "이것은 미완성 조각이 아니라, 자라나고 있는 살아있는 전체"임을 설명하라.</p>
+<h2 id="section-91">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="organic-growth.html">유기적 성장</a></strong> - RoughWholeFirst는 유기적 성장이 일어나는 구체적인 방식(분화)을 설명합니다. <em>메커니즘</em></li>
+<li><strong><a href="strong-center.html">강한 중심</a></strong> - 엉성한 전체 안에서 가장 먼저 세분화해야 할 지점이 바로 강한 중심입니다. <em>우선순위</em></li>
+<li><strong><a href="working-first.html">일단 작동하게</a></strong> - 엉성하더라도 작동해야 진정한 전체라고 할 수 있습니다. <em>전제 조건</em></li>
+<li><strong><a href="designing-in-the-run.html">실행 중 설계</a></strong> - 느슨한 나사 상태에서 현장을 보며 세부 수치를 조정합니다. <em>실천</em></li>
+</ul>
+<h2 id="section-98">Signs of Success</h2>
+<ul>
+<li>프로젝트 초기에 전체적인 레이아웃과 데이터 흐름이 이미 잡혀 있다.</li>
+<li>세부 사항이 바뀌어도 "아, 그럼 그 박스 내용만 바꾸면 되겠네"라고 가볍게 대응한다.</li>
+<li>"조립" 단계에서 발생하는 "안 맞네"라는 당혹감이 사라진다.</li>
+<li>코딩 과정이 가구 조립처럼 리드미컬하고 즐거워진다.</li>
+</ul>
+<h2 id="section-105">The Ultimate Insight</h2>
+<p><strong>패턴과 원칙은 코드에만 갇혀 있지 않다. 그것은 사물이 만들어지는 보편적인 원리다.</strong></p>
+<p>IKEA 가구를 조립할 때나, 대규모 시스템을 설계할 때나 진리는 같습니다. 전체를 먼저 살피고, 나사를 느슨하게 유지하며, 모든 것이 조화로울 때 비로소 단단히 매듭지으십시오. 장인의 손길은 언제나 전체에서 부분을 향합니다.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="다음 읽을 글">
+        <a rel="prev" href="strong-center.html">이전 · 강한 중심</a>
+        <a rel="next" href="organic-growth.html">다음 · 유기적 성장</a>
+      </nav>
+      <p><a href="../#inventory">패턴 목록</a> · <a href="https://wiki.wooridle.net/RoughWholeFirst">위키 원문</a></p>
+    </footer>
+  </main>
+</body>
+</html>

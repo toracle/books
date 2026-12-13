@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Master and Apprentice</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/master-apprentice.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/master-apprentice.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/master-apprentice.html">
+  <link rel="stylesheet" href="../book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Pattern Atlas">
+    <a href="../?map=master-apprentice#pattern-map">Pattern Atlas</a>
+    <a href="../../ko/thoughtful-programmer/patterns/master-apprentice.html" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>Master and Apprentice</h1>
+    </header>
+    <details class="contents">
+      <summary>On this page</summary>
+      <ol>
+          <li><a href="#section-8">The Story 1: The Manual Reader vs. The Shadow Observer (Programming)</a></li>
+          <li><a href="#section-19">The Story 2: The Driver&#x27;s License (Ordinary Life)</a></li>
+          <li><a href="#section-30">Context</a></li>
+          <li><a href="#section-43">Problem</a></li>
+          <li><a href="#section-51">Solution</a></li>
+          <li><a href="#section-75">Real Examples</a></li>
+          <li><a href="#section-84">Common Pitfalls</a></li>
+          <li><a href="#section-93">Connection to Other Patterns</a></li>
+          <li><a href="#section-100">Signs of Success</a></li>
+          <li><a href="#section-107">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p>Pattern Language for Junior Developers - How to Absorb Tacit Knowledge by Learning Beyond the Expert's Shoulder</p>
+<h2 id="section-8">The Story 1: The Manual Reader vs. The Shadow Observer (Programming)</h2>
+<p>Two new developers, Minsu and Hana, are learning 'handling failures in large-scale distributed systems'.</p>
+<p><strong>Minsu’s Way of Learning (The Reader):</strong> Minsu studied the system manuals and technical documents. "I understood the theory. If a failure occurs, I should follow page 3 of Manual A, right?" However, when a real-world failure hit, Minsu was flustered. The situation was slightly different from the manual, and he couldn't judge which indicator to look at first among the numerous metrics. He had the knowledge, but lacked the expert's 'intuition'.</p>
+<p><strong>Hana’s Way of Learning (The Apprentice):</strong> Hana sat next to the senior developer. (Shadowing) She watched the senior's process of resolving the failure in silence. She observed which commands the senior typed first and which keywords in the logs they focused on. "Hana, the reason I am looking at this indicator right now is because I suspect network latency." Through the senior's brief words and hand movements, Hana absorbed the 'expert's intuition' that was not in the book. Hana learned not just the knowledge, but the expert's 'breathing'.</p>
+<h2 id="section-19">The Story 2: The Driver's License (Ordinary Life)</h2>
+<p>Minsu and Hana have now obtained their driver's licenses.</p>
+<p><strong>Minsu’s Driving (The Textbook Driver):</strong> Minsu read the driving manual dozens of times. "Hold the wheel at the 10 o'clock position, and press the brake slowly." But when they got on the actual road, it didn't go according to the manual. He was flustered by the honking of the car behind and couldn't know the 'timing' for when to change lanes. The driving learned from books could not overcome the flow of practice.</p>
+<p><strong>Hana’s Driving (The Guided Student):</strong> Hana received training next to her father, who had 20 years of driving experience. Her father taught her how to read the flow of the road before teaching how to hold the wheel. "Hana, look at the vehicle in front of you. It looks like it will change lanes soon, doesn't it?" Hana learned that intuition by seeing how her father released his foot from the accelerator and how to secure her view in narrow alleys, looking over his shoulder. Through the experience of driving with an expert, Hana quickly absorbed the 'tacit knowledge' of driving. Hana realized that technology is not transmitted but permeates by being together.</p>
+<h2 id="section-30">Context</h2>
+<p>I want to improve my skills within <a href="technical-community.html">A Technical Community</a>. I have accumulated a lot of knowledge through books and lectures, but I am at a loss as to how to apply it in practice.</p>
+<p>Everyday situations: * I know the theory, but I cannot find the practical execution. * I do not know exactly what the difference is between an expert and me. * It takes a long time to learn the 'context' or 'convention' of a project. * It feels too slow to learn by struggling alone.</p>
+<p>You are currently hitting the limits of <strong>Explicit Knowledge</strong> and need the <strong>Tacit Knowledge</strong> of an expert to overcome this.</p>
+<h2 id="section-43">Problem</h2>
+<p><strong>A significant portion of the core programming techniques is tacit knowledge that is difficult to document, and it is hard to obtain by studying alone.</strong></p>
+<ul>
+<li><strong>Knowledge Fragmentation:</strong> The examples in the book are too clean and do not greatly help in solving messy real-world problems.</li>
+<li><strong>Lack of Intuition:</strong> You do not have the opportunity to learn the expert's sense of why they chose 'this' among numerous options.</li>
+<li><strong>Stagnation of Growth:</strong> If you work alone without feedback on your code, bad habits become entrenched.</li>
+</ul>
+<h2 id="section-51">Solution</h2>
+<p>Learn directly from an expert through observation, imitation, and guided practice.</p>
+<p>The Master-Apprentice relationship is not the transmission of knowledge but the <strong>succession of expertise</strong>.</p>
+<h3 id="section-57">Principle 1: Observation and Shadowing</h3>
+<p>Watch the expert work quietly beside them. * Observe the tools, shortcuts, search keywords, and the order in which they read the code. * Ask the questions later, but first observe their 'behavior patterns'.</p>
+<h3 id="section-62">Principle 2: Imitation</h3>
+<p>Type the expert's code exactly as they do and imitate their working rhythm. * Understand their intention by mimicking why a certain name was given and why refactoring is being done at this point. Imitation is the fastest way to learn.</p>
+<h3 id="section-66">Principle 3: Guided Practice</h3>
+<p>Be assigned a small task and perform it directly under the expert's coaching. * <a href="shared-mind.html">A Shared Mind</a> (pair programming) is the best place for the teacher and student to communicate in real time.</p>
+<h3 id="section-70">Principle 4: Reflective Dialogue</h3>
+<p>After the work is finished, talk to the expert about why they did it that way. * Instead of just saying "Fix this," the senior shares their screen and refactors themselves. The junior witnesses the senior's thought process in real time (<a href="cognitive-microscope.html">The Cognitive Microscope</a>).</p>
+<h2 id="section-75">Real Examples</h2>
+<h3 id="section-77">Example 1: Code Review as Mentoring</h3>
+<p>When debugging a complex bug, the senior and junior work as a team. The senior explains the strategy as the Navigator, and the junior executes the tactics as the Driver.</p>
+<h3 id="section-80">Example 2: Pair Programming with a Master</h3>
+<p>True experts find great satisfaction in imparting their knowledge. Approach them respectfully but actively.</p>
+<h2 id="section-84">Common Pitfalls</h2>
+<h3 id="section-86">"I'm annoying them"</h3>
+<p>True experts find great reward in imparting their knowledge. Approach with respect but actively.</p>
+<h3 id="section-89">Blind Obedience</h3>
+<p>The expert shows the process of refactoring themselves while sharing their screen, allowing the junior to witness the senior's thought flow in real time.</p>
+<h2 id="section-93">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="technical-community.html">A Technical Community</a></strong> - A team with an active master-apprentice relationship is the most powerful technology community. "Cultural Soil"</li>
+<li><strong><a href="shared-mind.html">A Shared Mind</a></strong> - Pair programming is the best tool for practicing the master-apprentice relationship. "Practice"</li>
+<li><strong><a href="flowing-feedback.html">Flowing Feedback</a></strong> - The master's feedback is like a catalyst that accelerates the apprentice's growth. "Catalyst"</li>
+<li><strong><a href="cognitive-microscope.html">The Cognitive Microscope</a></strong> - Looking into the master's cognitive process is the core of this pattern. "Cognitive Means"</li>
+</ul>
+<h2 id="section-100">Signs of Success</h2>
+<ul>
+<li>When writing code, you imagine what a master would have done in this situation.</li>
+<li>You gradually approach the expert's working speed and quality.</li>
+<li>The act of "learning and teaching" becomes a natural culture for the entire team.</li>
+<li>Someday you will be the one imparting knowledge by being a master to someone.</li>
+</ul>
+<h2 id="section-107">The Ultimate Insight</h2>
+<p><strong>Expertise loses its vitality the moment it is written in a book. It is only transmitted while alive through the meeting between people.</strong></p>
+<p>Find a master. Learn not only their skills but also their philosophy and attitude. Pass a path that would take you 10 years alone in just 1 year by taking the hand of an expert. That is the way of seeing the world on the shoulders of a giant.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="Nearby entries">
+        <a rel="prev" href="flowing-feedback.html">Previous · Flowing Feedback</a>
+        <a rel="next" href="craft-path.html">Next · The Path of the Craft</a>
+      </nav>
+      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/MasterApprentice">Korean wiki source</a></p>
+    </footer>
+  </main>
+</body>
+</html>

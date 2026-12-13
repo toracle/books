@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Shared Mind</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/shared-mind.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/shared-mind.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/shared-mind.html">
+  <link rel="stylesheet" href="../book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Pattern Atlas">
+    <a href="../?map=shared-mind#pattern-map">Pattern Atlas</a>
+    <a href="../../ko/thoughtful-programmer/patterns/shared-mind.html" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>A Shared Mind</h1>
+    </header>
+    <details class="contents">
+      <summary>On this page</summary>
+      <ol>
+          <li><a href="#section-8">The Story 1: The Lone Struggle vs. The Synchronized Flow (Programming)</a></li>
+          <li><a href="#section-19">The Story 2: The Co-Pilots (Ordinary Life)</a></li>
+          <li><a href="#section-30">Context</a></li>
+          <li><a href="#section-43">Problem</a></li>
+          <li><a href="#section-51">Solution</a></li>
+          <li><a href="#section-73">Real Examples</a></li>
+          <li><a href="#section-82">Common Pitfalls</a></li>
+          <li><a href="#section-91">Connection to Other Patterns</a></li>
+          <li><a href="#section-98">Signs of Success</a></li>
+          <li><a href="#section-105">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p>Pattern Language for Junior Developers - How to Uncover Blind Spots and Find the Best Answers by Uniting Two Minds</p>
+<h2 id="section-8">The Story 1: The Lone Struggle vs. The Synchronized Flow (Programming)</h2>
+<p>Two developers, Minsu and Hana, are solving a 'bug in a complex discount policy'.</p>
+<p><strong>Minsu’s Approach (The Solo Struggle):</strong> Min-su is sitting alone and has been looking at the code for 3 hours. "It must be correct, so why isn't it working?" He is trapped by the logic of the code he wrote and cannot see the very simple typo on the 10th line. This is because his brain has already filtered that code as 'normal'. Min-su is tired, and his vision is gradually narrowing.</p>
+<p><strong>Hana and a Colleague's Way (The Shared Mind):</strong> One is looking at a single monitor with a colleague. (Pair Programming) One person holds the keyboard (Driver), and the other person looks at the overall flow (Navigator). When a colleague asks, "God, shouldn't that conditional statement be <code>&lt;=</code> instead of <code>&lt;</code>?", the other person immediately realizes. "Ah! That's right. I would never have known if I had seen it alone." The two people filled each other's blind spots through the conversation and found the bug in 20 minutes, and they also found a cleaner design idea.</p>
+<h2 id="section-19">The Story 2: The Co-Pilots (Ordinary Life)</h2>
+<p>Minsu and Hana enjoy flying simulations as a hobby.</p>
+<p><strong>Minsu’s Flight (The Solo Pilot):</strong> Minsu sat alone in the cockpit. He performed all the tasks by himself: takeoff, checking the route, checking the engine status, and communicating with air traffic control. However, just before landing, while checking numerous instrument panels, he failed to notice that the altitude was actually too low. Minsu almost made a big mistake. The amount of information was too much for one person to handle.</p>
+<p><strong>Hana’s Flight (The Co-Pilot System):</strong> Hana sat in the cockpit with a friend. One person held the control yoke and focused on the actual flight, while the other looked at the map and read the route. "Current altitude is fine, the wind has changed, so turn left by 5 degrees." The two people constantly talked and complemented each other's attention. Even in a storm, their 'shared mind' did not waver, and they arrived safely at their destination. Hana realized that collaboration is not just dividing the work, but a process of becoming a single, safe system.</p>
+<h2 id="section-30">Context</h2>
+<p>You need to solve complex problems or make important design decisions within <a href="technical-community.html">A Technical Community</a>. This is a situation where knowledge transfer is needed or the code quality needs to be extremely improved.</p>
+<p>Everyday situations: * Getting lost while pondering alone and wasting time. * Not discovering the mistakes in the code I wrote myself. * Team members do not know what code each other is writing. * Being flustered by too many revisions during code review.</p>
+<p>You are currently hitting the wall of <strong>individual limitations</strong> and need the view of others to overcome this.</p>
+<h2 id="section-43">Problem</h2>
+<p><strong>Solo developers repeat mistakes and isolate knowledge by being trapped in their own bias and familiarity.</strong></p>
+<ul>
+<li><strong>Blind Spot:</strong> Everyone fails to see the flaws in their own code.</li>
+<li><strong>Knowledge Silo:</strong> If only one person knows a specific piece of code, the entire team stops when that person is absent.</li>
+<li><strong>Quality Fluctuation:</strong> The quality of the code fluctuates depending on the individual's condition. It is difficult to maintain stable quality for the entire team.</li>
+</ul>
+<h2 id="section-51">Solution</h2>
+<p>Collaborate closely with other developers to combine knowledge and identify each other's blind spots.</p>
+<p>Pair Programming or Mob Programming is not just about 'doing it together'; it is a process of building a <strong>Shared Mental Model</strong>.</p>
+<h3 id="section-57">Principle 1: Navigator and Driver</h3>
+<p>Distribute the cognitive load by dividing roles. * <strong>Driver:</strong> Focus on specific typing and local logic. * <strong>Navigator:</strong> Monitor the overall direction, consistency of the design, and potential bugs. Periodically switch roles so that both people understand the entire system.</p>
+<h3 id="section-63">Principle 2: Think Out Loud</h3>
+<p>Make your thought process transparent. While speaking, you can discover your own logical flaws. "Right now, I am trying to solve A by creating function B." This process of speaking allows you to discover your own logical gaps.</p>
+<h3 id="section-66">Principle 3: Catch Errors Early</h3>
+<p>Fix mistakes right where they occur before they are recorded in the codebase. Doing code reviews 'at the moment of writing' rather than 'later' is the extreme way to practice <a href="tight-loop.html">A Tight Feedback Loop</a>.</p>
+<h3 id="section-69">Principle 4: Knowledge Fertilization</h3>
+<p>Pair with people who have different backgrounds and technologies. When the know-how of a senior meets the fresh perspective of a junior, unexpected synergy occurs, and the overall team level is leveled up.</p>
+<h2 id="section-73">Real Examples</h2>
+<h3 id="section-75">Example 1: Onboarding</h3>
+<p>When a new employee joins, have them do pair programming with existing team members for three days. The new employee naturally absorbs tool setup, domain knowledge, and coding conventions.</p>
+<h3 id="section-78">Example 2: Tackling a Critical Bug</h3>
+<p>In a difficult situation, the two most skilled developers examine a screen together. One formulates a hypothesis and the other finds the evidence (<a href="detective-work.html">Detective Work</a>), allowing them to solve the problem much more calmly and quickly than when working alone.</p>
+<h2 id="section-82">Common Pitfalls</h2>
+<h3 id="section-84">"It's a waste of resources"</h3>
+<p>If two people think they are doing the work of one person, it seems like a waste, but when you consider the cost of bug fixes and knowledge sharing that occur later, it is much more economical.</p>
+<h3 id="section-87">Dominating Driver</h3>
+<p>One person types without explanation while the other just watches. This is not SharedMind. You must constantly talk and ask questions.</p>
+<h2 id="section-91">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="technical-community.html">A Technical Community</a></strong> - SharedMind is the strongest adhesive for maintaining a technology community. <em>Cultural Foundation</em></li>
+<li><strong><a href="building-bridge.html">Building Bridges in Conversation</a></strong> - To ensure smooth cooperation, an attitude of positively accepting each other's opinions is necessary. <em>Communication Skills</em></li>
+<li><strong><a href="flowing-feedback.html">Flowing Feedback</a></strong> - Pair programming is the fastest form of feedback that happens in real-time. <em>Feedback</em></li>
+<li><strong><a href="master-apprentice.html">Master and Apprentice</a></strong> - Tacit knowledge is naturally transmitted through pairing. "Transmission"</li>
+</ul>
+<h2 id="section-98">Signs of Success</h2>
+<ul>
+<li>An awareness of "the code we wrote" is established, making one less defensive during code reviews.</li>
+<li>System operation is not affected even when a team member is absent.</li>
+<li>The time spent pondering alone is reduced, and the productivity of the entire team stabilizes.</li>
+<li>When writing code, one recalls, "Ah, that method God mentioned last time would be good."</li>
+</ul>
+<h2 id="section-105">The Ultimate Insight</h2>
+<p><strong>Two minds create insight beyond the arithmetic sum.</strong></p>
+<p>Programming is not the work of a solitary genius but a collaborative work of communicating artisans. Share your minds and put your heads together. The world of robust code, which could never be reached alone, will open up.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="Nearby entries">
+        <a rel="prev" href="participatory-design.html">Previous · Designing Together</a>
+        <a rel="next" href="building-bridge.html">Next · Building Bridges in Conversation</a>
+      </nav>
+      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/SharedMind">Korean wiki source</a></p>
+    </footer>
+  </main>
+</body>
+</html>

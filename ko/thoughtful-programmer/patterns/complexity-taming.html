@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>복잡성 길들이기</title>
+  <link rel="canonical" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/complexity-taming.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/complexity-taming.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/complexity-taming.html">
+  <link rel="stylesheet" href="../../../thoughtful-programmer/book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="패턴 지도">
+    <a href="../?map=complexity-taming#pattern-map">패턴 지도</a>
+    <a href="../../../thoughtful-programmer/patterns/complexity-taming.html" lang="en" hreflang="en">English</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>복잡성 길들이기</h1>
+    </header>
+    <details class="contents">
+      <summary>이 글의 목차</summary>
+      <ol>
+          <li><a href="#section-8">The Story 1: The Gordian Knot vs. The Organized Toolbox (Programming)</a></li>
+          <li><a href="#section-23">The Story 2: The Messy Pantry (Ordinary Life)</a></li>
+          <li><a href="#section-38">Context</a></li>
+          <li><a href="#section-51">Problem</a></li>
+          <li><a href="#section-59">Solution</a></li>
+          <li><a href="#section-85">Real Examples</a></li>
+          <li><a href="#section-94">Common Pitfalls</a></li>
+          <li><a href="#section-103">Connection to Other Patterns</a></li>
+          <li><a href="#section-110">Signs of Success</a></li>
+          <li><a href="#section-117">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p><em>주니어 개발자들을 위한 패턴 언어 - 코드의 덩어리를 쪼개고 이름을 붙여 복잡성의 야수를 길들이는 법</em></p>
+<h2 id="section-8">The Story 1: The Gordian Knot vs. The Organized Toolbox (Programming)</h2>
+<p>두 명의 개발자, 민수와 하나가 '복잡한 배송료 계산 엔진'을 다루고 있다.</p>
+<p><strong>민수의 코드 (The Gordian Knot):</strong> 민수의 계산 함수는 300줄이 넘는다. 국가별 세율, 무게당 단가, 부피당 단가, 할인 프로모션, 주말 할증 로직이 거대한 <code>if-else</code>와 <code>for</code> 루프 속에 실타래처럼 뒤섞여 있다. "로직이 워낙 복잡해서 어쩔 수 없어요." 민수 자신도 코드를 수정할 때마다 어디가 어떻게 영향을 받을지 몰라 전전긍긍한다. 작은 기능 하나를 추가하려고 해도 코드 전체를 읽어야 하며, 수정한 후에는 항상 예상치 못한 버그가 터진다.</p>
+<p><strong>하나의 코드 (The Organized Toolbox):</strong> 하나는 복잡함을 인정하고 그것을 다루는 도구들을 꺼냈다. 1. <strong>분해(Decomposition):</strong> 거대한 함수를 <code>calculateTax()</code>, <code>calculateBaseRate()</code>, <code>applyPromotions()</code>로 쪼갰다. 2. <strong>이름 붙이기(Naming):</strong> 각 조각에 명확한 이름을 붙여 무엇을 하는지 드러냈다. 3. <strong>추상화(Abstraction):</strong> 배송 정책을 인터페이스로 정의하여 새로운 정책을 추가할 때 기존 코드를 건드리지 않게 만들었다. 하나는 복잡한 문제를 여러 개의 '단순한 문제'로 바꾸어 놓았다. 그녀의 코드는 부품들이 잘 정리된 도구함 같아서, 누구나 필요한 부분만 골라 이해하고 수정할 수 있었다.</p>
+<h2 id="section-23">The Story 2: The Messy Pantry (Ordinary Life)</h2>
+<p>민수와 하나는 자취방의 '식료품 저장실(Pantry)'을 정리하기로 했다.</p>
+<p><strong>민수의 정리 (The Pile):</strong> 민수는 모든 식료품을 그냥 선반에 차곡차곡 쌓아두었다. "공간을 아끼려면 이게 최선이야." 하지만 요리를 하려 할 때마다 민수는 고통받았다. 간장을 찾으려면 밀가루 포대를 들어내야 했고, 유통기한이 지난 통조림이 구석에서 썩어가고 있었다. 민수에게 주방은 들어가기 싫은 혼돈의 장소였다.</p>
+<p><strong>하나의 정리 (The Taming):</strong> 하나는 분류부터 시작했다. 1. <strong>범주화:</strong> 양념류, 곡물류, 통조림류로 구역을 나누었다. (관심사 분리) 2. <strong>용기 사용:</strong> 봉지에 든 가루들을 투명한 용기에 담고 라벨을 붙였다. (캡슐화와 네이밍) 3. <strong>계층 구조:</strong> 자주 쓰는 소금은 앞에, 가끔 쓰는 향신료는 뒤에 배치했다. 정리가 끝난 후, 하나는 눈을 감고도 원하는 재료를 1초 만에 꺼낼 수 있었다. 복잡한 대상을 다룰 수 있는 크기로 나누고 이름을 붙이는 것만으로도 평화가 찾아옴을 하나는 알고 있었다.</p>
+<h2 id="section-38">Context</h2>
+<p>시스템이 <a href="organic-growth.html">유기적 성장</a>를 통해 성장하면서, 특정 부분의 로직이 감당하기 힘들 정도로 복잡해졌다. 함수가 길어지고, 조건문이 중첩되며, 변수가 너무 많아져서 한 화면에 코드가 다 들어오지 않는 상황이다.</p>
+<p>일상적인 상황: * 코드를 한 번에 머릿속에 다 담을 수 없어 읽다가 앞부분을 잊어버린다. * "이 부분은 건드리기 무섭다"는 말이 팀 내에서 나오기 시작한다. * 아주 작은 수정 하나가 전혀 상관없어 보이는 곳에서 에러를 일으킨다. * 코드를 설명하기 위해 코드 자체보다 더 긴 주석이 필요하다.</p>
+<p>당신은 지금 <strong>복잡성이라는 야수</strong>에게 먹히기 직전이며, 시스템의 통제권을 잃어가고 있다.</p>
+<h2 id="section-51">Problem</h2>
+<p><strong>관리되지 않는 복잡성은 개발자의 인지 한계를 넘어서고, 결국 시스템의 유지보수를 불가능하게 만든다.</strong></p>
+<ul>
+<li><strong>인지 부하(Cognitive Load) 폭발:</strong> 뇌가 한 번에 처리할 수 있는 정보의 양은 한정되어 있습니다. 복잡한 코드는 뇌의 에너지를 순식간에 고갈시킵니다.</li>
+<li><strong>수정 비용의 기하급수적 증가:</strong> 어디를 고쳐야 할지 찾는 데 시간이 더 많이 걸리고, 수정 후 영향 범위를 파악하는 것은 불가능에 가까워집니다.</li>
+<li><strong>기술 부채의 악순환:</strong> 복잡한 코드는 리팩토링하기 힘들기 때문에 계속 방치되고, 그 위에 또 다른 복잡성이 쌓이며 시스템은 서서히 죽어갑니다.</li>
+</ul>
+<h2 id="section-59">Solution</h2>
+<p><strong>추상화, 분해, 네이밍, 관심사 분리라는 "복잡성 길들이기 도구"를 사용하여 문제를 다룰 수 있는 크기로 쪼개라.</strong></p>
+<p>복잡성을 완전히 없앨 수는 없지만, 그것을 인간이 다룰 수 있는 질서 속에 가둘 수는 있습니다.</p>
+<h3 id="section-65">Principle 1: Divide and Conquer (분할 정복)</h3>
+<p>큰 문제는 해결할 수 없지만, 작은 문제는 해결할 수 있습니다. * 100줄짜리 함수보다는 명확한 책임을 가진 10줄짜리 함수 10개가 낫습니다. * 각 조각은 <strong>단 한 가지 일</strong>만 해야 합니다(SingleResponsibility). 조각이 작을수록 이해하기 쉽고 테스트하기도 쉽습니다(<a href="clean-isolation.html">깨끗한 격리</a>).</p>
+<h3 id="section-70">Principle 2: Names as Abstractions (이름을 통한 추상화)</h3>
+<p>복잡한 로직 뒤에 이름을 붙여 숨기십시오. * <code>if (age &gt; 19 &amp;&amp; hasTicket &amp;&amp; !isBlacklisted)</code> 라고 쓰는 대신, <code>if (user.canEnter())</code> 라고 쓰십시오. * 이름을 붙이는 순간, 독자는 '어떻게(How)'가 아닌 '무엇을(What)' 하는지에 집중할 수 있습니다. 이것이 인간이 복잡함을 이기는 가장 강력한 무기입니다(<a href="names-as-design.html">이름 짓기라는 설계</a>).</p>
+<h3 id="section-75">Principle 3: Separation of Concerns (관심사 분리)</h3>
+<p>서로 다른 종류의 지식은 섞지 마십시오. * 비즈니스 로직(무엇을 할 것인가)과 인프라 로직(어떻게 저장할 것인가)을 분리하십시오. * 관심사가 분리되면 한 곳을 고칠 때 다른 곳을 걱정할 필요가 없는 '심리적 해방감'을 얻게 됩니다.</p>
+<h3 id="section-80">Principle 4: Encapsulate Volatility (변하는 것을 캡슐화하라)</h3>
+<p>자주 바뀔 것 같은 부분은 따로 떼어내어 방파제를 세우십시오. * 외부 라이브러리나 자주 바뀌는 정책 로직은 별도의 객체로 감싸십시오. 변화의 파도가 시스템 전체로 퍼지는 것을 막는 것이 복잡성 관리의 핵심입니다.</p>
+<h2 id="section-85">Real Examples</h2>
+<h3 id="section-87">Example 1: Nested If-Else vs. Guard Clauses</h3>
+<p>복잡하게 중첩된 <code>if-else</code> 문을 '보호 구문(Guard Clauses)'으로 리팩토링하여 사고의 흐름을 직선으로 만드는 실천. 이는 뇌의 중첩 깊이를 획기적으로 줄여줍니다.</p>
+<h3 id="section-90">Example 2: Policy Objects</h3>
+<p>배송비 계산 로직이 상품 종류, 무게, 거리에 따라 복잡해질 때 이를 <code>ShippingPolicy</code>라는 객체로 추출하여 계산 엔진을 단순하게 유지한 사례.</p>
+<h2 id="section-94">Common Pitfalls</h2>
+<h3 id="section-96">"Premature Abstraction" (성급한 추상화)</h3>
+<p>문제가 충분히 복잡해지기도 전에 미리 레이어를 나누는 것. <a href="direct-path.html">문제로 향하는 직선 경로</a>를 기억하십시오. 복잡성이 실제로 고통을 줄 때 비로소 도구를 꺼내십시오.</p>
+<h3 id="section-99">"Leaky Abstraction" (새는 추상화)</h3>
+<p>추상화를 만들었지만 내부 세부 사항이 밖으로 새어 나오는 것. 이름을 보고도 내부 코드를 들여다봐야만 한다면 그것은 실패한 추상화입니다.</p>
+<h2 id="section-103">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="names-as-design.html">이름 짓기라는 설계</a></strong> - 좋은 이름은 복잡성을 가두는 가장 단단한 그릇입니다. <em>핵심 도구</em></li>
+<li><strong><a href="data-as-foundation.html">토대로서의 데이터</a></strong> - 데이터 구조를 먼저 잘 잡으면 로직의 복잡성은 자연스럽게 해소됩니다. <em>기반</em></li>
+<li><strong><a href="direct-path.html">문제로 향하는 직선 경로</a></strong> - 복잡성을 줄이기 위해 만든 장치가 또 다른 복잡성을 만들지 않도록 경계하십시오. <em>균형</em></li>
+<li><strong><a href="organic-growth.html">유기적 성장</a></strong> - 복잡성은 한 번에 해결되지 않습니다. 자라나는 속도에 맞춰 지속적으로 길들여야 합니다. <em>과정</em></li>
+</ul>
+<h2 id="section-110">Signs of Success</h2>
+<ul>
+<li>거대한 로직을 수정했는데, 수정 범위가 특정 클래스나 함수 내로 깔끔하게 한정된다.</li>
+<li>새로운 팀원이 코드를 보고 "로직이 복잡하다고 들었는데 생각보다 읽기 쉽네요"라고 말한다.</li>
+<li>각 함수나 클래스의 책임이 명확하여 유닛 테스트를 짜기가 매우 쉽다.</li>
+<li>코드를 읽을 때 머릿속에서 시뮬레이션할 내용이 획기적으로 줄어든다.</li>
+</ul>
+<h2 id="section-117">The Ultimate Insight</h2>
+<p><strong>소프트웨어 공학은 복잡성을 다루는 도구를 개발해온 역사다.</strong></p>
+<p>우리는 복잡한 세상을 다루기 위해 프로그래밍을 합니다. 하지만 코드가 세상보다 더 복잡해져서는 안 됩니다. 문제를 쪼개고, 이름을 붙이고, 경계를 세우십시오. 복잡성을 통제할 수 있을 때, 비로소 당신은 시스템의 노예가 아닌 주인이 됩니다.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="다음 읽을 글">
+        <a rel="prev" href="living-vocabulary.html">이전 · 살아있는 어휘</a>
+        <a rel="next" href="working-first.html">다음 · 일단 작동하게</a>
+      </nav>
+      <p><a href="../#inventory">패턴 목록</a> · <a href="https://wiki.wooridle.net/ComplexityTaming">위키 원문</a></p>
+    </footer>
+  </main>
+</body>
+</html>

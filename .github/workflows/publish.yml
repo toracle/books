@@ -26,8 +26,8 @@ jobs:
           cp index.html       _site/index.html
           mkdir -p _site/ko
           cp ko/index.html    _site/ko/index.html
-          cp -R thinking-developer    _site/
-          cp -R ko/thinking-developer _site/ko/
+          cp -R thoughtful-programmer thinking-developer _site/
+          cp -R ko/thoughtful-programmer ko/thinking-developer _site/ko/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

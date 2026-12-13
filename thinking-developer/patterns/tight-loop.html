@@ -3,106 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>A Tight Feedback Loop</title>
-  <link rel="canonical" href="https://toracle.github.io/books/thinking-developer/patterns/tight-loop.html">
-  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/tight-loop.html">
-  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/tight-loop.html">
-  <link rel="stylesheet" href="../book.css">
+  <title>Continue to the new address</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/tight-loop.html">
+  <script>
+    location.replace(document.querySelector('link[rel="canonical"]').href + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://toracle.github.io/books/thoughtful-programmer/patterns/tight-loop.html"></noscript>
 </head>
 <body>
-  <nav class="topbar" aria-label="Pattern Atlas">
-    <a href="../?map=tight-loop#pattern-map">Pattern Atlas</a>
-    <a href="../../ko/thinking-developer/patterns/tight-loop.html" lang="ko" hreflang="ko">한국어</a>
-  </nav>
-
-  <main class="container detail">
-    <header class="book-header">
-      <h1>A Tight Feedback Loop</h1>
-    </header>
-    <details class="contents">
-      <summary>On this page</summary>
-      <ol>
-          <li><a href="#section-8">The Story 1: The Long Wait vs. The Instant Response (Programming)</a></li>
-          <li><a href="#section-19">The Story 2: The Tennis Coach (Ordinary Life)</a></li>
-          <li><a href="#section-30">Context</a></li>
-          <li><a href="#section-43">Problem</a></li>
-          <li><a href="#section-55">Solution</a></li>
-          <li><a href="#section-81">Real Examples</a></li>
-          <li><a href="#section-95">Common Pitfalls</a></li>
-          <li><a href="#section-107">Connection to Other Patterns</a></li>
-          <li><a href="#section-114">Signs of Success</a></li>
-          <li><a href="#section-121">The Ultimate Insight</a></li>
-      </ol>
-    </details>
-
-    <article class="detail-text">
-<p>Pattern Language for Junior Developers - How to Maintain Immersion by Minimizing the Gap Between Change and Feedback</p>
-<h2 id="section-8">The Story 1: The Long Wait vs. The Instant Response (Programming)</h2>
-<p>Two developers, Minsu and Hana, are modifying CSS styles and checking the logic.</p>
-<p><strong>Minsu’s Day (The Distracted Loop):</strong> Minsu fixed a single line of code. To see the result, he stopped the server, rebuilt it (30 seconds), waited for the server to start up (20 seconds), refreshed the browser, logged in, and clicked to that page (30 seconds). Totaling 1 minute and 20 seconds. In that time, Minsu couldn't resist checking his smartphone or messaging. When he returned to the code, he forgot what he was trying to fix.</p>
-<p><strong>Hana’s Day (The Flow Loop):</strong> One put effort into the environment settings. As soon as the code is saved, Hot Reload operates and is reflected in the browser in 0.5 seconds. When curious about the logic, run unit tests that verify only that part (within 1 second). One sat down and did not have her flow interrupted even once for two hours. Her brain entered a state (Flow) as if it were talking with the code in real-time.</p>
-<h2 id="section-19">The Story 2: The Tennis Coach (Ordinary Life)</h2>
-<p>Minsu and Hana started learning tennis.</p>
-<p><strong>Minsu’s Lesson (The Delayed Feedback):</strong> Minsu prefers self-study. He filmed his swing and then returned home to review the video. 'Ah, the racket angle was too low.' Minsu realized his mistake only after getting home, but the physical sensation was already gone. When Minsu went to the tennis court the next day, he repeated the same mistake as the day before.</p>
-<p><strong>Hana’s Lesson (The Tight Loop):</strong> Hana takes lessons from a professional coach. The moment Hana hits the ball, the coach immediately shouts, 'Raise the end of the racket!' Hana immediately corrects the movement while the feeling of the ball she just hit is still in her hand. Thanks to the feedback returning in just 0.1 seconds, Hana's body quickly remembered the correct posture. Hana personally experienced that the tighter the feedback loop, the exponentially faster the learning speed.</p>
-<h2 id="section-30">Context</h2>
-<p>You are writing code. Every time you fix a line, you must check if it is working correctly.</p>
-<p>Everyday situation: * The process of fixing the code and checking the result is too cumbersome. * Build or deployment times are long, so you do other things in between. * Thinking, "I should fix it all at once and check it all at once," you work in large chunks. * Feedback is slow, so when you find a mistake, you are already too far along.</p>
-<p>You are currently having a conversation with the code and **slow and frustrating dialogue*.</p>
-<h2 id="section-43">Problem</h2>
-<p><strong>If the feedback loop gets longer, the developer loses flow and cognitive load increases sharply.</strong></p>
-<p>Human short-term memory is short. If it takes more than 10 seconds for the changes to be reflected in the system: * <strong>Context Loss:</strong> While waiting, the brain starts thinking about other things. It takes energy to refocus. * <strong>Increase in Guessing:</strong> Because checking is bothersome, you guess, "It will probably work," and write more code. As a result, bugs become more intricately entangled. * Boredom and Fatigue: Tedious waiting times make development painful.</p>
-<p>Conversely, if feedback is fast, development becomes like a 'game'. This is because the result of what I did is immediately visible.</p>
-<h2 id="section-55">Solution</h2>
-<p>Reduce the time between making a change and seeing its effect (Feedback Loop) to within 1 second.</p>
-<p>TightLoop requires innovation in tool settings and working methods.</p>
-<h3 id="section-61">Principle 1: Optimize the Environment</h3>
-<p>Waiting time is not free. Investing time in tools that provide fast feedback is the most profitable investment. * Hot Reload / Live Reload: Make it reflect immediately upon saving. * Fast Tests: Make only the tests for the part you are fixing run in 0.1 seconds, not all tests. * REPL / Notebook: Create an environment where you can experiment with logic without launching the entire application.</p>
-<h3 id="section-67">Principle 2: Work in Smallest Units</h3>
-<p>Do not try to check by running the entire system. * Can we extract and run only a specific function? * Can we view only a specific UI component separately (e.g., Storybook)? * Can we verify the logic in memory without a database?</p>
-<h3 id="section-73">Principle 3: Automate the Path</h3>
-<p>If you have to log in and click 5 times every time to verify, automate that path with code. * Create a URL parameter that starts the app in a specific state, or utilize test code.</p>
-<h3 id="section-77">Principle 4: Stop and Fix the Loop</h3>
-<p>If the build time starts exceeding 1 minute, stop feature development and first work on reducing the build time. This is the foundation that enables <a href="baby-steps.html">Baby Steps</a>.</p>
-<h2 id="section-81">Real Examples</h2>
-<h3 id="section-83">Example 1: UI Development</h3>
-<p>If you refresh the browser every time you fix CSS: 1. Set up tools like BrowserSync or Vite so that changes are reflected immediately upon saving. 2. When the layout breaks, you can try multiple attempts in 0.5 seconds. As a result, you create a much more beautiful UI faster.</p>
-<h3 id="section-88">Example 2: Backend Logic</h3>
-<p>If you are fixing complex settlement logic: 1. Do not run the entire settlement process (3 minutes) every time. 2. Extract only the problematic calculation functions and create unit tests for them. 3. Run the test in <code>watch</code> mode and check the pass/fail status in 0.2 seconds every time you fix the code.</p>
-<h2 id="section-95">Common Pitfalls</h2>
-<h3 id="section-97">"I don't have time to set up tools"</h3>
-<p>This is the most common excuse. If you wait for 1 minute a day 50 times, you are wasting 50 minutes every day. If you invest 1 hour to set up the tools, you save 50 minutes every day starting from the next day.</p>
-<h3 id="section-100">"My project is too big"</h3>
-<p>The larger the project, the more important <strong>Isolation</strong> is. You must create a structure that allows you to build or test only parts without building the whole. This is also a problem of design (<a href="design-through-test.html">Design Through Tests</a>).</p>
-<h3 id="section-103">Relying on Manual QA</h3>
-<p>Directly checking with the eyes of a person is the slowest loop. Make a machine check it (Automated Test) as much as possible.</p>
-<h2 id="section-107">Connection to Other Patterns</h2>
-<ul>
-<li><strong><a href="baby-steps.html">Baby Steps</a></strong> - You need TightLoop to be able to pace BabySteps rhythmically. <em>Foundation</em></li>
-<li><strong><a href="green-refuge.html">The Green Refuge</a></strong> - If the loop is fast, you immediately know when you have lost your way and can immediately turn back. 'Safety Net'</li>
-<li><strong><a href="design-through-test.html">Design Through Tests</a></strong> - A design that is easy to test enables TightLoop. 'Design Aspect'</li>
-<li><strong><a href="cognitive-microscope.html">The Cognitive Microscope</a></strong> - Fast feedback increases the resolution of my thinking. 'Cognitive Effect'</li>
-</ul>
-<h2 id="section-114">Signs of Success</h2>
-<ul>
-<li>The act of saving code and the act of checking the result happen almost simultaneously.</li>
-<li>You are not tempted to want to use a messenger or surf the web while developing (flow state).</li>
-<li>You advance by going through hundreds of small checks a day.</li>
-<li>There is almost no bewilderment of 'Huh? Why is this like this?' because you check all changes immediately.</li>
-</ul>
-<h2 id="section-121">The Ultimate Insight</h2>
-<p><strong>The speed of development is determined not by typing speed, but by the rotation speed of the feedback loop.</strong></p>
-<p>The tighter the loop becomes, your brain becomes one with the code. Do not wait. Make the system answer you immediately. That is the way of an expert's working method.</p>
-<hr />
-    </article>
-
-    <footer>
-      <nav class="detail-neighbors" aria-label="Nearby entries">
-        <a rel="prev" href="tiny-experiment.html">Previous · A Tiny Experiment</a>
-        <a rel="next" href="designing-in-the-run.html">Next · Designing in the Running System</a>
-      </nav>
-      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/TightLoop">Korean wiki source</a></p>
-    </footer>
-  </main>
+  <p><a href="https://toracle.github.io/books/thoughtful-programmer/patterns/tight-loop.html">Continue to the new address</a></p>
 </body>
 </html>

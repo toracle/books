@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baby Steps</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/baby-steps.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/baby-steps.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/baby-steps.html">
+  <link rel="stylesheet" href="../book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Pattern Atlas">
+    <a href="../?map=baby-steps#pattern-map">Pattern Atlas</a>
+    <a href="../../ko/thoughtful-programmer/patterns/baby-steps.html" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>Baby Steps</h1>
+    </header>
+    <details class="contents">
+      <summary>On this page</summary>
+      <ol>
+          <li><a href="#section-8">The Story 1: The Long Tunnel vs. Stepping Stones (Programming)</a></li>
+          <li><a href="#section-23">The Story 2: The Piano Lesson (Ordinary Life)</a></li>
+          <li><a href="#section-38">Context</a></li>
+          <li><a href="#section-49">Problem</a></li>
+          <li><a href="#section-58">Solution</a></li>
+          <li><a href="#section-80">Real Examples</a></li>
+          <li><a href="#section-89">Common Pitfalls</a></li>
+          <li><a href="#section-98">Connection to Other Patterns</a></li>
+          <li><a href="#section-105">Signs of Success</a></li>
+          <li><a href="#section-112">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p>Pattern Language for Junior Developers - How to Perform Complex Changes While Maintaining System Vitality</p>
+<h2 id="section-8">The Story 1: The Long Tunnel vs. Stepping Stones (Programming)</h2>
+<p>Two developers, Minsu and Hana, were assigned the same complex refactoring task. Each had to separate the <code>Billing</code> logic from a sprawling <code>User</code> class.</p>
+<p><strong>Minsu’s Approach (The Big Jump):</strong> Minsu thought. "Since everything is connected, I have to move it all at once." He began cutting and pasting the code. 30 files were modified and 150 compilation errors appeared. Minsu said, "I can catch it soon," but after 3 hours, the errors remained, and he could barely remember what the problem was. The system was 'dead' for 3 hours.</p>
+<p><strong>Hana’s Approach (Baby Steps):</strong> Hana started differently. 1. Created a new <code>Billing</code> class in an empty state. (Green) 2. Copied one method of <code>User</code> to <code>Billing</code>. (Green) 3. <code>User</code> Check that each complete English segment has exactly the same placeholders as its Korean source. <code>Billing</code> Delegated to call the method. (Green) Hana committed every 10 minutes. Whether she was getting coffee or leaving work, her code always worked. When the work was finished, Minsu was still debugging, and Hana was already building the next feature.</p>
+<h2 id="section-23">The Story 2: The Piano Lesson (Ordinary Life)</h2>
+<p>Minsu and Hana are learning to play the piano as a hobby. Today's homework is a very fast and complex Chopin étude.</p>
+<p><strong>Minsu’s Practice (The Whole Song):</strong> Minsu wanted to play the entire piece perfectly at once from beginning to end. He opened the sheet music and began playing with both hands with difficulty. He kept making mistakes in the middle, but saying, "I'll get it while practicing," he did not stop and played until the end. Although he practiced for an hour, Minsu's playing was still choppy, and he couldn't even tell where he was wrong.</p>
+<p><strong>Hana’s Practice (One Bar at a Time):</strong> Hana practiced differently. 1. She played only the right hand of the first measure perfectly. 2. She played only the left hand of that measure perfectly. 3. She played both hands to play one measure perfectly. She did not move on to the next part until it sounded 'perfect and rhythmic' even for a single note. Her practice was 'music' at every moment, and although it seemed slower than Minsu's, she eventually mastered the entire piece first. She knew that skill is a process of building small successes.</p>
+<h2 id="section-38">Context</h2>
+<p>You know what you need to create (<a href="tiny-experiment.html">A Tiny Experiment</a> through). But that work is big and complex. It might be refactoring or adding a large feature.</p>
+<p>Everyday situation: * An hour had passed since he started modifying the code, but it still wouldn't compile. * They say, "It's almost done, just connect this," but that state lasts for half a day. * There are too many changes, so we cannot know where the bug occurred. * If a colleague asks, "Is that running now?" you reply, "No, I'm working on it right now, so no."</p>
+<h2 id="section-49">Problem</h2>
+<p><strong>If you attempt too many changes at once, the system's "Wholeness" is broken.</strong></p>
+<p>The longer the system remains in a non-operational state, the complexity explodes and psychological pressure increases. * <strong>Complexity Explosion:</strong> When multiple changes are intertwined and a problem arises, the cause cannot be found. * <strong>Psychological Pressure:</strong> A fear of being "unable to go back" arises, and one cannot see the way forward. * <strong>Unstoppable:</strong> Even if another urgent issue arises, the current work cannot be stopped.</p>
+<h2 id="section-58">Solution</h2>
+<p><strong>Change the system by breaking it down into the smallest unit that can keep the system running continuously.</strong></p>
+<p>BabySteps is the discipline that requires the system to be whole (Structure-Preserving) at the end of each step.</p>
+<h3 id="section-64">Principle 1: Always Green</h3>
+<p>This is the most important rule. When you finish a step, <strong>all tests must pass.</strong> What if the tests are broken? You have taken too large a step. * <strong>Comment Out and Revert (One Step Back):</strong> If an error occurs in the newly written code, immediately comment out that code. Go back one step, reconfirm that it works correctly, and then explore a very small increment from that point.</p>
+<h3 id="section-69">Principle 2: Parallel Change</h3>
+<p>Instead of deleting the old and putting the new in, create the new alongside it and gradually move it. 1. <strong>Expand:</strong> Add a new feature. 2. <strong>Migrate:</strong> Move the usage to the new feature one by one. 3. <strong>Contract:</strong> Remove the existing functionality that is no longer used.</p>
+<h3 id="section-75">Principle 3: Make it Easy, Then Make it Right</h3>
+<p>Kent Beck's advice: "Make the change easy, then make the easy change." * First, change the structure to make adding the feature easy (refactoring). Then, add the feature.</p>
+<h2 id="section-80">Real Examples</h2>
+<h3 id="section-82">Example 1: Function Signature Change</h3>
+<p>When adding arguments, instead of fixing all existing call sites, make it work first by providing default values, and then modify the call sites one by one.</p>
+<h3 id="section-85">Example 2: Renaming a Class</h3>
+<p>The method of creating a new class with a new name that inherits from the existing class, moving the usage one by one, and finally deleting the old class.</p>
+<h2 id="section-89">Common Pitfalls</h2>
+<h3 id="section-91">"It's slower!"</h3>
+<p>The rabbit and the tortoise. The tortoise is faster because it doesn't stop. Staying out of debugging hell is the fastest way.</p>
+<h3 id="section-94">"Just one more line..."</h3>
+<p>The moment you fall for this temptation, 3 hours of debugging begins. If it's still not solved after 5 minutes, just revert.</p>
+<h2 id="section-98">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="tight-loop.html">A Tight Feedback Loop</a></strong> - You gain the courage to keep your stride small when you have a fast feedback loop. 'Momentum'</li>
+<li><strong><a href="atomic-commit.html">An Atomic Commit</a></strong> - The end of each Baby Step is the point of the atomic commit. 'Unit of Record'</li>
+<li><strong><a href="green-refuge.html">The Green Refuge</a></strong> - The safe zone to immediately return when you slip.</li>
+<li><strong><a href="tiny-experiment.html">A Tiny Experiment</a></strong> - First find the path to where you are going before taking a step.</li>
+</ul>
+<h2 id="section-105">Signs of Success</h2>
+<ul>
+<li>Coding rides a calm rhythm. There is no stress.</li>
+<li>Do not turn on the debugger. If a problem occurs, the cause is within the 3 lines you just wrote.</li>
+<li>You can leave at any time. If you organize for just 10 minutes, the work is finished.</li>
+<li>Code review is easy. Colleagues easily grasp the intent by looking at small commits.</li>
+</ul>
+<h2 id="section-112">The Ultimate Insight</h2>
+<p>'Speed does not come from "typing fast." It comes from "not stopping."</p>
+<p>BabySteps is a technique that keeps you from stopping. Keep the system always alive. That is the fastest and safest way to reach the destination.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="Nearby entries">
+        <a rel="prev" href="designing-in-the-run.html">Previous · Designing in the Running System</a>
+        <a rel="next" href="atomic-commit.html">Next · An Atomic Commit</a>
+      </nav>
+      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/BabySteps">Korean wiki source</a></p>
+    </footer>
+  </main>
+</body>
+</html>

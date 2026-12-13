@@ -3,100 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hunting for Patterns</title>
-  <link rel="canonical" href="https://toracle.github.io/books/thinking-developer/patterns/pattern-hunting.html">
-  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/pattern-hunting.html">
-  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/pattern-hunting.html">
-  <link rel="stylesheet" href="../book.css">
+  <title>Continue to the new address</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/pattern-hunting.html">
+  <script>
+    location.replace(document.querySelector('link[rel="canonical"]').href + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://toracle.github.io/books/thoughtful-programmer/patterns/pattern-hunting.html"></noscript>
 </head>
 <body>
-  <nav class="topbar" aria-label="Pattern Atlas">
-    <a href="../?map=pattern-hunting#pattern-map">Pattern Atlas</a>
-    <a href="../../ko/thinking-developer/patterns/pattern-hunting.html" lang="ko" hreflang="ko">한국어</a>
-  </nav>
-
-  <main class="container detail">
-    <header class="book-header">
-      <h1>Hunting for Patterns</h1>
-    </header>
-    <details class="contents">
-      <summary>On this page</summary>
-      <ol>
-          <li><a href="#section-8">The Story 1: The Rhythm of Code (Programming)</a></li>
-          <li><a href="#section-13">The Story 2: The Shape of Clouds (Ordinary Life)</a></li>
-          <li><a href="#section-24">Context</a></li>
-          <li><a href="#section-34">Problem</a></li>
-          <li><a href="#section-45">Solution</a></li>
-          <li><a href="#section-65">Real Examples</a></li>
-          <li><a href="#section-74">Common Pitfalls</a></li>
-          <li><a href="#section-83">Connection to Other Patterns</a></li>
-          <li><a href="#section-90">Signs of Success</a></li>
-          <li><a href="#section-97">The Ultimate Insight</a></li>
-      </ol>
-    </details>
-
-    <article class="detail-text">
-<p>Pattern Language for Junior Developers - The Skill of Distinguishing Between What Changes and What Doesn't and Finding the Rhythm</p>
-<h2 id="section-8">The Story 1: The Rhythm of Code (Programming)</h2>
-<p>A junior developer wrote code to generate three reports (PDF, CSV, HTML). The three functions were about 50 lines each and were slightly different. A senior approached and began to modify the code in a 'mechanical' way. Without changing the logic, they unified variable names, aligned the indentation, and rearranged the order of the code. "Look how this <strong>align</strong>s?" The junior was surprised. When the three functions were placed side by side, 90% of the code was exactly the same without a single error. "The overall flow is the <strong>invariant</strong> and the formatting is the <strong>variant</strong>. To find the pattern, you must first match the <strong>rhythm</strong>.</p>
-<h2 id="section-13">The Story 2: The Shape of Clouds (Ordinary Life)</h2>
-<p>Minsu and Hana are hiking together.</p>
-<p><strong>Minsu’s Observation (The Detail):</strong> Minsu focuses on the pebbles under his feet and the surrounding trees. "This tree is a pine, and that flower is a azalea." Minsu observes each object individually but cannot read the overall atmosphere of the forest or the change in weather. Suddenly, as rain poured down, Minsu was flustered.</p>
-<p><strong>Hana’s Observation (The Pattern):</strong> Hana sometimes stops walking and narrows her eyes to see the mountain ranges and the clouds in the distance. "The shape of the clouds has changed from before. They are changing in a rhythm dictated by the wind direction and humidity." Hana saw not the individual trees but the <strong>pattern</strong> they formed. "It looks like a shower is coming. Let's go to the shelter now." Hana understood that by catching the recurring order in the small pieces of information, she could predict the future. She knew that the vision to hunt patterns allows one to avoid danger and find the best path.</p>
-<h2 id="section-24">Context</h2>
-<p>He is writing code for functions that perform similar tasks multiple times. There are codes scattered from code that was copied and pasted and then slightly modified. He wants to remove the redundancy, but it is difficult to combine them because they are subtly different.</p>
-<p>Everyday situation: * "These and those are similar, but if I combine them, the <code>if</code> statements will become too numerous." * He needs to refactor legacy code but is at a loss as to where to start. * He has no sense of when to introduce abstraction (Interface, Abstract Class).</p>
-<h2 id="section-34">Problem</h2>
-<p>If the <em>shape</em> of the code is different, it is difficult to see the similarity of the <em>structure</em>. If what changes and what doesn't are mixed together, abstraction is impossible.</p>
-<h3 id="section-38">The Hidden Structure</h3>
-<p>Code is text. Our brains perceive different code if the line breaks, variable names, or order are different. Even if the actual logic structure is the same, surface differences cause us to miss the pattern.</p>
-<h3 id="section-41">The Mix of Contexts</h3>
-<p>Most code is a mix of policy (unchanging flow) and detail (frequently changing implementation). If you cannot separate these two, the entire policy code will shake every time the details change.</p>
-<h2 id="section-45">Solution</h2>
-<p><strong>Align</strong> the code visually to reveal the pattern, and <strong>Isolate</strong> the changing parts to inject them.</p>
-<h3 id="section-49">Principle 1: Align to Reveal</h3>
-<p>Before abstraction, first make the code have the <strong>same shape</strong>. 1. <strong>Name Consistency:</strong> Unify variable names that perform similar roles. 2. <strong>Order Adjustment:</strong> Make the placement order of the code blocks identical. 3. <strong>Ensure Symmetry:</strong> Match the structural weight of the <code>if</code> and <code>else</code> blocks. When the code begins to follow a visual <strong>Rhythm</strong>, the repeating patterns and the protruding 'other parts' become clearly visible.</p>
-<h3 id="section-56">Principle 2: Separate the Variant from the Invariant</h3>
-<p>Separate what is discovered through the rhythm. * <strong>Invariant (Unchanging):</strong> Raise this to common functions or parent classes. * <strong>Variant (Changing):</strong> Separate this into parameters or strategy objects and inject it from the outside.</p>
-<h3 id="section-61">Principle 3: The Squint Test</h3>
-<p>Step back from the monitor and squint to look at the code. When you can only see the <strong>Shape</strong> and <strong>Color</strong> instead of the text, structural redundancy becomes more visible. Observe the indentation depth and the length of the blocks.</p>
-<h2 id="section-65">Real Examples</h2>
-<h3 id="section-67">Example 1: React Components</h3>
-<p>An example of eliminating code duplication by integrating several components that mix the logic for fetching data (Invariant) and the UI for displaying it (Variant) using the 'Container-Presenter' pattern.</p>
-<h3 id="section-70">Example 2: Payment Gateway</h3>
-<p>The result of placing and aligning the code for multiple payment methods (PayPal, Stripe, etc.) side by side, discovering the common rhythm of "Request -&gt; Approve -&gt; Record," and abstracting it into an interface.</p>
-<h2 id="section-74">Common Pitfalls</h2>
-<h3 id="section-76">"Premature Abstraction"</h3>
-<p>Do not merge just because things look similar. Remember the <strong>Rule of Three</strong>. Only consider abstraction when the same pattern is repeated three or more times.</p>
-<h3 id="section-79">"Ignoring the Visuals"</h3>
-<p>Visual disorder hinders pattern recognition. Arrangement (Arrange) is a prerequisite for discovering patterns.</p>
-<h2 id="section-83">Connection to Other Patterns</h2>
-<ul>
-<li><strong><a href="language-building.html">Building a Language</a></strong> - The moment you name a discovered pattern, it becomes domain language. <em>Evolution</em></li>
-<li><strong><a href="complexity-taming.html">Taming Complexity</a></strong> - Separate what changes from what does not change to isolate complexity. <em>Application</em></li>
-<li><strong><a href="cognitive-microscope.html">The Cognitive Microscope</a></strong> - You need the power of a microscope to observe the code and see through the structure. <em>Tool</em></li>
-<li><strong><a href="names-as-design.html">Naming as Design</a></strong> - When arranging the code, the most important thing is 'matching names'. <em>Foundation</em></li>
-</ul>
-<h2 id="section-90">Signs of Success</h2>
-<ul>
-<li>When the code follows a 'rhythm', the following content becomes predictable to read.</li>
-<li>When modifying a function, you can clearly point out, "Only this part needs fixing."</li>
-<li>I feel a sense of pleasure when I remove duplicate code and integrate it into a single elegant structure.</li>
-<li>When adding new features, you just need to insert new 'pieces' into the existing 'frame'.</li>
-</ul>
-<h2 id="section-97">The Ultimate Insight</h2>
-<p><strong>Programming is the art of managing differences.</strong></p>
-<p>Look for patterns as if searching for a hidden picture in messy code. Align the lines, refine the names, and place them side by side. Then the code will speak to you: "I am actually the same code."</p>
-<hr />
-    </article>
-
-    <footer>
-      <nav class="detail-neighbors" aria-label="Nearby entries">
-        <a rel="prev" href="instinctive-choice.html">Previous · Intuitive Choice</a>
-        <a rel="next" href="detective-work.html">Next · Detective Work</a>
-      </nav>
-      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/PatternHunting">Korean wiki source</a></p>
-    </footer>
-  </main>
+  <p><a href="https://toracle.github.io/books/thoughtful-programmer/patterns/pattern-hunting.html">Continue to the new address</a></p>
 </body>
 </html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>기술 공동체</title>
+  <link rel="canonical" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/technical-community.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/technical-community.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/technical-community.html">
+  <link rel="stylesheet" href="../../../thoughtful-programmer/book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="패턴 지도">
+    <a href="../?map=technical-community#pattern-map">패턴 지도</a>
+    <a href="../../../thoughtful-programmer/patterns/technical-community.html" lang="en" hreflang="en">English</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>기술 공동체</h1>
+    </header>
+    <details class="contents">
+      <summary>이 글의 목차</summary>
+      <ol>
+          <li><a href="#section-8">The Story 1: The Checklist Team vs. The Artisan Guild (Programming)</a></li>
+          <li><a href="#section-19">The Story 2: The Orchestra (Ordinary Life)</a></li>
+          <li><a href="#section-30">Context</a></li>
+          <li><a href="#section-43">Problem</a></li>
+          <li><a href="#section-51">Solution</a></li>
+          <li><a href="#section-77">Real Examples</a></li>
+          <li><a href="#section-86">Common Pitfalls</a></li>
+          <li><a href="#section-95">Connection to Other Patterns</a></li>
+          <li><a href="#section-102">Signs of Success</a></li>
+          <li><a href="#section-109">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p><em>주니어 개발자들을 위한 패턴 언어 - 규칙 준수가 아닌 기술적 우수성을 중심으로 함께 성장하는 팀을 만드는 법</em></p>
+<h2 id="section-8">The Story 1: The Checklist Team vs. The Artisan Guild (Programming)</h2>
+<p>두 명의 개발자, 민수와 하나가 서로 다른 팀에서 일하고 있다.</p>
+<p><strong>민수의 팀 (The Compliance Team):</strong> 민수의 팀은 '프로세스'를 최우선으로 여긴다. 모든 작업은 지라(Jira) 티켓으로 관리되며, 복잡한 문서화 규정이 있다. "우리는 정해진 절차를 따르는 것이 전문성이라고 생각해요." 하지만 팀원들은 서로의 코드에 관심이 없다. 코드 리뷰는 단순히 오타를 찾는 수준이며, 새로운 기술을 배우는 것은 개인의 일로 치부된다. 팀은 굴러가지만, 그 안에서 성장은 느껴지지 않는다.</p>
+<p><strong>하나의 팀 (The Technical Community):</strong> 하나의 팀은 '기술적 실천'을 중시한다. "우리는 좋은 코드를 짜는 것이 최고의 협업이라고 믿어요." 이 팀은 규정된 문서보다 TDD, 페어 프로그래밍, 잦은 리팩토링을 강조한다. 점심시간마다 새로운 기술에 대해 토론하고, 코드 리뷰는 서로의 설계를 배우는 뜨거운 토론의 장이 된다. 팀원들은 서로를 '함께 공부하는 동료'로 인식하며, 팀의 기술 수준이 높아질수록 작업의 즐거움도 커진다.</p>
+<h2 id="section-19">The Story 2: The Orchestra (Ordinary Life)</h2>
+<p>민수와 하나는 서로 다른 음악 동호회에서 활동하고 있다.</p>
+<p><strong>민수의 동호회 (The Rules Club):</strong> 민수의 동호회는 출석부와 회칙을 지키는 데 엄격하다. "지각하면 벌금이고, 악보를 반드시 제자리에 둬야 합니다." 회원들은 규칙은 잘 지키지만, 정작 연주 실력에는 큰 관심이 없다. 각자 자기 파트만 간신히 소화할 뿐, 서로의 소리에 귀를 기울이지 않는다. 연주는 늘 불협화음이었고 모임은 의무감으로 유지되었다.</p>
+<p><strong>하나의 오케스트라 (The Music Community):</strong> 하나의 오케스트라는 '음악적 완성도'를 향한 열정으로 뭉쳐 있다. 규칙보다 중요한 것은 "어떻게 하면 더 아름다운 화음을 만들까?"이다. 단원들은 연습이 끝나도 남아서 서로의 연주를 들어주며 팁을 나누고, 더 어려운 곡에 도전하는 것을 즐거움으로 삼는다. 실력 차이가 나더라도 잘하는 사람이 끌어주고 부족한 사람이 배우려는 열의가 가득하다. 오케스트라는 단순한 모임이 아니라 하나의 거대한 악기가 되었음을 하나는 느꼈다. 진정한 공동체는 공동의 탁월함을 추구할 때 태어남을 하나는 알고 있었다.</p>
+<h2 id="section-30">Context</h2>
+<p>팀 단위로 프로젝트를 진행하고 있다. 협업 방식(프로세스)을 결정해야 하고, 팀의 분위기가 형성되는 초기 단계다.</p>
+<p>일상적인 상황: * 협업을 위해 복잡한 관리 도구(Jira, Confluence)와 프로세스를 도입하지만, 정작 개발은 더뎌진다. * 팀원들 사이에 "이 정도면 됐지"라는 적당주의가 퍼진다. * 새로운 지식을 공유하는 문화가 없고, 각자 자기 일만 한다. * 코드 품질이 나빠져도 아무도 지적하지 않는다.</p>
+<p>당신은 지금 <strong>관리자(Manager)</strong>를 위한 팀을 만들고 있는가, 아니면 <strong>개발자(Engineer)</strong>를 위한 팀을 만들고 있는가?</p>
+<h2 id="section-43">Problem</h2>
+<p><strong>경직된 프로세스와 관리 중심의 문화는 개발자의 창의성을 억누르고 기술적 우수성(Excellence)을 하향 평준화시킨다.</strong></p>
+<ul>
+<li><strong>형식주의의 덫:</strong> 티켓을 닫고 프로세스를 지키는 데 급급해 정작 중요한 코드의 품질을 놓친다.</li>
+<li><strong>지식의 고립:</strong> 기술적인 대화가 사라지면 팀의 역량은 각 개인의 역량 합에 머물게 된다.</li>
+<li><strong>동기 저하:</strong> 성장이 없는 단순 노동은 개발자를 지치게 만든다. 개발자는 자신이 소모품이 아닌 '장인'으로 대우받기를 원한다.</li>
+</ul>
+<h2 id="section-51">Solution</h2>
+<p><strong>프로세스 준수보다 "기술적 우수성"과 "지속적 학습"을 팀의 핵심 가치로 삼아라.</strong></p>
+<p>팀을 단순히 일하는 집단이 아니라, 하나의 '공부하는 공동체'로 정의해야 한다.</p>
+<h3 id="section-57">Principle 1: Technical Practices over Management Process (관리보다 실천)</h3>
+<p>관리를 위한 규칙을 만들기보다, 기술력을 높이는 실천법을 도입하라. * TDD, 페어 프로그래밍, 지속적 통합(CI)은 그 자체로 최고의 협업 도구다. * 잘 짠 코드는 백 장의 문서보다 더 정확한 의사소통 수단이다.</p>
+<h3 id="section-62">Principle 2: Shared Learning (함께 배우기)</h3>
+<p>학습을 업무의 일부로 인정하라. * 주간 기술 세미나, 북 스터디, 코드 읽기 모임을 정기적으로 가져라. * "모르는 것"을 부끄러워하지 않고 질문할 수 있는 안전한 분위기를 조성하라.</p>
+<h3 id="section-67">Principle 3: High Standard Peer Review (높은 수준의 동료 검토)</h3>
+<p>코드 리뷰를 단순한 검사 과정이 아닌 교육의 기회로 활용하라. * "왜 이렇게 짰나요?"라는 질문을 통해 서로의 사고 과정을 공유하라(<a href="cognitive-microscope.html">인지 현미경</a>). * 팀 전체의 코드 수준을 상향 평준화하는 것을 목표로 하라.</p>
+<h3 id="section-72">Principle 4: Community of Trust (신뢰의 공동체)</h3>
+<p>기술적 역량을 서로 신뢰할 때 진정한 자율성이 생긴다. * 감시와 통제가 아니라, 서로의 기술적 자존심을 존중하는 문화를 만들어라.</p>
+<h2 id="section-77">Real Examples</h2>
+<h3 id="section-79">Example 1: The Daily Stand-up</h3>
+<p>민수네 팀은 어제 한 일과 오늘 할 일을 '보고'하는 데 집중하지만, 하나네 팀은 기술적 난관을 공유하고 서로의 설계를 돕는 '의논'의 장으로 활용한다.</p>
+<h3 id="section-82">Example 2: Golden Hour</h3>
+<p>매주 특정 시간을 'Golden Hour'로 정해, 각자 일하면서 배운 팁이나 삽질기를 가볍게 공유하는 문화를 정착시킨 사례.</p>
+<h2 id="section-86">Common Pitfalls</h2>
+<h3 id="section-88">"We are too busy to learn" (배울 시간이 없어요)</h3>
+<p>공부하지 않는 팀은 점점 더 비효율적으로 일하게 되어 결국 더 바빠진다. 학습은 미래의 시간을 미리 당겨쓰는 투자다.</p>
+<h3 id="section-91">Elitism (선민의식)</h3>
+<p>기술적 우수성을 강조하다가 실력이 부족한 팀원을 배척하는 분위기가 되는 것. 진정한 공동체는 실력 차이를 인정하고 서로 끌어주는 관계를 지향한다(<a href="master-apprentice.html">스승과 제자</a>).</p>
+<h2 id="section-95">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="shared-mind.html">공유된 정신</a></strong> - 기술 공동체 안에서 가장 강력한 지식 공유의 실천법은 두 마음이 하나로 합쳐지는 것입니다. <em>핵심 실천</em></li>
+<li><strong><a href="flowing-feedback.html">흐르는 피드백</a></strong> - 공동체의 지혜는 막히지 않고 흐르는 피드백을 통해 팀 전체로 퍼져 나갑니다. <em>환류 체계</em></li>
+<li><strong><a href="master-apprentice.html">스승과 제자</a></strong> - 숙련된 거장의 암묵지가 공동체의 다음 세대에게 전달되는 자연스러운 통로입니다. <em>전수</em></li>
+<li><strong><a href="craft-path.html">기예의 길</a></strong> - 공동체는 각 개인이 장인의 길을 묵묵히 걸어갈 수 있도록 돕는 따뜻한 보금자리입니다. <em>성장 환경</em></li>
+</ul>
+<h2 id="section-102">Signs of Success</h2>
+<ul>
+<li>팀원들이 회사 밖에서도 기술적인 대화를 나눈다.</li>
+<li>팀 전체의 기술적 취향(Coding Standard, Architecture)이 일관되게 형성된다.</li>
+<li>새로운 팀원이 들어왔을 때 "이 팀에 와서 정말 많이 배운다"고 말한다.</li>
+<li>문제 발생 시 서로 탓하지 않고 기술적으로 어떻게 방어할지 논의한다.</li>
+</ul>
+<h2 id="section-109">The Ultimate Insight</h2>
+<p><strong>팀은 단순히 일하는 집단이 아니라, 함께 진리를 탐구하는 길동무들의 모임이다.</strong></p>
+<p>규칙은 사람을 움직이게 하지만, 기술적 열정은 사람을 뛰게 합니다. 함께 공부하고, 함께 토론하며, 함께 코드를 아름답게 가꾸십시오. 그 과정에서 얻는 유대감과 성장이야말로 개발자가 누릴 수 있는 최고의 보상입니다.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="다음 읽을 글">
+        <a rel="prev" href="design-through-test.html">이전 · 테스트로 설계하기</a>
+        <a rel="next" href="participatory-design.html">다음 · 함께 짓는 설계</a>
+      </nav>
+      <p><a href="../#inventory">패턴 목록</a> · <a href="https://wiki.wooridle.net/TechnicalCommunity">위키 원문</a></p>
+    </footer>
+  </main>
+</body>
+</html>

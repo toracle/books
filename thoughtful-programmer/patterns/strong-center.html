@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Strong Center</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/strong-center.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/strong-center.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/strong-center.html">
+  <link rel="stylesheet" href="../book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Pattern Atlas">
+    <a href="../?map=strong-center#pattern-map">Pattern Atlas</a>
+    <a href="../../ko/thoughtful-programmer/patterns/strong-center.html" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>A Strong Center</h1>
+    </header>
+    <details class="contents">
+      <summary>On this page</summary>
+      <ol>
+          <li><a href="#section-8">The Story 1: The Infrastructure vs. The Bidding (Programming)</a></li>
+          <li><a href="#section-19">The Story 2: The Hearth of the Home (Ordinary Life)</a></li>
+          <li><a href="#section-30">Context</a></li>
+          <li><a href="#section-43">Problem</a></li>
+          <li><a href="#section-52">Solution</a></li>
+          <li><a href="#section-72">Real Examples</a></li>
+          <li><a href="#section-81">Common Pitfalls</a></li>
+          <li><a href="#section-90">Connection to Other Patterns</a></li>
+          <li><a href="#section-97">Signs of Success</a></li>
+          <li><a href="#section-104">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p>Pattern Language for Junior Developers - How to First Build the Core that Determines a System's Identity and Stability</p>
+<h2 id="section-8">The Story 1: The Infrastructure vs. The Bidding (Programming)</h2>
+<p>Two developers, Minsu and Hana, are building a 'auction system'.</p>
+<p><strong>Minsu’s Approach (The Infrastructure First):</strong> Minsu is meticulous. "The system must be solid." He finished login and registration in week 1, the log recording and error handling framework in week 2, and the DB security settings in week 3. Three weeks passed, but the essence of this system, the 'bidding' functionality, is not a single line of code. Minsu used up all his energy strengthening the periphery, and he became exhausted when it came to writing the most important logic.</p>
+<p><strong>Hana’s Approach (The Strong Center):</strong> Hana focuses on the essence. "The core of the auction system is the bidding competition." She wrote only the 'bidding' logic in day 1, without login or the DB. "If a higher price comes in, I change the winner." Order and payment functions were attached later around this core logic. Hana established the system's <strong>Strong Center</strong> first, and the periphery was added as if embracing this center.</p>
+<h2 id="section-19">The Story 2: The Hearth of the Home (Ordinary Life)</h2>
+<p>Minsu and Hana are designing the 'house' they dream of.</p>
+<p><strong>Minsu’s Design (The Wall First):</strong> Minsu first thought about the design of the exterior walls, fences, and the gate. "There needs to be a sturdy and beautiful gate for a safe house." Minsu spent all his budget building the walls and decorating the yard. However, when he actually entered the house, the living room and kitchen where the family would gather to rest were cramped and dark. Although the exterior was splendid, the space where the lives of the people living there could be reflected (the center) was poor, resulting in a house that looked flashy but lacked the space for the lives of its inhabitants.</p>
+<p><strong>Hana’s Design (The Living Room First):</strong> Hana set the 'living room with a fireplace' where the family would spend the most time as the starting point for the design. "This living room is the heart of our house." She first decided the size of the living room and the position of the windows, and then arranged the bedrooms and bathrooms around that living room. The walls and gates were built last, conforming to the shape of the living room. Because the essential function (center) of the house was firm, the entire house became a harmonious and cozy space. Hana knew that true architecture begins with the most valuable center.</p>
+<h2 id="section-30">Context</h2>
+<p>You are trying to start <a href="organic-growth.html">Organic Growth</a>. You are wondering what to build first. This applies to all situations where you need to design not just code, but some complex structure.</p>
+<p>Everyday situation: * When starting a project, you build things like login, configuration files, and utility functions first. * You spend several days on infrastructure setup (Docker, CI/CD, DB migration). * The actual important business logic is pushed to the later part of the project. * The periphery is flashy, but the core functionality is weak or conflicts with the overall structure later on.</p>
+<p>You are trying to build a house, but you are building the walls and gates (periphery) without thinking about the living room and rooms (core).</p>
+<h2 id="section-43">Problem</h2>
+<p>'If there is no "center" containing the core values, the peripheral functions lose their direction and become bloated.'</p>
+<p>Christopher Alexander said, "All living structures are composed of centers, and the strongest, dominant center creates the unity of the whole." * 'Loss of Essence:': If you cling to infrastructure or auxiliary functions, you miss the essential complexity of the problem you really need to solve. * 'Absence of Gravity:': If there is no strong center, it becomes difficult to determine where and how other functions should attach. The design drifts. * Feedback Delay: You receive validation for the most important business logic the latest, which increases the risk of having to overturn the fundamental structure later.</p>
+<h2 id="section-52">Solution</h2>
+<p>Build the most essential value the system provides, that is the "strong core," first and most solidly.</p>
+<p>Infrastructure and tools are merely supporting roles to help the core.</p>
+<h3 id="section-58">Principle 1: Find the Essential Complexity</h3>
+<p>Find what in this system means "if this feature doesn't exist, it has no meaning." * If it is an e-commerce site, it is 'payment and order.' If it is a messenger, it is 'message delivery.' This is your "strong core." Login is not the core.</p>
+<h3 id="section-62">Principle 2: Logic-First Construction</h3>
+<p>Build the core with pure business logic that does not depend on the DB, network, or framework first. * Isolate the core logic from the surrounding environment using <a href="clean-isolation.html">Clean Isolation</a>. This core must be tested the most and refined the most precisely.</p>
+<h3 id="section-66">Principle 3: Radiating Growth</h3>
+<p>Attach the necessary features one by one around the core, which is written. * If the center is strong (Stable), the surrounding functions will follow the rules provided by the center. * The infrastructure must be determined according to the requirements of the center. The center should choose the DB, not the DB constraining the center.</p>
+<h2 id="section-72">Real Examples</h2>
+<h3 id="section-74">Example 1: Git</h3>
+<p>The strength of Git is the 'data structure for managing file snapshots'. Linus Torvalds, in the first few days, created only the core logic for storing and reading objects, instead of networking or flashy CLIs.</p>
+<h3 id="section-77">Example 2: Spreadsheet</h3>
+<p>The center of a spreadsheet is the 'relationship between cells and the automatic calculation engine'. When this core center is established first, rather than the screen UI or file saving functions, the entire architecture is determined.</p>
+<h2 id="section-81">Common Pitfalls</h2>
+<h3 id="section-83">"But we need login to start!"</h3>
+<p>This is a misconception. You can create core functionality without a login. Use hardcoded information or pass it as a function argument. Login is merely a 'detail' that can be added later.</p>
+<h3 id="section-86">The Infrastructure Trap</h3>
+<p>Spending all your energy on the folder structure or settings of a specific framework. The structure should naturally emerge as the center grows. Do not try to create a perfect framework from the beginning.</p>
+<h2 id="section-90">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="organic-growth.html">Organic Growth</a></strong> - Organic growth should start from a strong center and unfold outwards ('The Anchor of Growth').</li>
+<li><strong><a href="clean-isolation.html">Clean Isolation</a></strong> - The center becomes stronger when it isolates itself from the noise of the surroundings to maintain purity ('The Shield').</li>
+<li><strong><a href="two-worlds.html">The Two Worlds of Problem and Solution</a></strong> - Find what is most valuable in the problem space and make it the center ('Strategic Choice').</li>
+<li><strong><a href="data-as-foundation.html">Data as the Foundation</a></strong> - A strong center is typically built upon solid ground, which is a well-designed data structure ('The Foundation').</li>
+</ul>
+<h2 id="section-97">Signs of Success</h2>
+<ul>
+<li>The most difficult and valuable business logic is already solved at the beginning of the project.</li>
+<li>Even if you replace the infrastructure (DB, framework), the core logic hardly changes.</li>
+<li>When reading the code, "what this system does" is immediately visible on the first screen.</li>
+<li>Other features naturally align around the interface of the core logic.</li>
+</ul>
+<h2 id="section-104">The Ultimate Insight</h2>
+<p><strong>The center dictates the whole. If the center shakes, everything shakes.</strong></p>
+<p>Do not be seduced by the splendor of the periphery. First conquer the deepest part of the problem you are trying to solve, that strong center. The rest will find their place drawn by the gravity of that center.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="Nearby entries">
+        <a rel="prev" href="the95-percent-rule.html">Previous · The 95 Percent Rule</a>
+        <a rel="next" href="rough-whole-first.html">Next · The Rough Whole First</a>
+      </nav>
+      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/StrongCenter">Korean wiki source</a></p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Safety Net</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/safety-net.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/safety-net.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/safety-net.html">
+  <link rel="stylesheet" href="../book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Pattern Atlas">
+    <a href="../?map=safety-net#pattern-map">Pattern Atlas</a>
+    <a href="../../ko/thoughtful-programmer/patterns/safety-net.html" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>A Safety Net</h1>
+    </header>
+    <details class="contents">
+      <summary>On this page</summary>
+      <ol>
+          <li><a href="#section-8">The Story 1: The House of Cards vs. The net (Programming)</a></li>
+          <li><a href="#section-19">The Story 2: The Acrobat&#x27;s Net (Ordinary Life)</a></li>
+          <li><a href="#section-30">Context</a></li>
+          <li><a href="#section-43">Problem</a></li>
+          <li><a href="#section-51">Solution</a></li>
+          <li><a href="#section-78">Real Examples</a></li>
+          <li><a href="#section-95">Common Pitfalls</a></li>
+          <li><a href="#section-110">Connection to Other Patterns</a></li>
+          <li><a href="#section-117">Signs of Success</a></li>
+          <li><a href="#section-124">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p>Pattern Language for Junior Developers - A Safety Net That Gives Courage to Modify Code Without Fear</p>
+<h2 id="section-8">The Story 1: The House of Cards vs. The net (Programming)</h2>
+<p>Two developers, Minsu and Hana, need to modify the core payment logic of a legacy system that is 3 years old.</p>
+<p><strong>Minsu’s Situation (The Fear):</strong> Min-su is afraid of fixing the code. "What if fixing this breaks another function that works correctly?" He attached <code>if (new_condition)</code> everywhere to minimize changes. The code became messier, but it seemed safer than touching the existing logic. However, after deployment, the 'point accumulation' feature, which seemed unrelated, stopped working. Min-su sweated all night and rolled back. Now he feels fear about touching the code itself.</p>
+<p><strong>Hana’s Situation (The Confidence):</strong> Hana installed a safety net before making any changes. "Let's record how the existing functions should behave through tests." She wrote tests to verify the current behavior (Characterization Test). Then she boldly refactored the structure. She accidentally deleted the point accumulation logic in the middle, but the test turned red in one second. "Oops, I missed this." Hana laughed and modified the code again. For her, making changes was not a tightrope walk but a jump on a safety net. It was safe even if she fell.</p>
+<h2 id="section-19">The Story 2: The Acrobat's Net (Ordinary Life)</h2>
+<p>Minsu and Hana are watching a circus performance. Today is the day of the world-class aerialist's performance.</p>
+<p><strong>Minsu’s Observation (The Risk):</strong> Minsu feels anxious every time the acrobat spins in the air. "If they make a mistake at such a high place, it will be a disaster." In Minsu's eyes, the risk of falling was greater than the splendor of the acrobatics. If Minsu were up there, he probably wouldn't even attempt a simple movement out of fear.</p>
+<p><strong>Hana’s Discovery (The Safety Net):</strong> I saw a large and sturdy net installed under the acrobat. "It is because of that net that the acrobat can show such bold and beautiful skills." The acrobat first learned how to fall, and trusted 100% that the net would receive him. That trust gave the acrobat the courage to surpass limits, and in the end, it delivered the best impression to the audience. I realized that the safety net is not a restraint, but a prerequisite for freedom.</p>
+<h2 id="section-30">Context</h2>
+<p>The system has already grown and become complex through <a href="organic-growth.html">Organic Growth</a>. Now you need to add features or improve the structure (Refactoring).</p>
+<p>Everyday situation: * There is an unwritten rule: "Don't touch what's working well." * Every time you modify the code, it becomes a prayer. * The QA team takes 3 days to manually test all the features. * You want to refactor, but you give up for fear of side effects.</p>
+<p>You are working in a high-rise building without <strong>safety equipment</strong>. One mistake can lead to a fall.</p>
+<h2 id="section-43">Problem</h2>
+<p><strong>The fear that existing functionality might break prevents code improvement and ultimately rots the system.</strong></p>
+<ul>
+<li><strong>Stagnation of Improvement:</strong> If you postpone refactoring due to fear, technical debt accumulates, causing development speed to slow down drastically.</li>
+<li><strong>Bug Digging:</strong> Fixing this causes a phenomenon where something else breaks.</li>
+<li><strong>Psychological Constraint:</strong> The developer becomes a slave to the code rather than the master of the code.</li>
+</ul>
+<h2 id="section-51">Solution</h2>
+<p>Before modifying the code, establish automated regression tests that guarantee the behavior of the existing functionality.</p>
+<p>The purpose of these tests is not to "verify new features," but to "ensure that existing features still work correctly." This is your ‘safety net."</p>
+<h3 id="section-57">Principle 1: Cover Before Change</h3>
+<p>If the code you intend to modify is not covered by tests, never change the code first. * What if there are no tests? First, write tests that pass the current behavior as is. * This is called a ‘Characterization Test.‘ Even if there are bugs, first move the current behavior into a test. This way, I can know what I have changed.</p>
+<h3 id="section-62">Principle 2: Fast Feedback Loop</h3>
+<p>The safety net must work immediately. * Waiting for the results from the QA team after fixing the code is not a safety net. It is a post-mortem. * Through <a href="tight-loop.html">A Tight Feedback Loop</a>, you must receive a signal that "all functions are normal" within 1 minute, or at most 5 minutes.</p>
+<h3 id="section-67">Principle 3: Confidence over Coverage</h3>
+<p>100% test coverage is not the goal. * "If these tests pass, can I deploy with confidence?" is the standard. * Verify important business rules (Invariants) rather than fragile details of implementation.</p>
+<h3 id="section-72">Principle 4: The Scout Rule</h3>
+<p>You cannot put safety nets everywhere. * Install safety nets only in the area you are currently working on, the path you are traversing. * Over time, important parts of the system will be covered by safety nets.</p>
+<h2 id="section-78">Real Examples</h2>
+<h3 id="section-80">Example 1: Legacy Code Refactoring</h3>
+<p>Refactor a 1000-line <code>PaymentService</code>. 1. First, write tests for the main scenarios of <code>PaymentService</code> (success, insufficient balance, timeout). (Do not touch the code yet) 2. Ensure that all tests pass. (Green) 3. Now, break down the internal structure and change variable names. 4. Run the test. Is it still Green? If so, it is safe.</p>
+<h3 id="section-87">Example 2: Bug Fix with Safety Net</h3>
+<p>A bug report stating that a discount is not applied on a specific date. 1. First create a test case to reproduce the bug. (Red) 2. This test becomes my safety net and compass. 3. Fix the bug. (Green) 4. This test remains in the test suite forever, preventing someone from making the same mistake a year later (Regression Prevention).</p>
+<h2 id="section-95">Common Pitfalls</h2>
+<h3 id="section-97">"I don't have time to write tests"</h3>
+<p>The time spent manually testing, debugging when a bug occurs, and fixing it is much longer than the time spent writing the test. Installing the safety net takes time, but it is shorter than the time it takes to fall and go to the hospital.</p>
+<h3 id="section-101">Fragile Tests</h3>
+<p>If you test the internal implementation (order of private variables, methods, etc.) too closely, the test breaks every time you refactor. * The safety net must protect the "Behavior," not the "Implementation." Test based on the interface using <a href="clean-isolation.html">Clean Isolation</a>.</p>
+<h3 id="section-105">False Sense of Security</h3>
+<p>Cases where the tests pass but the actual functionality does not work (e.g., overuse of Mocks).} * Sometimes, End-to-End tests that span the entire system are also necessary for <a href="organic-growth.html">Organic Growth</a>.</p>
+<h2 id="section-110">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="green-refuge.html">The Green Refuge</a></strong> - There must be a safety net so that if a failure occurs, you can immediately return to GreenRefuge. <em>Prerequisite</em></li>
+<li><strong>Refactoring</strong> - Refactoring is impossible without a safety net. Refactoring without a safety net is just "breaking the code". <em>Assumption</em></li>
+<li><strong><a href="baby-steps.html">Baby Steps</a></strong> - You can only take BabySteps on a safety net. <em>Environment</em></li>
+<li><strong><a href="design-through-test.html">Design Through Tests</a></strong> - New features are created through DesignThroughTest, and the created features remain as SafetyNet. <em>Cycle</em></li>
+</ul>
+<h2 id="section-117">Signs of Success</h2>
+<ul>
+<li>Sleep well the night before deployment.</li>
+<li>You are not afraid of extensively modifying the code, but rather enjoy it.</li>
+<li>Complaints like "This doesn't work because of what you fixed last time" disappear.</li>
+<li>Even if a new developer comes and fixes the code, the system remains safe.</li>
+</ul>
+<h2 id="section-124">The Ultimate Insight</h2>
+<p><strong>Testing is not for the code, but for the developer's heart.</strong></p>
+<p>Fear is the enemy of creativity. A safety net removes fear, giving you the freedom to try bolder and better designs. Build a safety net. And fly freely.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="Nearby entries">
+        <a rel="prev" href="direct-path.html">Previous · A Direct Path to the Problem</a>
+        <a rel="next" href="clean-isolation.html">Next · Clean Isolation</a>
+      </nav>
+      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/SafetyNet">Korean wiki source</a></p>
+    </footer>
+  </main>
+</body>
+</html>

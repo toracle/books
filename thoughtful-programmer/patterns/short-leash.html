@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keep Assumptions on a Short Leash</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/short-leash.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/short-leash.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/short-leash.html">
+  <link rel="stylesheet" href="../book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Pattern Atlas">
+    <a href="../?map=short-leash#pattern-map">Pattern Atlas</a>
+    <a href="../../ko/thoughtful-programmer/patterns/short-leash.html" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>Keep Assumptions on a Short Leash</h1>
+    </header>
+    <details class="contents">
+      <summary>On this page</summary>
+      <ol>
+          <li><a href="#section-8">The Story 1: The Long Chain of Assumptions (Programming)</a></li>
+          <li><a href="#section-19">The Story 2: The Scent of the Hound (Ordinary Life)</a></li>
+          <li><a href="#section-30">Context</a></li>
+          <li><a href="#section-43">Problem</a></li>
+          <li><a href="#section-51">Solution</a></li>
+          <li><a href="#section-76">Real Examples</a></li>
+          <li><a href="#section-85">Common Pitfalls</a></li>
+          <li><a href="#section-94">Connection to Other Patterns</a></li>
+          <li><a href="#section-101">Signs of Success</a></li>
+          <li><a href="#section-108">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p>Pattern Language for Junior Developers - How to quickly check and escape the labyrinth before the tail of speculation gets too long</p>
+<h2 id="section-8">The Story 1: The Long Chain of Assumptions (Programming)</h2>
+<p>Two developers, Minsu and Hana, are investigating a 'bug where data is intermittently corrupted'.</p>
+<p><strong>Minsu’s Reasoning (The Long Leash):</strong> Minsu sat down, stared at the code and logs, and put together an elaborate hypothesis. “Maybe a network timeout while module A is sending data coincides with a transaction rollback in database B, which corrupts the index on cache server C. If that’s the case, I should also check the timeout in configuration file D.” He spent 1 hour assembling this complicated scenario in his head. If the first link in the chain, the network timeout, was wrong, the rest of that hour’s reasoning would be wasted. Minsu had let his assumptions run on too long a leash.</p>
+<p><strong>Hana’s Reasoning (The Short Leash):</strong> Hana pulled the leash as soon as she formed a hypothesis. "A network problem? Then let's first check if an error log was left in Module A." Hana checked the status of Module A in 2 minutes and found that the network was normal. "It's not the network. Then what about the database?" Hana checked every step before the chain of speculation grew more than two links. She repeated short checks and found the real cause in 15 minutes.</p>
+<h2 id="section-19">The Story 2: The Scent of the Hound (Ordinary Life)</h2>
+<p>Minsu and Hana are searching with a hunting dog to find a lost item in the forest.</p>
+<p><strong>Minsu’s Search (The Loose Dog):</strong> Minsu let the leash of the hunting dog go long. The hunting dog ran deep into the forest sniffing this and that smell. Minsu was out of breath following the dog, and at one point, he could no longer tell why the dog was going in that direction or if the smell he was initially chasing was correct. In the end, the dog chased a rabbit to the wrong place, and the search failed.</p>
+<p><strong>Hana’s Search (The Short Leash):</strong> Hana held the leash of the hunting dog short. Every time the dog sniffed and took a step, Hana checked. "Is that smell correct now?" When the dog tried to turn its head to the wrong thicket, Hana immediately pulled the leash to bring it back to the correct direction. Hana followed the dog, taking steps, and finally found the lost item exactly. Hana knew that holding the leash short was the secret to the search so that the energy of speculation would not be dispersed.</p>
+<h2 id="section-30">Context</h2>
+<p>Fixing a bug (<a href="detective-work.html">Detective Work</a>), or understanding the behavior of a complex system. This is the point where they have found a few clues and scenarios about "why this is happening" begin to be written in their minds.</p>
+<p>In everyday situations: * You read through thousands of lines of code based on the vague feeling of "this is probably it." * You write a complex 'story' by stacking other hypotheses on top of a single hypothesis. * After much deliberation, you are left with a sense of emptiness, realizing, "Ah, the very first assumption was wrong." * You devise a massive correction plan before even accurately identifying the cause.</p>
+<p>You are letting the <strong>thread of conjecture</strong> unravel too long, missing the quarry of truth and being drawn into a labyrinth.</p>
+<h2 id="section-43">Problem</h2>
+<p><strong>Extrapolation of uncertainty:</strong> If you extend reasoning based on unverified hypotheses, uncertainty is exponentially amplified.</p>
+<ul>
+<li><strong>Compound interest of uncertainty:</strong> If the probability of hypothesis A being true is 70% and the probability of hypothesis B built upon it being true is also 70%, the probability that both hypotheses are true drops to 49%. As the chain lengthens, you fall into a swamp of probability rather than truth.</li>
+<li><strong>Evaporation of time:</strong> One hour spent on a wrong assumption is not just a loss of one hour, but a huge waste that includes the opportunity cost of being able to go the right way.</li>
+<li><strong>Cognitive fixation:</strong> After painstakingly writing a complex scenario, even when evidence later shows that scenario is false, you want to deny it. This is because the brain tries to justify its effort.</li>
+</ul>
+<h2 id="section-51">Solution</h2>
+<p>**If you have made a hypothesis, immediately verify that hypothesis using the "fastest and most direct method" before moving to the next hypothesis."</p>
+<p>Hold the leash of conjecture short and pull it frequently to compare with the truth.</p>
+<h3 id="section-57">Principle 1: Smallest Jump</h3>
+<p>Guess only one step at a time. * Do not imagine "B will become C because of A." * Only check if "Is A the culprit right now?" Once the check is complete, then consider the next step.</p>
+<h3 id="section-62">Principle 2: Fail Fast, Verify Faster</h3>
+<p>It is often faster to <strong>Falsify</strong> than to prove a hypothesis. * If this is the problem, this log must be recorded here. * You logged it but it is not recorded? Then throw that hypothesis into the trash in 1 second and move on to the next one.</p>
+<h3 id="section-67">Principle 3: No Reasoning without Evidence</h3>
+<p>Only facts directly observed by the eyes can be the basis for the next inference. * Remember that all inferences are just 'fiction' until you have confirmed the execution results in <a href="present-moment.html">The Present Moment</a>.</p>
+<h3 id="section-71">Principle 4: Use Tiny Experiments</h3>
+<p>Use <a href="tiny-experiment.html">A Tiny Experiment</a> to verify your hypothesis. * If you cannot fix the code, forcing a change to a specific variable value (Mocking) or commenting out part of the logic to see if the phenomenon disappears is also a great 'short leash'.</p>
+<h2 id="section-76">Real Examples</h2>
+<h3 id="section-78">Example 1: The Config Mystery</h3>
+<p>Instead of speculating, "It seems the settings file is not being read. That's why the DB connection isn't working, and the connection pool is full...", try <code>print()</code> on the settings file path in 10 seconds. The moment you find a typo, the subsequent complex reasoning is no longer necessary.</p>
+<h3 id="section-81">Example 2: The API Lag</h3>
+<p>When you suspect, "It seems our server threads are insufficient because the external API is slow," comment out the API call section for 1 minute and make it return a fake response. If the server is still slow, the external API issue is immediately dismissed.</p>
+<h2 id="section-85">Common Pitfalls</h2>
+<h3 id="section-87">"I'm 99% sure"</h3>
+<p>This thought is the most dangerous. If you can confirm something with 99% certainty in 1 second, do it. Bugs always grow in that 1% exception you are certain of.</p>
+<h3 id="section-90">Professional Pride</h3>
+<p>"You know this just by looking at the code." The more skilled detective trusts the evidence in front of them rather than their intuition. Let go of pride and look at the data.</p>
+<h2 id="section-94">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="detective-work.html">Detective Work</a></strong> - ShortLeash is the core tactic that maximizes investigative efficiency. 'Efficiency'</li>
+<li><strong><a href="tiny-experiment.html">A Tiny Experiment</a></strong> - This is the sharpest tool to check the short string. 'Tool'</li>
+<li><strong><a href="present-moment.html">The Present Moment</a></strong> - You can keep the string short by standing on the facts of what is happening now. 'Foundation'</li>
+<li><strong><a href="tight-loop.html">A Tight Feedback Loop</a></strong> - You can pull the string often only if the environment is set up. 'Prerequisite'</li>
+</ul>
+<h2 id="section-101">Signs of Success</h2>
+<ul>
+<li>The point where you realize "Ah, this wasn't it" during debugging becomes significantly faster.</li>
+<li>You feel the rhythm where the uncertainty noticeably decreases with each hypothesis verification.</li>
+<li>When talking with team members, you can confidently say "It is this" rather than "I think it is this".</li>
+<li>You approach the reality of the bug in a straight line without complex reasoning.</li>
+</ul>
+<h2 id="section-108">The Ultimate Insight</h2>
+<p><strong>Guesses get lost the further you go, and checking more often helps you find the way.</strong></p>
+<p>If you let a hunting dog loose far away, you cannot know what the dog is chasing. Control the hunting dog with a short string and walk together. The truth is not in your complex scenario, but in your next verification.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="Nearby entries">
+        <a rel="prev" href="atomic-commit.html">Previous · An Atomic Commit</a>
+        <a rel="next" href="green-refuge.html">Next · The Green Refuge</a>
+      </nav>
+      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/ShortLeash">Korean wiki source</a></p>
+    </footer>
+  </main>
+</body>
+</html>

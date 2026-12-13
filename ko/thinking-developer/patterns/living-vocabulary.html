@@ -3,109 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>살아있는 어휘</title>
-  <link rel="canonical" href="https://toracle.github.io/books/ko/thinking-developer/patterns/living-vocabulary.html">
-  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/living-vocabulary.html">
-  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/living-vocabulary.html">
-  <link rel="stylesheet" href="../../../thinking-developer/book.css">
+  <title>새 주소로 이동</title>
+  <link rel="canonical" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/living-vocabulary.html">
+  <script>
+    location.replace(document.querySelector('link[rel="canonical"]').href + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://toracle.github.io/books/ko/thoughtful-programmer/patterns/living-vocabulary.html"></noscript>
 </head>
 <body>
-  <nav class="topbar" aria-label="패턴 지도">
-    <a href="../?map=living-vocabulary#pattern-map">패턴 지도</a>
-    <a href="../../../thinking-developer/patterns/living-vocabulary.html" lang="en" hreflang="en">English</a>
-  </nav>
-
-  <main class="container detail">
-    <header class="book-header">
-      <h1>살아있는 어휘</h1>
-    </header>
-    <details class="contents">
-      <summary>이 글의 목차</summary>
-      <ol>
-          <li><a href="#section-8">The Story 1: The Static Dictionary vs. The Evolving Language (Programming)</a></li>
-          <li><a href="#section-19">The Story 2: The Child&#x27;s Name (Ordinary Life)</a></li>
-          <li><a href="#section-30">Context</a></li>
-          <li><a href="#section-43">Problem</a></li>
-          <li><a href="#section-51">Solution</a></li>
-          <li><a href="#section-78">Real Examples</a></li>
-          <li><a href="#section-89">Common Pitfalls</a></li>
-          <li><a href="#section-103">Connection to Other Patterns</a></li>
-          <li><a href="#section-110">Signs of Success</a></li>
-          <li><a href="#section-117">The Ultimate Insight</a></li>
-      </ol>
-    </details>
-
-    <article class="detail-text">
-<p><em>주니어 개발자들을 위한 패턴 언어 - 코드의 어휘를 살아있는 유기체처럼 다듬고 진화시키는 법</em></p>
-<h2 id="section-8">The Story 1: The Static Dictionary vs. The Evolving Language (Programming)</h2>
-<p>두 명의 개발자, 민수와 하나가 1년 된 '정산 시스템'의 코드를 수정하고 있다.</p>
-<p><strong>민수의 태도 (The Static Dictionary):</strong> 민수는 처음 정한 용어를 끝까지 고수한다. "처음 설계할 때 <code>UserPoint</code>라고 정했으니까, 지금 이게 사실상 '현금'처럼 쓰이더라도 이름을 바꾸면 안 돼요. 고치는 게 더 위험하니까요." 코드가 비즈니스의 변화를 따라가지 못하면서, 민수의 코드는 암호문이 되어갔다. 새로운 팀원은 <code>UserPoint</code>가 왜 <code>Cash</code>의 역할을 하는지 이해하기 위해 선임자에게 물어봐야만 했다. 지식은 코드 밖에서 썩어가고 있었다.</p>
-<p><strong>하나의 태도 (The Evolving Vocabulary):</strong> 하나는 비즈니스를 더 깊이 이해할 때마다 코드의 어휘를 바꾼다. "처음엔 <code>UserPoint</code>인 줄 알았는데, 써보니 이건 <code>Balance(잔액)</code>에 더 가깝네요. 이름을 바꿉시다." 하나는 <a href="atomic-commit.html">원자적 커밋</a>을 통해 용어를 하나씩 정제해 나갔다. 1년 뒤, 그녀의 코드는 도메인 전문가가 말하는 방식과 완벽하게 일치했다. 코드를 읽는 것만으로도 비즈니스 규칙이 머릿속에 들어왔다. 그녀의 어휘는 살아 움직이며 시스템과 함께 성장했다.</p>
-<h2 id="section-19">The Story 2: The Child's Name (Ordinary Life)</h2>
-<p>민수와 하나는 조카의 성장을 지켜보고 있다.</p>
-<p><strong>민수의 호칭 (The Fixed Label):</strong> 민수는 조카가 태어났을 때의 특징만 기억한다. 조카가 10살이 되었는데도 여전히 '애기'라고 부르거나, 갓난아기 때 쓰던 유아어만 사용한다. 조카는 이제 학교에 다니고 복잡한 감정을 표현하는 소년이 되었지만, 민수의 호칭은 과거에 멈춰 있다. 민수는 조카와 깊은 대화를 나누지 못하고 겉돌기만 한다.</p>
-<p><strong>하나의 호칭 (The Evolving Name):</strong> 하나는 조카의 정체성이 변할 때마다 그에 맞는 호칭과 언어를 선택한다. 처음에는 '복덩이'라는 태명으로, 그다음에는 이름으로, 조카가 자신의 개성을 드러내기 시작하자 '꼬마 발명가'라는 별명으로 불러주었다. 하나는 조카를 부르는 '어휘'를 조카의 실제 모습(Reality)에 끊임없이 동기화했다. 덕분에 하나는 조카와 가장 친밀한 관계를 유지하며 그의 성장을 가장 가까이서 지원할 수 있었다. 이름은 고정된 라벨이 아니라 관계의 깊이를 담는 그릇임을 하나는 알고 있었다.</p>
-<h2 id="section-30">Context</h2>
-<p><a href="language-building.html">우리만의 언어 짓기</a>을 통해 도메인 언어를 구축하고 있고, <a href="organic-growth.html">유기적 성장</a>로 시스템을 확장하고 있다. 시간이 흐르면서 시스템에 대한 이해가 깊어지고 비즈니스 상황이 변하는 시점이다.</p>
-<p>일상적인 상황: * 현재 사용 중인 변수나 클래스 이름이 어색하게 느껴진다. * 도메인 전문가와 대화할 때 쓰는 단어와 코드 속 단어가 다르다. * "이름을 바꾸고 싶은데 영향 범위가 너무 커서 포기한다"는 말을 자주 한다. * 코드가 옛날의 낡은 지식을 담고 있어 오해를 불러일으킨다.</p>
-<p>당신은 지금 <strong>죽은 언어(Dead Language)</strong>를 사용하여 <strong>살아있는 시스템</strong>을 표현하려 애쓰고 있다.</p>
-<h2 id="section-43">Problem</h2>
-<p><strong>정체된 어휘는 코드의 가독성을 해치고, 개발자의 머릿속 모델과 실제 코드 사이의 간극을 벌린다.</strong></p>
-<ul>
-<li><strong>지식의 부패:</strong> 비즈니스 개념은 변하는데 코드가 그대로면, 코드는 거짓말을 하게 된다.</li>
-<li><strong>의사소통 단절:</strong> 개발자끼리는 <code>A</code>라고 부르는데 코드는 <code>B</code>라고 적혀 있으면 실수가 잦아진다.</li>
-<li><strong>유지보수 저하:</strong> 이름이 의도를 정확히 반영하지 못하면 코드를 읽는 데 에너지가 낭비된다.</li>
-</ul>
-<h2 id="section-51">Solution</h2>
-<p><strong>이해가 깊어짐에 따라 코드베이스에서 사용되는 어휘를 지속적으로 발전시키고 정제하라.</strong></p>
-<p>언어는 고정된 사전이 아니라, 사용하면서 자라나는 유기체다.</p>
-<h3 id="section-57">Principle 1: Ubiquitous Language (보편 언어의 유지)</h3>
-<p>코드의 용어를 도메인 전문가의 언어와 일치시켜라. * 회의실에서 쓰는 단어가 바뀌었다면 코드도 즉시 바뀌어야 한다. * 코드 자체가 최고의 명세서가 되게 하라.</p>
-<h3 id="section-62">Principle 2: Refactor Names Ruthlessly (이름 고치기를 두려워 말라)</h3>
-<p>더 적절한 단어를 찾았다면 즉시 고쳐라. * 현대의 IDE는 안전한 이름 변경(Rename) 기능을 제공한다. * <a href="baby-steps.html">아기 걸음</a>를 통해 조금씩, 하지만 꾸준히 어휘를 교체하라.</p>
-<h3 id="section-67">Principle 3: Vocabulary as a Seed (어휘라는 씨앗)</h3>
-<p>좋은 이름 하나가 새로운 추상화를 이끌어낸다. * 이름을 바꾸다 보면, 그 이름에 걸맞은 새로운 클래스나 함수가 필요함을 깨닫게 된다. * 어휘의 정제가 설계의 진화로 이어진다.</p>
-<h3 id="section-72">Principle 4: Share the Dictionary (사전 공유하기)</h3>
-<p>팀 전체가 같은 단어를 같은 의미로 쓰고 있는지 확인하라. * <a href="technical-community.html">기술 공동체</a> 안에서 용어의 정의를 끊임없이 토론하라. * 용어 사전(Glossary)을 위키에 정리하는 것도 좋은 방법이다.</p>
-<h2 id="section-78">Real Examples</h2>
-<h3 id="section-80">Example 1: From Technical to Domain</h3>
-<p><strong>Before:</strong> <code>StatusUpdateService</code> (기술적 관점) <strong>After:</strong> <code>OrderWorkflow</code> (비즈니스 관점) 이름을 바꾸는 것만으로도 이 클래스가 주문의 흐름을 관리한다는 사실이 명확해진다.</p>
-<h3 id="section-85">Example 2: Evolving Concepts</h3>
-<p>초기에는 모든 결제 수단을 <code>Card</code>라고 불렀으나, 현금과 포인트가 추가되면서 이를 <code>PaymentMethod</code>라는 상위 개념으로 통합하고 진화시켰다.</p>
-<h2 id="section-89">Common Pitfalls</h2>
-<h3 id="section-91">"It's just a name" (이름일 뿐이잖아요)</h3>
-<p>이름은 개념 그 자체다. 잘못된 이름은 잘못된 사고를 낳는다.</p>
-<h3 id="section-94">Large-scale Renaming (대규모 이름 변경)</h3>
-<p>한꺼번에 수천 군데의 이름을 바꾸려다 충돌을 일으키는 것. * <a href="atomic-commit.html">원자적 커밋</a>을 사용하여 작게 나누어 진행하라.</p>
-<h3 id="section-98">Meaning Overload (의미의 과부하)</h3>
-<p>하나의 단어에 너무 많은 의미를 담으려 하는 것. * 맥락(Context)에 따라 단어를 분리하라.</p>
-<h2 id="section-103">Connection to Other Patterns</h2>
-<ul>
-<li><strong><a href="names-as-design.html">이름 짓기라는 설계</a></strong> - LivingVocabulary는 NamesAsDesign을 시간 축으로 확장한 것이다. <em>시간적 확장</em></li>
-<li><strong><a href="language-building.html">우리만의 언어 짓기</a></strong> - 구축된 언어가 썩지 않도록 유지보수하는 활동이다. <em>유지보수</em></li>
-<li><strong><a href="organic-growth.html">유기적 성장</a></strong> - 시스템이 자랄 때 언어도 함께 자라야 한다. <em>병행 성장</em></li>
-<li><strong>Refactoring</strong> - 이름 변경은 리팩토링의 가장 기본이자 강력한 도구다. <em>기법</em></li>
-</ul>
-<h2 id="section-110">Signs of Success</h2>
-<ul>
-<li>코드를 소리 내어 읽었을 때 비즈니스 시나리오가 자연스럽게 들린다.</li>
-<li>도메인 전문가가 코드를 보고도 "아, 무슨 뜻인지 알겠네요"라고 말한다.</li>
-<li>새로운 요구사항이 들어왔을 때, 기존 어휘를 조합하여 쉽게 표현할 수 있다.</li>
-<li>팀 내 의사소통에서 오해로 인한 버그가 현저히 줄어든다.</li>
-</ul>
-<h2 id="section-117">The Ultimate Insight</h2>
-<p><strong>코드는 텍스트가 아니라 사유의 기록이며, 어휘는 그 사유를 담는 그릇이다.</strong></p>
-<p>당신의 그릇이 낡고 작아졌다면 주저 없이 깨뜨리고 더 크고 정교한 그릇을 빚어라. 살아있는 어휘는 당신의 코드를 생명력 넘치는 숲으로 만들 것이다. 언어를 다듬는 일에 인색하지 마라. 그것이 시스템의 영혼을 가꾸는 일이다.</p>
-<hr />
-    </article>
-
-    <footer>
-      <nav class="detail-neighbors" aria-label="다음 읽을 글">
-        <a rel="prev" href="metaphor-thinking.html">이전 · 은유로 생각하기</a>
-        <a rel="next" href="complexity-taming.html">다음 · 복잡성 길들이기</a>
-      </nav>
-      <p><a href="../#inventory">패턴 목록</a> · <a href="https://wiki.wooridle.net/LivingVocabulary">위키 원문</a></p>
-    </footer>
-  </main>
+  <p><a href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/living-vocabulary.html">새 주소로 이동</a></p>
 </body>
 </html>

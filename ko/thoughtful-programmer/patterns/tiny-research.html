@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5분 연구</title>
+  <link rel="canonical" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/tiny-research.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/tiny-research.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/tiny-research.html">
+  <link rel="stylesheet" href="../../../thoughtful-programmer/book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="패턴 지도">
+    <a href="../?map=tiny-research#pattern-map">패턴 지도</a>
+    <a href="../../../thoughtful-programmer/patterns/tiny-research.html" lang="en" hreflang="en">English</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>5분 연구</h1>
+    </header>
+    <details class="contents">
+      <summary>이 글의 목차</summary>
+      <ol>
+          <li><a href="#section-8">The Story 1: The OIDC Mystery (Programming)</a></li>
+          <li><a href="#section-13">The Story 2: The Chemistry of Cookies (Ordinary Life)</a></li>
+          <li><a href="#section-24">Context</a></li>
+          <li><a href="#section-35">Problem</a></li>
+          <li><a href="#section-49">Solution</a></li>
+          <li><a href="#section-69">Real Examples</a></li>
+          <li><a href="#section-78">Common Pitfalls</a></li>
+          <li><a href="#section-87">Connection to Other Patterns</a></li>
+          <li><a href="#section-94">Signs of Success</a></li>
+          <li><a href="#section-101">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p><em>주니어 개발자들을 위한 패턴 언어 - 5분 연구의 습관으로 전문성을 쌓는 방법</em></p>
+<h2 id="section-8">The Story 1: The OIDC Mystery (Programming)</h2>
+<p>배포가 실패했다. GitHub Action에서 인증 에러가 발생했고 주니어는 1시간째 로그만 보고 있었다. 시니어가 지나가다 로그를 5분 보더니 말했다. "OIDC 토큰 만료 시간 문제네. permissions를 수정해봐." 주니어가 놀라며 물었다. "어떻게 아셨어요?" "한 달 전에 비슷한 에러를 보고 5분 정도 찾아봤었어. 그때는 직접 쓸 일이 없었지만 궁금해서 문서를 훑어봤지. 그게 기억났어." 5분씩 궁금한 것을 찾아보는 습관이 쌓이면, 정확히 몰라도 어디를 봐야 할지는 알게 된다.</p>
+<h2 id="section-13">The Story 2: The Chemistry of Cookies (Ordinary Life)</h2>
+<p>민수와 하나는 집에서 쿠키를 굽고 있다. 레시피에는 '베이킹 소다'와 '베이킹 파우더'를 함께 넣으라고 되어 있다.</p>
+<p><strong>민수의 태도 (The Follower):</strong> 민수는 그냥 시키는 대로 넣는다. "레시피에 있으니까 넣는 거지. 왜 둘 다 필요한지 알 필요가 있어?" 민수에게 요리는 단순히 명령어를 실행하는 과정일 뿐이다. 그는 다음번에 레시피가 조금만 바뀌어도 응용하지 못할 것이다.</p>
+<p><strong>하나의 태도 (The Tiny Researcher):</strong> 하나는 반죽을 휴지시키는 5분 동안 스마트폰으로 검색했다. "왜 소다와 파우더를 같이 쓰지?" 5분간의 짧은 연구 끝에 하나는 소다가 산성 재료와 반응해 부풀리고, 파우더는 가열될 때 팽창시킨다는 사실을 알게 되었다. 이 5분의 지식 덕분에 하나는 나중에 요거트(산성)가 들어간 케이크를 구울 때 베이킹 소다의 양을 조절할 수 있게 되었다. 작은 호기심을 즉시 해결하는 습관이 '요리의 장인'을 만듦을 하나는 알고 있었다.</p>
+<h2 id="section-24">Context</h2>
+<p>프로그래밍을 하다가 궁금한 것이 생긴다. 막히는 순간이 온다. 낯선 용어를 본다.</p>
+<p>일상적인 상황: * "이거 나중에 찾아봐야지" - 그리고 영영 잊어버린다. * "지금은 시간이 없어" - 항상 바쁘다는 핑계로 배움을 미룬다. * "이건 내 분야가 아니야" - 관심 밖으로 밀어내어 지식의 사일로를 만든다. * "제대로 공부하려면 시간이 많이 걸릴 거야" - 그래서 시작조차 안 한다.</p>
+<h2 id="section-35">Problem</h2>
+<p>전문성은 방대한 지식에서 나옵니다. 하지만 우리는 항상 <strong>시간이 없다</strong>고 생각합니다.</p>
+<h3 id="section-39">The Knowledge Gap</h3>
+<p>시니어와 주니어의 차이는 아는 것의 '양'과 '연결'입니다. 시니어는 수백, 수천 가지의 사소한 지식을 알고 있습니다. 지식이 없으면 문제를 인식조차 못 합니다. 셜록 홈즈가 말했듯: "You see, but you do not observe."</p>
+<h3 id="section-42">The Time Illusion</h3>
+<p>"전문가가 되려면 수년이 걸린다"는 생각은 우리를 압도합니다. 하지만 하루 5분은 1년이면 30시간입니다. 시간이 없는 게 아니라, 작게 쪼개지 않았을 뿐입니다.</p>
+<h3 id="section-45">The Systematic Learning Trap</h3>
+<p>완벽한 커리큘럼과 두꺼운 책을 기다리는 것은 시작의 적입니다. 5분 연구를 무시하고 "제대로 된 공부"만 기다리다가는 아무것도 배우지 못합니다.</p>
+<h2 id="section-49">Solution</h2>
+<p><strong>일하면서 끊임없이 작은 연구를 하라.</strong> 5분, 10분, 15분. 궁금한 것이 생기면 즉시 찾아보는 습관이 누적되면 <strong>지식의 복리 효과</strong>가 나타납니다.</p>
+<h3 id="section-53">Principle 1: The Five-Minute Rule</h3>
+<p>궁금한 것이 생기면 지금 바로 5분만 투자하십시오. 5분은 깊은 이해는 아니지만, 나중에 거대한 나무로 자랄 수 있는 <strong>씨앗</strong>입니다.</p>
+<h3 id="section-56">Principle 2: Curiosity-Driven, Not Curriculum-Driven</h3>
+<p>체계적인 계획보다 당신의 <strong>호기심</strong>을 따라가십시오. 지금 보고 있는 것, 지금 막힌 것, 지금 의아한 것이 최고의 학습 기회입니다.</p>
+<h3 id="section-59">Principle 3: Breadth Over Depth (Initially)</h3>
+<p>처음에는 넓게 수집하십시오. 셜록 홈즈가 런던의 진흙 140종류를 아는 것처럼, 방대한 잡학다식이 나중에 결정적인 단서가 됩니다.</p>
+<h3 id="section-62">Principle 4: Opportunistic Research (틈새 시간 활용)</h3>
+<p>빌드를 기다리는 시간, 점심시간, 출퇴근 시간 등 틈새 시간을 활용하여 문서를 훑어보거나 짧은 비디오를 시청하십시오.</p>
+<h3 id="section-65">Principle 5: The Compound Effect (지식의 복리)</h3>
+<p>지식은 더해지는 게 아니라 <strong>곱해집니다</strong>. 5분 연구들이 쌓이면 나중에 우연한 연결(Dots connection)이 일어나며 창의성이 폭발합니다.</p>
+<h2 id="section-69">Real Examples</h2>
+<h3 id="section-71">Example 1: The Docker Layer Insight</h3>
+<p>빌드가 느릴 때 10분 동안 Docker 레이어 캐싱 문서를 찾아본 덕분에, 빌드 시간을 10분에서 30초로 단축하고 팀 전체의 생산성을 높인 사례.</p>
+<h3 id="section-74">Example 2: The HTTP/2 Discovery</h3>
+<p>성능 최적화 논의 중 10분간 HTTP/2와 1.1의 차이를 연구하여, 번들링 전략을 수정하고 서비스 로딩 속도를 개선한 사례.</p>
+<h2 id="section-78">Common Pitfalls</h2>
+<h3 id="section-80">"I Need to Understand Completely!"</h3>
+<p>완벽주의가 학습을 막습니다. 20%의 시간으로 80%의 핵심을 파악하는 <strong>80/20 이해</strong>로 충분합니다.</p>
+<h3 id="section-83">"This Isn't Relevant Now"</h3>
+<p>지식의 관련성은 나중에 나타납니다. 스티브 잡스가 대학 때 배운 서체학이 10년 후 매킨토시의 폰트가 된 것처럼, 무엇이든 배우십시오.</p>
+<h2 id="section-87">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="detective-work.html">탐정의 수사</a></strong> - 5분 연구는 탐정의 지식 수집과 같습니다. 방대한 지식이 추론을 가능하게 합니다. <em>원리</em></li>
+<li><strong><a href="cognitive-microscope.html">인지 현미경</a></strong> - 자신이 무엇을 모르는지 관찰하는 것이 연구의 시작입니다. <em>인지</em></li>
+<li><strong><a href="pattern-hunting.html">패턴 사냥</a></strong> - 넓은 지식이 패턴 인식을 가능하게 합니다. <em>기반</em></li>
+<li><strong><a href="instinctive-choice.html">직관적 선택</a></strong> - 5분 연구들이 쌓여 직관의 원천이 됩니다. <em>직관</em></li>
+</ul>
+<h2 id="section-94">Signs of Success</h2>
+<ul>
+<li>새로운 문제를 보았을 때 "어디선가 본 것 같다"는 느낌이 자주 든다.</li>
+<li>정확한 답은 모르지만 "어디를 찾아봐야 할지"는 즉시 안다.</li>
+<li>동료들이 "어떻게 그걸 알아?"라고 물어본다.</li>
+<li>배움이 부담이 아니라 즐거운 일상이 된다.</li>
+</ul>
+<h2 id="section-101">The Ultimate Insight</h2>
+<p><strong>전문성은 거창한 학습 계획이 아니라, 매일의 작은 호기심에서 만들어집니다.</strong></p>
+<p>하루 5분은 은은하여 눈에 띄지 않습니다. 하지만 날마다 실천하면 어느새 당신의 전문성은 밝게 빛날 것입니다. 천 리 길도 한 걸음부터입니다. 오늘 당신의 5분은 10년 후 당신을 거장으로 만들 것입니다.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="다음 읽을 글">
+        <a rel="prev" href="root-hunting.html">이전 · 근본 원인 추적</a>
+        <a rel="next" href="thinking-mirror.html">다음 · 사고의 거울</a>
+      </nav>
+      <p><a href="../#inventory">패턴 목록</a> · <a href="https://wiki.wooridle.net/TinyResearch">위키 원문</a></p>
+    </footer>
+  </main>
+</body>
+</html>

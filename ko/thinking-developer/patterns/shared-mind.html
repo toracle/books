@@ -3,107 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>공유된 정신</title>
-  <link rel="canonical" href="https://toracle.github.io/books/ko/thinking-developer/patterns/shared-mind.html">
-  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/shared-mind.html">
-  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/shared-mind.html">
-  <link rel="stylesheet" href="../../../thinking-developer/book.css">
+  <title>새 주소로 이동</title>
+  <link rel="canonical" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/shared-mind.html">
+  <script>
+    location.replace(document.querySelector('link[rel="canonical"]').href + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://toracle.github.io/books/ko/thoughtful-programmer/patterns/shared-mind.html"></noscript>
 </head>
 <body>
-  <nav class="topbar" aria-label="패턴 지도">
-    <a href="../?map=shared-mind#pattern-map">패턴 지도</a>
-    <a href="../../../thinking-developer/patterns/shared-mind.html" lang="en" hreflang="en">English</a>
-  </nav>
-
-  <main class="container detail">
-    <header class="book-header">
-      <h1>공유된 정신</h1>
-    </header>
-    <details class="contents">
-      <summary>이 글의 목차</summary>
-      <ol>
-          <li><a href="#section-8">The Story 1: The Lone Struggle vs. The Synchronized Flow (Programming)</a></li>
-          <li><a href="#section-19">The Story 2: The Co-Pilots (Ordinary Life)</a></li>
-          <li><a href="#section-30">Context</a></li>
-          <li><a href="#section-43">Problem</a></li>
-          <li><a href="#section-51">Solution</a></li>
-          <li><a href="#section-73">Real Examples</a></li>
-          <li><a href="#section-82">Common Pitfalls</a></li>
-          <li><a href="#section-91">Connection to Other Patterns</a></li>
-          <li><a href="#section-98">Signs of Success</a></li>
-          <li><a href="#section-105">The Ultimate Insight</a></li>
-      </ol>
-    </details>
-
-    <article class="detail-text">
-<p><em>주니어 개발자들을 위한 패턴 언어 - 두 명의 지혜를 하나로 모아 사각지대를 없애고 최선의 답을 찾는 법</em></p>
-<h2 id="section-8">The Story 1: The Lone Struggle vs. The Synchronized Flow (Programming)</h2>
-<p>두 명의 개발자, 민수와 하나가 '복잡한 할인 정책의 버그'를 해결하고 있다.</p>
-<p><strong>민수의 방식 (The Solo Struggle):</strong> 민수는 혼자 자리에 앉아 3시간째 코드를 보고 있다. "분명히 맞는데 왜 안 되지?" 그는 자신이 짠 코드의 논리에 갇혀, 정작 10번째 줄에 있는 아주 단순한 오타를 보지 못하고 있다. 뇌가 이미 그 코드를 '정상'이라고 필터링해버렸기 때문이다. 민수는 지쳤고, 점점 시야가 좁아진다.</p>
-<p><strong>하나와 동료의 방식 (The Shared Mind):</strong> 하나는 동료와 함께 하나의 모니터를 보고 있다. (Pair Programming) 한 명은 키보드를 잡고(Driver), 한 명은 전체적인 흐름을 본다(Navigator). "하나님, 방금 그 조건문에서 <code>&lt;</code>가 아니라 <code>&lt;=</code>여야 하지 않을까요?" 동료가 묻자 하나는 즉시 깨닫는다. "아! 맞네요. 혼자 봤으면 절대 몰랐을 거예요." 두 사람은 대화를 통해 서로의 사각지대를 메워주며 20분 만에 버그를 잡았고, 더 깔끔한 설계 아이디어까지 찾아냈다.</p>
-<h2 id="section-19">The Story 2: The Co-Pilots (Ordinary Life)</h2>
-<p>민수와 하나는 비행 시뮬레이션을 취미로 즐기고 있다.</p>
-<p><strong>민수의 비행 (The Solo Pilot):</strong> 민수는 혼자 조종석에 앉았다. 이륙하고, 경로를 확인하고, 엔진 상태를 체크하고, 관제탑과 교신하는 모든 일을 혼자 수행했다. 하지만 착륙 직전, 수많은 계기판을 확인하느라 정작 고도가 너무 낮아지고 있다는 사실을 눈치채지 못했다. 민수는 큰 실수를 저지를 뻔했다. 한 사람이 감당하기에 정보의 양이 너무 많았던 것이다.</p>
-<p><strong>하나의 비행 (The Co-Pilot System):</strong> 하나는 친구와 함께 조종석에 앉았다. 한 명은 조종간을 잡고 실제 비행에 집중하고, 한 명은 옆에서 지도를 보며 경로를 읽어준다. "현재 고도 양호, 풍속이 바뀌었으니 왼쪽으로 5도 틀어주세요." 두 사람은 끊임없이 대화하며 서로의 주의력을 보완했다. 폭풍우 속에서도 두 사람의 '공유된 정신'은 흔들리지 않았고, 목적지까지 안전하게 도착했다. 협력은 단순히 일을 나누는 것이 아니라, 하나의 안전한 시스템이 되는 과정임을 하나는 깨달았다.</p>
-<h2 id="section-30">Context</h2>
-<p><a href="technical-community.html">기술 공동체</a> 안에서 복잡한 문제를 해결해야 하거나, 중요한 설계를 결정해야 한다. 지식의 전수가 필요하거나 코드의 품질을 극도로 높여야 하는 상황이다.</p>
-<p>일상적인 상황: * 혼자 고민하다가 길을 잃고 시간을 허비한다. * 내가 짠 코드의 실수를 나만 발견하지 못한다. * 팀원들끼리 서로 어떤 코드를 짜는지 잘 모른다. * 코드 리뷰 때 너무 많은 수정 사항이 쏟아져서 당황스럽다.</p>
-<p>당신은 지금 <strong>개인의 한계</strong>라는 벽에 부딪혔으며, 이를 넘기 위해 타인의 시선이 필요하다.</p>
-<h2 id="section-43">Problem</h2>
-<p><strong>혼자 일하는 개발자는 자신의 편향(Bias)과 익숙함에 갇혀 실수를 반복하고 지식을 고립시킨다.</strong></p>
-<ul>
-<li><strong>사각지대(Blind Spot):</strong> 누구나 자기 코드의 허점은 잘 보지 못한다.</li>
-<li><strong>지식의 사일로(Silo):</strong> 특정 코드를 한 사람만 알면, 그 사람이 부재중일 때 팀 전체가 멈춘다.</li>
-<li><strong>품질의 기복:</strong> 개인의 컨디션에 따라 코드의 품질이 들쭉날쭉해진다. 팀 전체의 품질을 안정적으로 유지하기 어렵다.</li>
-</ul>
-<h2 id="section-51">Solution</h2>
-<p><strong>지식을 결합하고 서로의 사각지대를 잡아내기 위해 다른 개발자들과 긴밀하게 협업하라.</strong></p>
-<p>페어 프로그래밍(Pair Programming)이나 몹 프로그래밍(Mob Programming)은 단순한 '같이 하기'가 아니라, <strong>공유된 정신 모델(Shared Mental Model)</strong>을 구축하는 과정이다.</p>
-<h3 id="section-57">Principle 1: Navigator and Driver (항해사와 운전사)</h3>
-<p>역할을 나누어 인지 부하를 분산하십시오. * <strong>Driver (운전사):</strong> 구체적인 타이핑과 로컬 로직에 집중합니다. * <strong>Navigator (항해사):</strong> 전체적인 방향, 설계의 일관성, 잠재적인 버그를 감시합니다. 주기적으로 역할을 교대하여 두 사람 모두 시스템 전체를 이해하게 하십시오.</p>
-<h3 id="section-63">Principle 2: Think Out Loud (생각을 소리 내어 말하기)</h3>
-<p>자신의 사고 과정을 투명하게 공개하십시오. "지금은 A를 해결하려고 B라는 함수를 만들고 있어요." 말을 하는 과정에서 자신의 논리적 허점을 스스로 발견하기도 합니다.</p>
-<h3 id="section-66">Principle 3: Catch Errors Early (즉각적인 피드백)</h3>
-<p>실수가 코드베이스에 기록되기 전에 그 자리에서 바로 잡으십시오. 코드 리뷰를 '나중에' 하는 것이 아니라 '작성하는 순간'에 하는 것이 <a href="tight-loop.html">촘촘한 피드백 루프</a>를 극단적으로 실천하는 방법입니다.</p>
-<h3 id="section-69">Principle 4: Knowledge Fertilization (지식의 교차 수정)</h3>
-<p>서로 다른 배경과 기술을 가진 사람과 페어를 하십시오. 시니어의 노하우와 주니어의 신선한 시각이 만나면 예상치 못한 시너지가 나며 팀 전체의 수준이 상향 평준화됩니다.</p>
-<h2 id="section-73">Real Examples</h2>
-<h3 id="section-75">Example 1: Onboarding</h3>
-<p>신입 사원이 들어왔을 때, 기존 팀원과 3일간 페어 프로그래밍을 하게 한다. 신입 사원은 도구 설정부터 도메인 지식, 코딩 관습까지 자연스럽게 흡수한다.</p>
-<h3 id="section-78">Example 2: Tackling a Critical Bug</h3>
-<p>장애 상황에서 가장 실력 있는 두 개발자가 하나의 화면을 보며 수사한다. 한 명은 가설을 세우고 한 명은 증거를 찾음으로써(<a href="detective-work.html">탐정의 수사</a>) 혼자일 때보다 훨씬 침착하고 빠르게 문제를 해결한다.</p>
-<h2 id="section-82">Common Pitfalls</h2>
-<h3 id="section-84">"It's a waste of resources" (인력 낭비 아닌가요?)</h3>
-<p>두 명이 한 명 분의 일을 한다고 생각하면 낭비처럼 보이지만, 나중에 발생할 버그 수정 비용과 지식 공유 비용을 생각하면 훨씬 경제적입니다.</p>
-<h3 id="section-87">Dominating Driver (운전자의 독주)</h3>
-<p>한 명이 설명도 없이 혼자 타이핑하고, 다른 한 명은 구경만 하는 경우. 이것은 SharedMind가 아닙니다. 끊임없이 대화하고 질문해야 합니다.</p>
-<h2 id="section-91">Connection to Other Patterns</h2>
-<ul>
-<li><strong><a href="technical-community.html">기술 공동체</a></strong> - SharedMind는 기술 공동체를 유지하는 가장 강력한 접착제입니다. <em>문화적 기반</em></li>
-<li><strong><a href="building-bridge.html">대화의 다리 놓기</a></strong> - 원활한 협력을 위해 서로의 의견을 긍정적으로 수용하는 태도가 필요합니다. <em>소통 기술</em></li>
-<li><strong><a href="flowing-feedback.html">흐르는 피드백</a></strong> - 페어 프로그래밍은 실시간으로 일어나는 가장 빠른 피드백의 형태입니다. <em>환류</em></li>
-<li><strong><a href="master-apprentice.html">스승과 제자</a></strong> - 페어링을 통해 암묵지가 자연스럽게 전수됩니다. <em>전수</em></li>
-</ul>
-<h2 id="section-98">Signs of Success</h2>
-<ul>
-<li>"우리가 짠 코드"라는 인식이 생겨 코드 리뷰 때 방어적이지 않게 된다.</li>
-<li>팀원 누가 자리를 비워도 시스템 운영에 차질이 없다.</li>
-<li>혼자 고민하던 시간이 줄어들고 팀 전체의 생산성이 안정화된다.</li>
-<li>코드를 짤 때 "아, 저번에 하나님이 말했던 그 방식이 좋겠네"라고 떠올리게 된다.</li>
-</ul>
-<h2 id="section-105">The Ultimate Insight</h2>
-<p><strong>두 개의 뇌는 산술적인 합 그 이상의 통찰을 만들어낸다.</strong></p>
-<p>프로그래밍은 고독한 천재의 작업이 아니라, 소통하는 장인들의 협력 작업입니다. 마음을 나누고 머리를 맞대십시오. 혼자서는 결코 도달할 수 없었던 견고한 코드의 세계가 열릴 것입니다.</p>
-<hr />
-    </article>
-
-    <footer>
-      <nav class="detail-neighbors" aria-label="다음 읽을 글">
-        <a rel="prev" href="participatory-design.html">이전 · 함께 짓는 설계</a>
-        <a rel="next" href="building-bridge.html">다음 · 대화의 다리 놓기</a>
-      </nav>
-      <p><a href="../#inventory">패턴 목록</a> · <a href="https://wiki.wooridle.net/SharedMind">위키 원문</a></p>
-    </footer>
-  </main>
+  <p><a href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/shared-mind.html">새 주소로 이동</a></p>
 </body>
 </html>

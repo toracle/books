@@ -3,107 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Taming Complexity</title>
-  <link rel="canonical" href="https://toracle.github.io/books/thinking-developer/patterns/complexity-taming.html">
-  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/complexity-taming.html">
-  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/complexity-taming.html">
-  <link rel="stylesheet" href="../book.css">
+  <title>Continue to the new address</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/complexity-taming.html">
+  <script>
+    location.replace(document.querySelector('link[rel="canonical"]').href + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://toracle.github.io/books/thoughtful-programmer/patterns/complexity-taming.html"></noscript>
 </head>
 <body>
-  <nav class="topbar" aria-label="Pattern Atlas">
-    <a href="../?map=complexity-taming#pattern-map">Pattern Atlas</a>
-    <a href="../../ko/thinking-developer/patterns/complexity-taming.html" lang="ko" hreflang="ko">한국어</a>
-  </nav>
-
-  <main class="container detail">
-    <header class="book-header">
-      <h1>Taming Complexity</h1>
-    </header>
-    <details class="contents">
-      <summary>On this page</summary>
-      <ol>
-          <li><a href="#section-8">The Story 1: The Gordian Knot vs. The Organized Toolbox (Programming)</a></li>
-          <li><a href="#section-23">The Story 2: The Messy Pantry (Ordinary Life)</a></li>
-          <li><a href="#section-38">Context</a></li>
-          <li><a href="#section-51">Problem</a></li>
-          <li><a href="#section-59">Solution</a></li>
-          <li><a href="#section-85">Real Examples</a></li>
-          <li><a href="#section-94">Common Pitfalls</a></li>
-          <li><a href="#section-103">Connection to Other Patterns</a></li>
-          <li><a href="#section-110">Signs of Success</a></li>
-          <li><a href="#section-117">The Ultimate Insight</a></li>
-      </ol>
-    </details>
-
-    <article class="detail-text">
-<p>Pattern Language for Junior Developers - How to Tame the Complexity Beast by Splitting Code into Chunks and Naming Them</p>
-<h2 id="section-8">The Story 1: The Gordian Knot vs. The Organized Toolbox (Programming)</h2>
-<p>Two developers, Minsu and Hana, are dealing with a 'complex shipping rate calculation engine'.</p>
-<p><strong>Minsu’s Code (The Gordian Knot):</strong> Minsu's calculation function is over 300 lines long. National tax rates, unit prices per weight, prices per volume, discount promotions, and weekend surcharges are tangled like threads within massive <code>if-else</code> and <code>for</code> loops. "The logic is just too complex, there's no choice." Minsu himself frets because he doesn't know how modifying the code will affect where and how. Even to add a small feature, he has to read the entire code, and after making changes, unexpected bugs always pop up.</p>
-<p><strong>Hana’s Code (The Organized Toolbox):</strong> Hana acknowledged the complexity and took out the tools to handle it. 1. Decomposition: They split the giant function into <code>calculateTax()</code>, <code>calculateBaseRate()</code>, and <code>applyPromotions()</code>. 2. Naming: They gave clear names to each piece to reveal what it does. 3. Abstraction: They defined the shipping policies as an interface to prevent touching the existing code when adding new policies. Hana turned the complex problem into several 'simple problems'. Her code was like a well-organized toolbox, allowing anyone to select and understand and modify only the necessary parts.</p>
-<h2 id="section-23">The Story 2: The Messy Pantry (Ordinary Life)</h2>
-<p>Minsu and Hana decided to organize the 'Pantry' in their studio apartment.</p>
-<p><strong>Minsu’s Organization (The Pile):</strong> Minsu simply piled all the groceries onto the shelf. "This is the best way to save space." However, every time Minsu wanted to cook, he suffered. To find soy sauce, he had to lift sacks of flour, and expired canned goods were rotting in the corner. For Minsu, the kitchen was a chaotic place he didn't want to enter.</p>
-<p><strong>Hana’s Organization (The Taming):</strong> One started with sorting. 1. Categorization: The area was divided into seasonings, grains, and canned goods. (Separation of interests) 2. Container Usage: He put the powders in bags into transparent containers and attached labels. (Encapsulation and naming) 3. Hierarchical Structure: He placed frequently used salt in front and rarely used spices in the back. After sorting, one could retrieve the desired material in one second without even closing their eyes. One knew that peace arrived simply by dividing complex objects into manageable sizes and giving them names.</p>
-<h2 id="section-38">Context</h2>
-<p>As the system grew through <a href="organic-growth.html">Organic Growth</a>, the logic of a specific part became so complex that it was unbearable. Functions became long, conditional statements became nested, and there were too many variables, resulting in a situation where all the code did not fit on one screen.</p>
-<p>Everyday situation: * He couldn't fit the entire code into his mind at once, so while reading, he would forget the beginning. * The phrase "it's touched as soon as you touch it" begins to emerge within the team. * A very small modification causes an error in a place that seems to have no relevance. * More comments are needed than the code itself to explain the code.</p>
-<p>You are on the verge of being eaten by the <strong>beast of complexity</strong> and are losing control of the system.</p>
-<h2 id="section-51">Problem</h2>
-<p><strong>Unmanaged complexity exceeds the developer's cognitive limits and ultimately makes system maintenance impossible.</strong></p>
-<ul>
-<li><strong>Cognitive Load Explosion:</strong> The amount of information the brain can process at one time is limited. Complex code rapidly depletes the brain's energy.</li>
-<li><strong>Exponential Increase in Modification Cost:</strong> It takes more time to find what needs to be fixed, and understanding the scope of the impact after a modification is nearly impossible.</li>
-<li><strong>Vicious Cycle of Technical Debt:</strong> Complex code is difficult to refactor, so it is left unattended, and further complexity accumulates on top of it, causing the system to slowly die.</li>
-</ul>
-<h2 id="section-59">Solution</h2>
-<p>Break the problem down to a size that can be handled using the "tools for taming complexity": abstraction, decomposition, naming, and separation of concerns.</p>
-<p>You cannot eliminate complexity entirely, but you can cage it within an order that humans can manage.</p>
-<h3 id="section-65">Principle 1: Divide and Conquer</h3>
-<p>The big problems cannot be solved, but small problems can be solved. * Ten functions with clear responsibilities, each ten lines long, are better than one function of one hundred lines. * Each piece should do <strong>only one thing</strong> (SingleResponsibility). The smaller the piece, the easier it is to understand and test (<a href="clean-isolation.html">Clean Isolation</a>).</p>
-<h3 id="section-70">Principle 2: Names as Abstractions</h3>
-<p>Name and hide the complexity behind a name. * Instead of writing <code>if (age &gt; 19 &amp;&amp; hasTicket &amp;&amp; !isBlacklisted)</code>, write <code>if (user.canEnter())</code>. * The moment you name something, the reader can focus on 'what' rather than 'how'. This is the most powerful weapon humans have against complexity (<a href="names-as-design.html">Naming as Design</a>).</p>
-<h3 id="section-75">Principle 3: Separation of Concerns</h3>
-<p>Do not mix different kinds of knowledge. * Separate business logic (what to do) from infrastructure logic (how to store it). * When concerns are separated, you gain a 'psychological freedom' where you don't need to worry about other places when fixing one place.</p>
-<h3 id="section-80">Principle 4: Encapsulate Volatility</h3>
-<p>Isolate and build a seawall for parts that are likely to change frequently. * Wrap external libraries or frequently changing policy logic in separate objects. Preventing the waves of change from spreading throughout the system is the core of complexity management.</p>
-<h2 id="section-85">Real Examples</h2>
-<h3 id="section-87">Example 1: Nested If-Else vs. Guard Clauses</h3>
-<p>The practice of refactoring complexly nested <code>if-else</code> statements into 'Guard Clauses' to straighten the flow of thought. This drastically reduces the nesting depth of the brain.</p>
-<h3 id="section-90">Example 2: Policy Objects</h3>
-<p>An example of extracting the shipping cost calculation logic into an object called <code>ShippingPolicy</code> when it becomes complex based on product type, weight, and distance, thereby keeping the calculation engine simple.</p>
-<h2 id="section-94">Common Pitfalls</h2>
-<h3 id="section-96">"Premature Abstraction"</h3>
-<p>Dividing layers before the problem has become sufficiently complex. Remember <a href="direct-path.html">A Direct Path to the Problem</a>. Only pull out the tools when complexity actually causes pain.</p>
-<h3 id="section-99">"Leaky Abstraction"</h3>
-<p>Creating an abstraction where the internal details leak out. If you have to look at the internal code just to read the name, it is failed abstraction.</p>
-<h2 id="section-103">Connection to Other Patterns</h2>
-<ul>
-<li><strong><a href="names-as-design.html">Naming as Design</a></strong> - A good name is the sturdiest vessel for containing complexity. 'Core Tool'</li>
-<li><strong><a href="data-as-foundation.html">Data as the Foundation</a></strong> - If you establish a good data structure first, the complexity of the logic naturally resolves. 'Foundation'</li>
-<li><strong><a href="direct-path.html">A Direct Path to the Problem</a></strong> - Be careful not to create further complexity when making a device to reduce complexity. 'Balance'</li>
-<li><strong><a href="organic-growth.html">Organic Growth</a></strong> - Complexity is not solved all at once. It must be continuously tamed according to the rate of growth. 'Process'</li>
-</ul>
-<h2 id="section-110">Signs of Success</h2>
-<ul>
-<li>A large logic was modified, but the scope of the modification is neatly limited to a specific class or function.</li>
-<li>A new team member looks at the code and says, 'I heard the logic was complicated, but it's easier to read than expected.'</li>
-<li>Because the responsibility of each function or class is clear, it is very easy to write unit tests.</li>
-<li>The amount to simulate in your mind when reading the code is dramatically reduced.</li>
-</ul>
-<h2 id="section-117">The Ultimate Insight</h2>
-<p>'Software engineering is the history of developing tools to handle complexity.'</p>
-<p>We program to deal with a complex world. But the code should not become more complex than the world. Break down the problems, name them, and set boundaries. Only when you can control the complexity do you become the master of the system, not its slave.</p>
-<hr />
-    </article>
-
-    <footer>
-      <nav class="detail-neighbors" aria-label="Nearby entries">
-        <a rel="prev" href="living-vocabulary.html">Previous · A Living Vocabulary</a>
-        <a rel="next" href="working-first.html">Next · Make It Work First</a>
-      </nav>
-      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/ComplexityTaming">Korean wiki source</a></p>
-    </footer>
-  </main>
+  <p><a href="https://toracle.github.io/books/thoughtful-programmer/patterns/complexity-taming.html">Continue to the new address</a></p>
 </body>
 </html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Through Tests</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/design-through-test.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/design-through-test.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/design-through-test.html">
+  <link rel="stylesheet" href="../book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Pattern Atlas">
+    <a href="../?map=design-through-test#pattern-map">Pattern Atlas</a>
+    <a href="../../ko/thoughtful-programmer/patterns/design-through-test.html" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>Design Through Tests</h1>
+    </header>
+    <details class="contents">
+      <summary>On this page</summary>
+      <ol>
+          <li><a href="#section-8">The Story 1: The Imtestable Fortress vs. The User&#x27;s Wish (Programming)</a></li>
+          <li><a href="#section-27">The Story 2: The Cardboard Sofa (Ordinary Life)</a></li>
+          <li><a href="#section-38">Context</a></li>
+          <li><a href="#section-51">Problem</a></li>
+          <li><a href="#section-58">Solution</a></li>
+          <li><a href="#section-82">Real Examples</a></li>
+          <li><a href="#section-91">Common Pitfalls</a></li>
+          <li><a href="#section-100">Connection to Other Patterns</a></li>
+          <li><a href="#section-107">Signs of Success</a></li>
+          <li><a href="#section-114">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p>Pattern Language for Junior Developers - How to Use Tests as Design Tools, Not Just Verification Tools</p>
+<h2 id="section-8">The Story 1: The Imtestable Fortress vs. The User's Wish (Programming)</h2>
+<p>Two developers, Minsu and Hana, are creating a 'Discount Calculator'.</p>
+<p><strong>Minsu’s Approach (Implementation First):</strong> Minsu thought about all the complex cases of the discount logic and implemented the <code>DiscountManager</code> class. After writing code like "Get the user's rank from the database, query the currently ongoing events via the API...", he tried to write tests. "Uh... how do I mock the database connection in the test? Will the test fail if the API server goes down?" Minsu's code was too tightly coupled with the outside world, requiring a huge setup to test it. In the end, he gave up on writing tests.</p>
+<p><strong>Hana’s Approach (Test First):</strong> Before starting the implementation, Hana imagined <strong>how she wanted to use this code</strong> and wrote the tests first.</p>
+<pre><code>test &quot;VIP user gets 10% discount&quot; {
+  calculator = DiscountCalculator(user_grade=&quot;VIP&quot;)
+  price = calculator.apply(10000)
+  assert price == 9000
+}</code></pre>
+<p>"The database? The API? Let's think about that later. What's important now is the calculation logic." Hana created the <code>DiscountCalculator</code> as required by the tests. The necessary data was designed to be received through the constructor. As a result, Hana's code was pure logic without external dependencies, easy to use, and easy to test.</p>
+<h2 id="section-27">The Story 2: The Cardboard Sofa (Ordinary Life)</h2>
+<p>Minsu and Hana are contemplating buying a large 'corner sofa' for the living room.</p>
+<p><strong>Minsu’s Purchase (The Buy First):</strong> Minsu was fascinated by the stylish design of the sofa he saw at the furniture store and immediately placed an order. "It will look really great in our living room." A few days later, the sofa was delivered, but a problem arose. The sofa was bigger than expected and blocked the living room aisle, and the distance to the TV was too close, causing eye strain. Minsu was left to either reconsider the entire living room furniture arrangement or return it with an expensive penalty.</p>
+<p><strong>Hana’s Purchase (The Simulation First):</strong> Before ordering a sofa, she gathered large cardboard boxes from the recycling center. She stacked the boxes to the size of the sofa where it would be placed and lived with them for a few days. "Hmm, having the boxes here is a bit inconvenient when going out to the balcony. I should buy a model with a sofa length reduced by only 20cm." She knew that simulating the desired outcome in advance is the way to make the best choice.</p>
+<h2 id="section-38">Context</h2>
+<p>You need to implement a new feature. You have understood the requirements to some extent (<a href="tiny-experiment.html">A Tiny Experiment</a> &amp; <a href="two-worlds.html">The Two Worlds of Problem and Solution</a>). Now you want to write the code.</p>
+<p>Everyday situations: * One thinks, "I should write the tests after I finish the implementation." * When trying to write tests after implementation, dependency injection is difficult and overwhelming. * As the code becomes more complex, one gets confused about "how to call this?" even for oneself. * The test code becomes more complex than the business logic (Mocking overload).</p>
+<p>You view testing as a <strong>homework (Verification)</strong><em>. But testing is an opportunity for <strong>design (Design)</strong></em>.</p>
+<h2 id="section-51">Problem</h2>
+<p><strong>If you implement first, you get "working code," but it is difficult to get "usable code."</strong></p>
+<p>If you write the code from an implementation perspective, you prioritize the convenience of the internal implementation. The moment you think, "It would be convenient to query the DB right here," the coupling increases, and when viewed by the party using this code (client) or the test code later, it is discovered to be terribly inconvenient to use.</p>
+<h2 id="section-58">Solution</h2>
+<p>**Before writing the code, write the tests that will use that code first.'</p>
+<p>Allen Holub emphasized "Design by Coding." Design is not drawing blueprints, but the process of writing code itself. Therefore, writing tests first is the most concrete activity of designing before implementation.</p>
+<h3 id="section-64">Principle 1: Coding IS Design</h3>
+<p>Actual design decisions happen the moment you type the code. * Writing tests is the <strong>design act</strong> that determines "what to build (Spec)" and "how to use it (Interface)". * Writing the implementation code is the <strong>construction act</strong> that satisfies that design.</p>
+<h3 id="section-69">Principle 2: Test is the First Client</h3>
+<p>Test code is the first user of the module you are creating. * If it is difficult to write tests, your design is bad. * If the setup process in the test is too long, it means there are too many dependencies. * If it is difficult to name the test, it means the function is doing too much work.</p>
+<h3 id="section-75">Principle 3: Wishful Thinking</h3>
+<p>Do not worry about the implementation method, but write down the desire, "I wish there was an interface like this," in code. If you write tests according to that wish, the code will naturally have loose coupling and high cohesion.</p>
+<h3 id="section-78">Principle 4: Externalize Dependencies</h3>
+<p>If you write tests first, you cannot use hidden dependencies. Everything you naturally need will be received as arguments or constructors, and this is the essence of Dependency Injection (DI).</p>
+<h2 id="section-82">Real Examples</h2>
+<h3 id="section-84">Example 1: Decoupling Time</h3>
+<p>In the "No orders after 10 PM" logic, instead of using the system time directly, design it to receive the <code>Clock</code> interface so that time can be manipulated freely in tests.</p>
+<h3 id="section-87">Example 2: Interface Discovery</h3>
+<p>Before implementing complex parsing logic, write test code to see whether to pass a file path or a <code>File</code> object, and then decide on the most user-friendly API structure.</p>
+<h2 id="section-91">Common Pitfalls</h2>
+<h3 id="section-93">"Test First takes too long"</h3>
+<p>It is slower at first, but when including debugging time and the time spent refactoring the structure later, it is much faster.</p>
+<h3 id="section-96">Testing Implementation Details</h3>
+<p>Tests should not verify "how" but test the behavior and the interface.</p>
+<h2 id="section-100">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="baby-steps.html">Baby Steps</a></strong> - The cycle of creating a test (Red), implementing it (Green), and refactoring it is the rhythm of BabyStep. "Practice"</li>
+<li><strong><a href="tiny-experiment.html">A Tiny Experiment</a></strong> - When you are not sure about the design, experiment with "user experience" through tests. "Verification"</li>
+<li><strong><a href="clean-isolation.html">Clean Isolation</a></strong> - Code that is easy to test is isolated code. DesignThroughTest induces isolation. "Result"</li>
+<li><strong><a href="language-building.html">Building a Language</a></strong> - Test code is the first document written in the domain language. 'Expression'</li>
+</ul>
+<h2 id="section-107">Signs of Success</h2>
+<ul>
+<li>When implementing code, you do not worry about "How do I test this?"</li>
+<li>The dependencies of classes or functions are clearly shown in the constructor.</li>
+<li>Test code is read like a document, and you test to know how to use it.</li>
+<li>The coupling between modules is low, making it easy to extract and reuse just one.</li>
+</ul>
+<h2 id="section-114">The Ultimate Insight</h2>
+<p><strong>Testing is not for finding bugs. Testing is for finding flaws in the design.</strong></p>
+<p>The moment you write tests first, you become a user rather than an implementer. Code designed from a user's perspective is always better than code designed from an implementer's perspective.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="Nearby entries">
+        <a rel="prev" href="clean-isolation.html">Previous · Clean Isolation</a>
+        <a rel="next" href="technical-community.html">Next · A Technical Community</a>
+      </nav>
+      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/DesignThroughTest">Korean wiki source</a></p>
+    </footer>
+  </main>
+</body>
+</html>

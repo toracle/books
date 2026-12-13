@@ -3,109 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Detective Work</title>
-  <link rel="canonical" href="https://toracle.github.io/books/thinking-developer/patterns/detective-work.html">
-  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/detective-work.html">
-  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/detective-work.html">
-  <link rel="stylesheet" href="../book.css">
+  <title>Continue to the new address</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/detective-work.html">
+  <script>
+    location.replace(document.querySelector('link[rel="canonical"]').href + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://toracle.github.io/books/thoughtful-programmer/patterns/detective-work.html"></noscript>
 </head>
 <body>
-  <nav class="topbar" aria-label="Pattern Atlas">
-    <a href="../?map=detective-work#pattern-map">Pattern Atlas</a>
-    <a href="../../ko/thinking-developer/patterns/detective-work.html" lang="ko" hreflang="ko">한국어</a>
-  </nav>
-
-  <main class="container detail">
-    <header class="book-header">
-      <h1>Detective Work</h1>
-    </header>
-    <details class="contents">
-      <summary>On this page</summary>
-      <ol>
-          <li><a href="#section-8">The Story 1: The Blind Guesser vs. The Logic Detective (Programming)</a></li>
-          <li><a href="#section-24">The Story 2: The Lost Keys (Ordinary Life)</a></li>
-          <li><a href="#section-35">Context</a></li>
-          <li><a href="#section-48">Problem</a></li>
-          <li><a href="#section-56">Solution</a></li>
-          <li><a href="#section-88">Real Examples</a></li>
-          <li><a href="#section-104">Common Pitfalls</a></li>
-          <li><a href="#section-119">Connection to Other Patterns</a></li>
-          <li><a href="#section-126">Signs of Success</a></li>
-          <li><a href="#section-133">The Ultimate Insight</a></li>
-      </ol>
-    </details>
-
-    <article class="detail-text">
-<p>Pattern Language for Junior Developers - How to Approach the Reality of Bugs Through Hypotheses and Evidence</p>
-<h2 id="section-8">The Story 1: The Blind Guesser vs. The Logic Detective (Programming)</h2>
-<p>Two developers, Minsu and Hana, are investigating a 'login intermittently failing bug'.</p>
-<p><strong>Minsu’s Investigation (The Blind Guesser):</strong> As soon as Minsu saw the code, he began to guess. "Hmm, is it a session timeout? Let's try increasing the timeout time first." (Code modification) "Still not working? Then is it a DB connection issue? Let's add a retry logic." (Code modification) Minsu fixed various parts of the code without knowing the cause. One hour later, the bug still appeared, and the code became messier. Minsu began to confuse what he had changed.</p>
-<p><strong>Hana’s Investigation (The Logic Detective):</strong> Hana let go of the keyboard and started by observing. 1. <strong>Observation:</strong> "Are there any commonalities when it fails? Ah, it only appears on a specific browser." 2. <strong>Hypothesis Formation:</strong> "Could the cookie settings be conflicting with that browser?" 3. <strong>Evidence Collection:</strong> Instead of fixing the code, Hana added logs to check the cookie values. 4. <strong>Hypothesis Testing:</strong> "Looking at the logs, the cookie size is exceeding the limit. This is the cause." Hana solved the problem with a single line of code modification. She did not fix the bug, but rather <strong>caught</strong> the essence of the bug.</p>
-<h2 id="section-24">The Story 2: The Lost Keys (Ordinary Life)</h2>
-<p>Minsu and Hana discovered that the car keys were missing from the house just before leaving.</p>
-<p><strong>Minsu’s Investigation (The Messy Search):</strong> Minsu became flustered and started searching the house. He lifted the living room sofa cushions, opened the kitchen drawers, and crawled under the master bedroom bed. He made the entire house a mess for 30 minutes, but he did not see the keys. "I wonder if someone stole them?" Minsu grew increasingly angry with baseless speculation.</p>
-<p><strong>Hana’s Investigation (The Evidence Hunt):</strong> Hana stood there for a moment to organize her thoughts. "When was the last time I saw the key?" (Memory recall) "I had it in my hand when I came in with the market bag." Hana slowly followed her path from the front door to the kitchen table. "I put the bag down on the table, and then the phone rang, so I took off my coat." Hana checked the coat pocket. The key was there. Hana found the key in two minutes without making a mess of the house. Hana knew that inferring from evidence shortens the path to the truth.</p>
-<h2 id="section-35">Context</h2>
-<p>A bug has occurred in the system, or the code behaves differently than expected. You see what is actually happening in <a href="present-moment.html">The Present Moment</a>, but you do not yet know the reason.</p>
-<p>Everyday situations: * You modify the code blindly with the thought, "This should fix it." * Since you don't know the cause, you ask, "Try running it again," hoping for a miracle. * Even if the bug is fixed, you cannot explain "why it was fixed." * The debugging process is not systematic and relies on luck.</p>
-<p>You are coding like a <strong>sword wielded in the dark</strong>.</p>
-<h2 id="section-48">Problem</h2>
-<p><strong>Random modifications attempted without understanding the cause make the situation worse and waste time.</strong></p>
-<ul>
-<li><strong>Accumulation of side effects:</strong> Even if the bug seems to disappear by chance, the root cause remains, leading to a bigger accident later.</li>
-<li><strong>Missed learning opportunity:</strong> You miss the chance to learn how the system works.</li>
-<li><strong>Increase in Confusion:</strong> When multiple speculative modifications overlap, it becomes difficult to find the real cause even later because it is entangled with the previous modifications.</li>
-</ul>
-<h2 id="section-56">Solution</h2>
-<p>Investigate as a "detective" rather than a "programmer". Formulate a hypothesis, find evidence, and logically point to the culprit.</p>
-<p>Like Sherlock Holmes, even if what remains after excluding the impossible is hard to believe, it is the truth.</p>
-<h3 id="section-62">Principle 1: Separate Observation from Inference</h3>
-<p>Clearly distinguish between what you "saw" and what you "thought". * <strong>Observation:</strong> "500 errors were logged." (Fact) * <strong>Inference:</strong> "The server seems to be dead." (Hypothesis) The moment you believe the inference as fact, the investigation gets lost in a maze. Always ask yourself, "Did I really see this?"</p>
-<h3 id="section-68">Principle 2: Form Small Hypotheses</h3>
-<p>Do not try to find grand causes; start with small, verifiable hypotheses. * "The value entering this function will be null." * "This conditional statement was not executed." * Use <a href="tiny-experiment.html">A Tiny Experiment</a> to quickly check these hypotheses one by one.</p>
-<h3 id="section-74">Principle 3: Collect Evidence</h3>
-<p>Get the information before changing the code. * <strong>Log Output:</strong> Check the value of the variable. * <strong>Debugger Utilization:</strong> Follow the execution flow step by step. * <strong>Data Check:</strong> Check the actual data stored in the DB. Unsubstantiated claims must be rejected.</p>
-<h3 id="section-81">Principle 4: Binary Search for the Bug</h3>
-<p>When you don't know where the bug is, reduce the scope by half. * Place logs at intermediate points in the program. * If the front part is normal, investigate the back half. * If you repeat this process, you can find the culprit in just a few steps among tens of thousands of lines of code.</p>
-<h2 id="section-88">Real Examples</h2>
-<h3 id="section-90">Example 1: The Vanishing Data</h3>
-<p>The problem is that the data is not saved in the DB. 1. (Hypothesis 1) The data is not sent from the UI. -&gt; Check the browser network tab (Normal, Rejected) 2. (Hypothesis 2) Data is not received from the server API. -&gt; Log at the first line of the controller (Normal, Rejected) 3. (Hypothesis 3) It is lost in the middle of the business logic. -&gt; Log at each logic step (Loss point discovered!) 4. (Culprit caught) A specific conditional statement was silently discarding the data.</p>
-<h3 id="section-97">Example 2: Science over Magic</h3>
-<p>"I clearly fixed it, why doesn't it work?" 1. (Hypothesis) The code I fixed was not reflected. -&gt; Check build artifacts 2. (Evidence) The browser is caching an old JS file. 3. (Solution) Normal operation after invalidating the cache. There is no magic. There is only evidence.</p>
-<h2 id="section-104">Common Pitfalls</h2>
-<h3 id="section-106">"Shotgun Debugging"</h3>
-<p>Trying to fix things here and there, hoping to catch something. * This is the most inefficient way. Even if it is fixed, because you don't know "why" it was fixed, you create the same bug again.</p>
-<h3 id="section-110">Ignoring the Obvious</h3>
-<p>The error message says "File Not Found" when you are modifying network settings. * The system is always talking to you. Read the message carefully.</p>
-<h3 id="section-114">Confirmation Bias</h3>
-<p>Look only at the evidence that supports your first guess to prove it is correct. * A good detective tries to prove that their hypothesis is wrong.</p>
-<h2 id="section-119">Connection to Other Patterns</h2>
-<ul>
-<li><strong><a href="root-hunting.html">Hunting for Root Causes</a></strong> - If you find the culprit, understand the background (root cause) of why they committed the crime. "Deepen"</li>
-<li><strong><a href="present-moment.html">The Present Moment</a></strong> - Focusing on what is actually happening is the start of the investigation. "Foundation"</li>
-<li><strong><a href="tiny-experiment.html">A Tiny Experiment</a></strong> - This is the fastest way to test a hypothesis. "Tool"</li>
-<li><strong><a href="safety-net.html">A Safety Net</a></strong> - Once the investigation is over and you have caught the culprit, put them in the prison of testing so they can never escape. "Conclusion"</li>
-</ul>
-<h2 id="section-126">Signs of Success</h2>
-<ul>
-<li>When you find a bug, you have an 'aha!' moment.</li>
-<li>You can logically explain the cause of the bug and the resolution process to your teammates.</li>
-<li>The number of times you modify the code during debugging decreases rapidly.</li>
-<li>The more complex the bug, the calmer you become and the more you enjoy the investigation process.</li>
-</ul>
-<h2 id="section-133">The Ultimate Insight</h2>
-<p>**Debugging is not the act of fixing the code, but the act of correcting your "understanding."*</p>
-<p>The fact that a bug occurred means that your model of the system is incorrect. Become a detective to gather evidence and modify your model. Once you have the correct model, the solution will appear before your eyes.</p>
-<hr />
-    </article>
-
-    <footer>
-      <nav class="detail-neighbors" aria-label="Nearby entries">
-        <a rel="prev" href="pattern-hunting.html">Previous · Hunting for Patterns</a>
-        <a rel="next" href="augmented-investigation.html">Next · Augmented Investigation</a>
-      </nav>
-      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/DetectiveWork">Korean wiki source</a></p>
-    </footer>
-  </main>
+  <p><a href="https://toracle.github.io/books/thoughtful-programmer/patterns/detective-work.html">Continue to the new address</a></p>
 </body>
 </html>

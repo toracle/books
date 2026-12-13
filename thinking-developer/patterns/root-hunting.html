@@ -3,115 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hunting for Root Causes</title>
-  <link rel="canonical" href="https://toracle.github.io/books/thinking-developer/patterns/root-hunting.html">
-  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/root-hunting.html">
-  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/root-hunting.html">
-  <link rel="stylesheet" href="../book.css">
+  <title>Continue to the new address</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/root-hunting.html">
+  <script>
+    location.replace(document.querySelector('link[rel="canonical"]').href + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://toracle.github.io/books/thoughtful-programmer/patterns/root-hunting.html"></noscript>
 </head>
 <body>
-  <nav class="topbar" aria-label="Pattern Atlas">
-    <a href="../?map=root-hunting#pattern-map">Pattern Atlas</a>
-    <a href="../../ko/thinking-developer/patterns/root-hunting.html" lang="ko" hreflang="ko">한국어</a>
-  </nav>
-
-  <main class="container detail">
-    <header class="book-header">
-      <h1>Hunting for Root Causes</h1>
-    </header>
-    <details class="contents">
-      <summary>On this page</summary>
-      <ol>
-          <li><a href="#section-8">The Story 1: The Null Check Plaster (Programming)</a></li>
-          <li><a href="#section-29">The Story 2: The Mold on the Wallpaper (Ordinary Life)</a></li>
-          <li><a href="#section-40">Context</a></li>
-          <li><a href="#section-53">Problem</a></li>
-          <li><a href="#section-61">Solution</a></li>
-          <li><a href="#section-85">Real Examples</a></li>
-          <li><a href="#section-108">Common Pitfalls</a></li>
-          <li><a href="#section-122">Connection to Other Patterns</a></li>
-          <li><a href="#section-129">Signs of Success</a></li>
-          <li><a href="#section-136">The Ultimate Insight</a></li>
-      </ol>
-    </details>
-
-    <article class="detail-text">
-<p>Pattern Language for Junior Developers - A Problem-Solving Method to Pull Out the Roots, Not Just Cut the Leaves of the Weed</p>
-<h2 id="section-8">The Story 1: The Null Check Plaster (Programming)</h2>
-<p>Two developers, Minsoo and Hana, are dealing with a bug that occurs <code>NullPointerException</code>.</p>
-<p><strong>Minsu’s Solution (The Quick Plaster):</strong> Minsoo reacted immediately upon seeing the error log. "Ah, <code>user.Address</code> exploded because of <code>null</code>." He modified the code.</p>
-<pre><code>if (user.Address != null) {
-    print(user.Address.City);
-}</code></pre>
-<p>"It's solved!" But a week later, the same error occurred on another screen. Minsoo added another <code>if</code> statement. A month later, <code>if (user.Address != null)</code> code was copied 50 times throughout the system, and the code became messy.</p>
-<p><strong>Hana’s Solution (The Root Hunt):</strong> Hana stopped for a moment upon seeing the error. "Wait, <code>user.Address</code> is a required item during sign-up, so why did it become <code>null</code>?" She traced the code backward. 1. "Why is it <code>null</code>?" -&gt; Checking the member sign-up API, the logic for saving the Address was missing. 2. "Why was it missing?" -&gt; It was because skipping the address input in the recently added 'Quick Sign-up' feature. 3. "What should we do?" -&gt; Instead of changing <code>Address</code> to <code>Nullable</code>, we need to enter default values during quick sign-up or reinforce the saving logic. Hana fixed the point where the cause occurred. She fixed only one place, and the need for 50 <code>null</code> checks disappeared. The bug never returned.</p>
-<h2 id="section-29">The Story 2: The Mold on the Wallpaper (Ordinary Life)</h2>
-<p>Minsoo and Hana discovered 'mold' on the living room wallpaper of their newly moved-into house.</p>
-<p><strong>Minsu’s Solution (The Paint Patch):</strong> Minsoo wanted to quickly get rid of the unsightly mold. He bought white paint and covered the mold. "It's clean now!" But a few days later, black mold reappeared over the paint. Minsoo painted again, but the mold spread even further.</p>
-<p><strong>Hana’s Solution (The Leak Hunt):</strong> Hana decided to find the cause before wiping away the mold. She carefully peeled off the wallpaper and examined the inside of the wall. Eventually, she discovered that water was leaking slightly from an old pipe hidden behind the wall. Hana called a plumber and completely repaired the leaking area. The wall never got damp again, and the mold disappeared forever. Hana knew that if you don't address the root cause (leakage), the surface appearance (paint) is meaningless.</p>
-<h2 id="section-40">Context</h2>
-<p>Found the location (site) where the bug occurs through <a href="detective-work.html">Detective Work</a>. Now you must fix this.</p>
-<p>Everyday situations: * You are under pressure to "just keep it alive because you are busy." * If an error occurs, cover it with <code>try-catch</code> or add a <code>null</code> check to cover it up. * If the same type of bug keeps recurring, you apply a patch every time. * The code becomes more defensive and complex.</p>
-<p>You are painting over the weeds instead of pulling them out to hide them.</p>
-<h2 id="section-53">Problem</h2>
-<p><strong>If you only treat the symptom, the root cause survives and damages the deeper parts of the system.</strong></p>
-<ul>
-<li><strong>Increase in complexity:</strong> If you do not solve the root cause, the code becomes ragged to handle the numerous exceptional situations that the cause creates.</li>
-<li><strong>Bug propagation:</strong> If you stop it here, a 'balloon effect' will occur somewhere else.</li>
-<li><strong>Loss of Trust:</strong> From the user's perspective, distrust builds up with the thought, "You said you fixed it, but it's happening again?".</li>
-</ul>
-<h2 id="section-61">Solution</h2>
-<p>Do not stop at the point where the problem occurred, but ask "Why?" five times to find and eliminate the deepest root cause.</p>
-<p>When the root cause is resolved, the code actually becomes simpler.</p>
-<h3 id="section-67">Principle 1: The 5 Whys</h3>
-<p>This is a core technique of the Toyota Production System. 1. <strong>Why</strong> did the server crash? -&gt; Because memory was insufficient. 2. <strong>Why</strong> insufficient? -&gt; Because a specific API did not release the memory. 3. <strong>Why</strong> did it not release it? -&gt; Because the code to close the DB connection was caught in exception handling. 4. <strong>Why</strong> was it caught in exception handling? -&gt; Because the <code>try-finally</code> block was not used. 5. <strong>Solution:</strong> Instead of increasing memory (treating the symptom), use the <code>try-with-resources</code> syntax (treating the root cause).</p>
-<h3 id="section-75">Principle 2: Fix the Process, Not Just the Code</h3>
-<p>The fact that a bug occurred means there is an <strong>environment</strong> that made it inevitable for that bug to be created. * A typo occurred? (Cause) -&gt; Why couldn't we catch the typo? -&gt; Because there was no automated testing. (Root Cause) -&gt; Add a testing step to CI.</p>
-<h3 id="section-79">Principle 3: Simplify, Don't Complicate</h3>
-<p>If you find the root cause, you will usually <strong>delete</strong> the code. * Modifications that add defensive code (<code>if</code>, <code>try-catch</code>) should be suspected. * The correct fix prevents the generation of incorrect data, thereby making the defensive code unnecessary.</p>
-<h2 id="section-85">Real Examples</h2>
-<h3 id="section-87">Example 1: The Z-Index War</h3>
-<p>A bug where a pop-up window is hidden behind other elements on the screen. <strong>Symptom Fix (Minsu):</strong></p>
-<pre><code>.popup { z-index: 999999; } /* 일단 제일 높게! */</code></pre>
-<p>-&gt; You should use <code>z-index: 1000000</code> if a more important notification appears later.</p>
-<p><strong>Root Fix (Hana):</strong> "Why was it hidden?" -&gt; "The Stacking Context was not newly created because there was no <code>position: relative</code> on the parent element." -&gt; Make it sufficient even with <code>z-index: 10</code> by organizing the HTML structure and CSS Context.</p>
-<h3 id="section-99">Example 2: The Reboot Script</h3>
-<p>The server slows down once a week. <strong>Symptom Fix (Minsu):</strong> Set up a script to reboot the server every Sunday morning. (Eternal Suffering)</p>
-<p><strong>Root Fix (One):</strong> Run profiling tools. -&gt; Discover that the log file handler is not closing and keeps accumulating. -&gt; Modify the log library settings. -&gt; No reboot is necessary.</p>
-<h2 id="section-108">Common Pitfalls</h2>
-<h3 id="section-110">"Blaming the Person"</h3>
-<p>Concluding that "Manager Kim made a mistake" is the laziest form of Root Hunting. * You should ask "Why was Manager Kim unable to make a mistake?" It might be because the API was designed confusingly.</p>
-<h3 id="section-114">Stopping at the Code</h3>
-<p>Do not stop at fixing the code. * Ask "Why didn't the tests catch this?" and strengthen <a href="safety-net.html">A Safety Net</a> for a true solution.</p>
-<h3 id="section-118">"Too deep takes too long"</h3>
-<p>There are times when you need to extinguish the immediate fire. In such cases, first deploy a <strong>symptom treatment (Hotfix)</strong>, and then create a ticket to schedule <strong>root treatment (Refactoring)</strong> as a follow-up task.</p>
-<h2 id="section-122">Connection to Other Patterns</h2>
-<ul>
-<li><strong><a href="detective-work.html">Detective Work</a></strong> - You must become a detective and gather evidence to find the root. <em>Prerequisite Step</em></li>
-<li><strong><a href="safety-net.html">A Safety Net</a></strong> - After uprooting the root, cover the ground with tests so that the weeds cannot grow back. <em>Finishing Up</em></li>
-<li><strong><a href="green-refuge.html">The Green Refuge</a></strong> - The surgery to uproot the root can be dangerous. Secure a refuge to which you can always return before proceeding. <em>Safety</em></li>
-<li><strong><a href="present-moment.html">The Present Moment</a></strong> - You must face the apparent phenomenon to find the root underneath. "Starting Point"</li>
-</ul>
-<h2 id="section-129">Signs of Success</h2>
-<ul>
-<li>I fixed a bug, and the number of code lines decreased.</li>
-<li>I fixed one bug, and related bugs also disappeared.</li>
-<li>The question "Why was this written this way?" is resolved, and the logic becomes clear.</li>
-<li>The same type of bug is never reported again.</li>
-</ul>
-<h2 id="section-136">The Ultimate Insight</h2>
-<p><strong>A bug is like mold. If you do not remove the moisture (the root cause), it will keep growing.</strong></p>
-<p>Applying wallpaper (Patch) only hides the mold for a moment. You must ventilate and fix the leak. The best developer is not the one who writes a lot of code, but the one who eliminates the root of the problem to create <strong>code that does not need to be written</strong>.</p>
-<hr />
-    </article>
-
-    <footer>
-      <nav class="detail-neighbors" aria-label="Nearby entries">
-        <a rel="prev" href="augmented-investigation.html">Previous · Augmented Investigation</a>
-        <a rel="next" href="tiny-research.html">Next · Five-Minute Research</a>
-      </nav>
-      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/RootHunting">Korean wiki source</a></p>
-    </footer>
-  </main>
+  <p><a href="https://toracle.github.io/books/thoughtful-programmer/patterns/root-hunting.html">Continue to the new address</a></p>
 </body>
 </html>

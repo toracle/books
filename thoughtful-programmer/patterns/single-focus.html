@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Single Focus</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/single-focus.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/single-focus.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/single-focus.html">
+  <link rel="stylesheet" href="../book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Pattern Atlas">
+    <a href="../?map=single-focus#pattern-map">Pattern Atlas</a>
+    <a href="../../ko/thoughtful-programmer/patterns/single-focus.html" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>Single Focus</h1>
+    </header>
+    <details class="contents">
+      <summary>On this page</summary>
+      <ol>
+          <li><a href="#section-8">The Story 1: The Multi-Tasking Chaos vs. The Laser Focus (Programming)</a></li>
+          <li><a href="#section-23">The Story 2: The Chef&#x27;s Kitchen (Ordinary Life)</a></li>
+          <li><a href="#section-34">Context</a></li>
+          <li><a href="#section-47">Problem</a></li>
+          <li><a href="#section-55">Solution</a></li>
+          <li><a href="#section-80">Real Examples</a></li>
+          <li><a href="#section-92">Common Pitfalls</a></li>
+          <li><a href="#section-104">Connection to Other Patterns</a></li>
+          <li><a href="#section-111">Signs of Success</a></li>
+          <li><a href="#section-118">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p>Pattern Language for Junior Developers - The Art of Single-Person Focus to Prevent Confusion and Increase Work Completeness</p>
+<h2 id="section-8">The Story 1: The Multi-Tasking Chaos vs. The Laser Focus (Programming)</h2>
+<p>Two developers, Minsu and Hana, are simultaneously working on 'bug fixing and feature improvement'.</p>
+<p><strong>Minsu’s Way of Working (The Juggler):</strong> Minsu was full of enthusiasm. He opened the code to fix a bug, spotted some messy code nearby, and started refactoring it. Then an idea for a feature came to him, and he started changing that too. “I’ll be done in no time if I fix this and that while I’m here.” An hour later there were 10 files open on his screen and a mess of intermingled changes. The tests were red. Minsu couldn’t even remember which bug he had meant to fix, and he ended up reverting everything.</p>
+<p><strong>Hana’s Way of Working (The Laser):</strong> Hana does only one thing at a time, thoroughly. 1. First, she fixes the bug. (Fix complete -&gt; Test passed -&gt; Commit) 2. Next, she refactors. (Fix complete -&gt; Test passed -&gt; Commit) 3. Finally, she adds the new feature. One drew a clear boundary between each task. Whenever the work changed, they cleared their mind and focused again. One seemed slower than Minsu, but they completed all the tasks without a single mistake.</p>
+<h2 id="section-23">The Story 2: The Chef's Kitchen (Ordinary Life)</h2>
+<p>Minsu and Hana are making 'pasta' in their respective homes.</p>
+<p><strong>Minsu’s Cooking (The Distracted Cook):</strong> While boiling the sauce, Minsu watched YouTube on his phone and simultaneously went out to the veranda to hang the laundry. Then, the doorbell rang, and he ran to the entrance to get a delivery. When he returned to the kitchen, the sauce was already burnt and stuck to the bottom, and Minsu didn't even remember if he had salted it, so he put salt in twice. Minsu's dinner was ruined.</p>
+<p><strong>Hana’s Cooking (The Focused Chef):</strong> Hana started cooking by putting her phone in the living room. While boiling the sauce, she focused only on the color and aroma of the sauce. 'Now is the time to sauté the garlic.' Hana only picked up the laundry basket after the sauce was finished and the heat was turned off. Her pasta maintained perfect taste and flavor. Hana knew that pouring her devotion into only one thing at a time was the way to achieve the most perfect results.</p>
+<h2 id="section-34">Context</h2>
+<p>There are many things to do. They need to fix bugs, organize the code, and implement new features. They are in a situation where they are in <a href="detective-work.html">Detective Work</a> or <a href="baby-steps.html">Baby Steps</a>.</p>
+<p>Everyday situation: * While fixing a bug, they touch other code saying, 'Let's fix this too while we're at it.' * There are too many modifications, so I don't know what caused the test to break. * Doing several things at once makes my mind complicated and tired. * When work is interrupted midway, it is hard to remember how much has been done.</p>
+<p>You are trying to catch 'many rabbits' simultaneously and not catching any of them.</p>
+<h2 id="section-47">Problem</h2>
+<p><strong>Pursuing multiple goals simultaneously incurs context switching costs, and the causal relationship of the work becomes tangled.</strong></p>
+<ul>
+<li><strong>Cause unclear:</strong> If you mix bug fixing and refactoring, you cannot know which one is responsible when the system breaks.</li>
+<li><strong>Mental energy depletion:</strong> The brain is designed to handle only one complex problem at a time. Multitasking quickly exhausts the brain.</li>
+<li><strong>Lack of completeness:</strong> Because I touched various things, I only accumulate a state of 'in progress' where none of them are perfectly finished.</li>
+</ul>
+<h2 id="section-55">Solution</h2>
+<p><strong>Set only one goal at a time, and block other temptations until that task is completely finished.</strong></p>
+<p>The fastest way to take the rhythm of the work is to do it "one by one, surely."</p>
+<h3 id="section-61">Principle 1: Separate "Red" and "Green"</h3>
+<p>Never mix the work of fixing bugs (Red -&gt; Green) and the work of cleaning up code (Green -&gt; Green). * Only start refactoring when the tests are passing. * While fixing bugs, write down the temptation to clean up the code in a notepad and ignore it.</p>
+<h3 id="section-66">Principle 2: Finish Before Moving On</h3>
+<p>Once one task is finished, you must do <a href="atomic-commit.html">An Atomic Commit</a> or at least confirm that the tests have passed. * Do not start other work when you are in the state of "almost done." * Putting a period clears the brain's working memory and allows you to focus on the next task.</p>
+<h3 id="section-71">Principle 3: Make a Small To-Do List</h3>
+<p>Write down any other thoughts that come up during the work immediately on a Post-it note or text file. * If you write things like "Found a typo," or "Need to change the variable name," you gain the relief that you can do that later without stopping the current task.</p>
+<h3 id="section-75">Principle 4: Deep Debugging</h3>
+<p>When in state <a href="detective-work.html">Detective Work</a>, focus only on 'evidence collection' and 'hypothesis testing'. * Do not try to make the code look pretty before you even find the cause. Finding the culprit is the priority.</p>
+<h2 id="section-80">Real Examples</h2>
+<h3 id="section-82">Example 1: The Refactoring Trap</h3>
+<p>I opened the class to fix the bug, but the methods are too long and difficult to read. * <strong>Bad:</strong> Fix the bug while splitting the method and renaming it simultaneously. (Debugging hell if it fails) * <strong>Good:</strong> First, fix the bug while leaving the messy state as is. If the tests pass, then refactor it cleanly.</p>
+<h3 id="section-87">Example 2: The "By the way" Fix</h3>
+<p>While fixing the UI layout, I discovered the inefficiency in the API call logic. * Good:"API optimization" is noted. First, finish the layout modification and commit. Then, look at the note and fix the API.</p>
+<h2 id="section-92">Common Pitfalls</h2>
+<h3 id="section-94">"It's just a small change!"</h3>
+<p>is noted. Finish the layout adjustment first and commit. Then, look at the note and fix the API.</p>
+<h3 id="section-97">Feeling Slow</h3>
+<p>Fixing a single typo can break the context. If the flow of what you are currently doing is really important, postpone even that small correction.</p>
+<h3 id="section-100">Losing Track</h3>
+<p>If you do one thing at a time, you might feel slow and anxious. But remember that the time spent 'doing it again' and the time spent 'debugging' combined is much faster.</p>
+<h2 id="section-104">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="atomic-commit.html">An Atomic Commit</a></strong> - The result of SingleFocus is always a clean atomic commit. 'Result'</li>
+<li><strong><a href="baby-steps.html">Baby Steps</a></strong> - I try to do it right away because I fear I might forget if I don't write it down. That is why <strong>notes</strong> are important.</li>
+<li><strong><a href="detective-work.html">Detective Work</a></strong> - The result of SingleFocus is always clean, atomic commits. <em>Result</em></li>
+<li><strong><a href="tight-loop.html">A Tight Feedback Loop</a></strong> - When you focus on only one thing, the feedback loop rotates the fastest. "Effect"</li>
+</ul>
+<h2 id="section-111">Signs of Success</h2>
+<ul>
+<li>The question "What was I trying to do right now?" disappears during the work.</li>
+<li>Each commit message becomes clear and concise.</li>
+<li>When an unexpected error occurs, you can immediately know that the "single thing" you just changed is the cause.</li>
+<li>Finish the work pleasantly without any "lingering tasks" when leaving for the day.</li>
+</ul>
+<h2 id="section-118">The Ultimate Insight</h2>
+<p>"Focus is a finite resource. The flame ignites only when you align the lens to one thing."</p>
+<p>Multitasking is just an illusion that tricks the brain. True speed comes from pushing through the most important single thing to completion. Do only one thing. And do it well.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="Nearby entries">
+        <a rel="prev" href="present-moment.html">Previous · The Present Moment</a>
+        <a rel="next" href="cognitive-microscope.html">Next · The Cognitive Microscope</a>
+      </nav>
+      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/SingleFocus">Korean wiki source</a></p>
+    </footer>
+  </main>
+</body>
+</html>

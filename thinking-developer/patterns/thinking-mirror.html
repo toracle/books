@@ -3,117 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>A Mirror for Thinking</title>
-  <link rel="canonical" href="https://toracle.github.io/books/thinking-developer/patterns/thinking-mirror.html">
-  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/thinking-mirror.html">
-  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/thinking-mirror.html">
-  <link rel="stylesheet" href="../book.css">
+  <title>Continue to the new address</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/thinking-mirror.html">
+  <script>
+    location.replace(document.querySelector('link[rel="canonical"]').href + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://toracle.github.io/books/thoughtful-programmer/patterns/thinking-mirror.html"></noscript>
 </head>
 <body>
-  <nav class="topbar" aria-label="Pattern Atlas">
-    <a href="../?map=thinking-mirror#pattern-map">Pattern Atlas</a>
-    <a href="../../ko/thinking-developer/patterns/thinking-mirror.html" lang="ko" hreflang="ko">한국어</a>
-  </nav>
-
-  <main class="container detail">
-    <header class="book-header">
-      <h1>A Mirror for Thinking</h1>
-    </header>
-    <details class="contents">
-      <summary>On this page</summary>
-      <ol>
-          <li><a href="#section-8">The Story 1: The Autopilot vs. The Mindful Thinker (Programming)</a></li>
-          <li><a href="#section-27">The Story 2: The Studio Mirror (Ordinary Life)</a></li>
-          <li><a href="#section-38">Context</a></li>
-          <li><a href="#section-51">Problem</a></li>
-          <li><a href="#section-59">Solution</a></li>
-          <li><a href="#section-88">The Reflective Process</a></li>
-          <li><a href="#section-96">Real Examples</a></li>
-          <li><a href="#section-108">Common Pitfalls</a></li>
-          <li><a href="#section-120">Connection to Other Patterns</a></li>
-          <li><a href="#section-127">Signs of Success</a></li>
-          <li><a href="#section-134">The Ultimate Insight</a></li>
-      </ol>
-    </details>
-
-    <article class="detail-text">
-<p>Pattern Language for Junior Developers - A Mirror of Reflection to Awaken Metacognition by Looking Back at One's Thought Process</p>
-<h2 id="section-8">The Story 1: The Autopilot vs. The Mindful Thinker (Programming)</h2>
-<p>Two developers, Minsu and Hana, are writing a 'Daily Development Log'.</p>
-<p><strong>Minsu’s Journal (The Action Log):</strong> Minsu listed what he did today in chronological order. * "10:00 - Start fixing payment bug." * "13:00 - Added log to check data inflow." * "15:00 - Code modification complete and server deployment." Minsu's record is a simple 'enumeration of actions'. He fixed the bug, but he did not record why he initially suspected the wrong place, or what bias obscured his vision. He is working in an 'Autopilot' state, and if the same situation comes tomorrow, there is a high probability he will waste the same amount of time as today.</p>
-<p><strong>Hana’s Journal (The Thinking Mirror):</strong> Hana recorded her 'thought process' as if reflecting it in a mirror. * "10:00 - Discovered login failure. Hearing that there was construction yesterday, I immediately concluded it was a 'network issue'. (Assumption 1 - External Factor)" * "11:00 - However, the network was normal upon checking. At this point, I felt a strange sense of embarrassment and impatience when I realized my hypothesis was wrong. (Emotion Capture)" * "11:30 - Why did I only think of the network? It seems I looked for the easiest excuse to avoid the fear of examining unfamiliar code. (Reflection - Avoidance Pattern Discovery)" Hana used her diary as a mirror to objectively look at her thought process. She did not just fix a bug, but corrected the distortion in her 'way of thinking'.</p>
-<h2 id="section-27">The Story 2: The Studio Mirror (Ordinary Life)</h2>
-<p>Minsu and Hana are learning modern dance together. The wall of the practice room is covered with a giant mirror.</p>
-<p><strong>Minsu’s Practice (The Blind Movement):</strong> Minsu focuses only on memorizing the movements without looking in the mirror. "Raise the right arm, extend the legs..." Minsu thinks he is performing perfectly. However, the instructor points out. "Minsu, when you raise your arm, your shoulder is too high." Minsu is flustered. "My shoulder? I didn't know." Because Minsu cannot see how his body moves in real-time, the incorrect posture was solidifying in his body.</p>
-<p><strong>Hana’s Practice (The Reflection):</strong> Hana compares each movement with her reflection. "Ah, when I extend my legs, my pelvis twists to the left." Through the mirror, the 'objective mirror' allows Hana to immediately confirm that her subjective feeling (I am standing straight) was wrong. The moment she recognizes her twist through the mirror, Hana gains the power to correct her posture herself. Hana realized that 'feeling' evolves into 'skill' only when there is a mirror of reflection. "</p>
-<h2 id="section-38">Context</h2>
-<p>Coding every day while walking <a href="craft-path.html">The Path of the Craft</a>. Making numerous decisions, such as performing <a href="detective-work.html">Detective Work</a> or trying new designs. She wants to accelerate the speed of growth dramatically, but she lacks the leisure to learn lessons due to busy work every day.</p>
-<p>Everyday situations: * She fixed a bug, but she doesn't remember how she fixed it, so she gets flustered again if a similar thing happens later. * She repeats the same mistake and blames herself, asking "Why am I like this?" * It is difficult for her to logically explain why she chose this skill and she answers, "It just looks good." * She works hard, but she feels anxious because she doesn't see much difference between the self from a year ago and herself now.</p>
-<p>You have a mountain of raw material called <strong>experience</strong>, but you lack the <strong>refinery (mirror)</strong> to transform it into the energy of growth.</p>
-<h2 id="section-51">Problem</h2>
-<p>If you do not look back at your thought process, you become trapped by unconscious biases and bad habits, and experience does not turn into knowledge.</p>
-<ul>
-<li>Volatility of Experience: The thrill of solving a problem in the moment quickly disappears, and the valuable insights gained from that process are also forgotten. Insights that are not recorded never come back.</li>
-<li>Lack of Metacognition: If you cannot grasp what you know and what you don't know (Knowing what you know), you always rely on luck to solve problems.</li>
-<li>Entrenchment of Bad Habits: If you cannot objectify your way of thinking, you mistakenly believe inefficient approaches are 'your own style' and maintain them for life.</li>
-</ul>
-<h2 id="section-59">Solution</h2>
-<p>Create a "Mirror of Thought" by regularly recording and reflecting on your thought process and decision-making patterns.</p>
-<p>Thinking about thought (Metacognition) is the decisive difference between beginners and experts.</p>
-<h3 id="section-65">Principle 1: Document the "Why", not just the "What"</h3>
-<p>Write down <strong>why you thought that(Reasoning)</strong> rather than what you did (Action). * "Used Library A" (X) * "Chose A because it has a lower learning curve than B and I can produce a result within 3 days based on our team's current capabilities" (O) Simply making the basis for your choice explicit makes your thinking dramatically more refined.</p>
-<h3 id="section-71">Principle 2: Trace Your Hypothesis</h3>
-<p>Do not discard incorrect hypotheses; record them. * The core of reflection is writing down why the threads you pulled from <a href="short-leash.html">Keep Assumptions on a Short Leash</a> were wrong. * The process of finding where "my intuition went astray" is the whetstone that sharpens your intuition.</p>
-<h3 id="section-76">Principle 3: Emotion as a Signal</h3>
-<p>Record the perplexity, boredom, and exhilaration you felt during the work. * "I felt frustrated when looking at this code" -&gt; Why? It might be because the level of abstraction is not right. * Emotions are cognitive signals sent by your unconscious.</p>
-<h3 id="section-81">Principle 4: Regular Retrospective</h3>
-<p>Stand in front of a mirror at the end of the day, or the end of the week. * "What was the most difficult decision today?" * "Is there a decision you would make differently if you went back? Why couldn't you do it then?" * If <a href="active-reflection.html">Reflection in Action</a> is a snapshot of the site, ThinkingMirror is the film woven from it.</p>
-<h2 id="section-88">The Reflective Process</h2>
-<ol type="1">
-<li><strong>Record:</strong> Write down the events and thoughts that occurred during the work without alteration. (Raw Data)</li>
-<li><strong>Compare:</strong> Compare my initial expectation (hypothesis) with the actual result (truth).</li>
-<li><strong>Identify:</strong> Find the 'cognitive cause' of why that difference occurred.</li>
-<li><strong>Adjust:</strong> Modify the 'path of thought' for how you will think in a similar situation next time.</li>
-</ol>
-<h2 id="section-96">Real Examples</h2>
-<h3 id="section-98">Example 1: Debugging Log</h3>
-<p>[14:00] Phenomenon: Timeout occurred when requesting payment. [14:05] Hypothesis: Network delay. (Check: Normal) [14:15] Hypothesis: DB Lock issue. (Check: Correct!) [Reflection] Why did I first think of the network? Because I saw a notice about network construction yesterday. I realize I fell into 'availability bias' due to external information. Next time, I will look at system metrics (DB Wait) first.</p>
-<h3 id="section-104">Example 2: Architecture Decision Record (ADR)</h3>
-<p>Record the context and reasoning at the time when making important design decisions. Looking back at that document six months later, reflect on whether the judgment at that time is still valid. "Ah, at that time I considered expansion, but expansion actually did not happen. Next time, let's consider <a href="direct-path.html">A Direct Path to the Problem</a> more."</p>
-<h2 id="section-108">Common Pitfalls</h2>
-<h3 id="section-110">"It's too much work"</h3>
-<p>The time wasted repeating the same mistake is much longer than the time spent writing a diary. Reflection is not done when time is available, but to create time.</p>
-<h3 id="section-113">Self-Criticism vs. Self-Reflection</h3>
-<p>Reflection is not self-reproach, but not self-blame. Do not ask "Why am I like this?" Analyze objectively by saying, "There is bug A in my thought system."</p>
-<h3 id="section-116">Focus on Output</h3>
-<p>Skipping reflection just because the code runs. It is the <strong>process</strong> rather than the result that determines your skill.</p>
-<h2 id="section-120">Connection to Other Patterns</h2>
-<ul>
-<li><strong><a href="cognitive-microscope.html">The Cognitive Microscope</a></strong> - This is the precise lens used when looking into the mirror of thought. <em>Tool</em></li>
-<li><strong><a href="active-reflection.html">Reflection in Action</a></strong> - This is a technology that uses the mirror of thought in real-time (on-site). <em>Real-time version</em></li>
-<li><strong><a href="detective-work.html">Detective Work</a></strong> - The investigation log becomes an excellent mirror of thought. <em>Application</em></li>
-<li><strong><a href="master-apprentice.html">Master and Apprentice</a></strong> - Conversation with the master is a precious opportunity to correct the distortion of my own mirror. <em>Correction</em></li>
-</ul>
-<h2 id="section-127">Signs of Success</h2>
-<ul>
-<li>You frequently ask the question, "Why did I think this way?"</li>
-<li>Looking at the diary I wrote in the past, I visually experience my growth by thinking, "Ah, I thought this way at that time."</li>
-<li>When encountering a new problem, thanks to past reflections, I form the correct hypothesis more quickly.</li>
-<li>You develop an attitude of honestly revealing your mistakes to your teammates and learning from them.</li>
-</ul>
-<h2 id="section-134">The Ultimate Insight</h2>
-<p><strong>An expert is not someone with 10 years of experience, but someone who has reflected on 1 year of experience 10 times.</strong></p>
-<p>Just as you cannot know the stains on your face without a mirror, you cannot know the errors in your thought without reflection. Reflect your thought in the mirror little by little every day. The image of the master you dream of will begin to be reflected in the clearly polished mirror.</p>
-<hr />
-    </article>
-
-    <footer>
-      <nav class="detail-neighbors" aria-label="Nearby entries">
-        <a rel="prev" href="tiny-research.html">Previous · Five-Minute Research</a>
-        <a rel="next" href="active-reflection.html">Next · Reflection in Action</a>
-      </nav>
-      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/ThinkingMirror">Korean wiki source</a></p>
-    </footer>
-  </main>
+  <p><a href="https://toracle.github.io/books/thoughtful-programmer/patterns/thinking-mirror.html">Continue to the new address</a></p>
 </body>
 </html>

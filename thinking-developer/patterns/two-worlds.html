@@ -3,117 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Two Worlds of Problem and Solution</title>
-  <link rel="canonical" href="https://toracle.github.io/books/thinking-developer/patterns/two-worlds.html">
-  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/two-worlds.html">
-  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/two-worlds.html">
-  <link rel="stylesheet" href="../book.css">
+  <title>Continue to the new address</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/two-worlds.html">
+  <script>
+    location.replace(document.querySelector('link[rel="canonical"]').href + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://toracle.github.io/books/thoughtful-programmer/patterns/two-worlds.html"></noscript>
 </head>
 <body>
-  <nav class="topbar" aria-label="Pattern Atlas">
-    <a href="../?map=two-worlds#pattern-map">Pattern Atlas</a>
-    <a href="../../ko/thinking-developer/patterns/two-worlds.html" lang="ko" hreflang="ko">한국어</a>
-  </nav>
-
-  <main class="container detail">
-    <header class="book-header">
-      <h1>The Two Worlds of Problem and Solution</h1>
-    </header>
-    <details class="contents">
-      <summary>On this page</summary>
-      <ol>
-          <li><a href="#section-10">The Story 1: The Wrong Search Engine (Programming)</a></li>
-          <li><a href="#section-21">The Story 2: The Travel Plan (Ordinary Life)</a></li>
-          <li><a href="#section-32">Context</a></li>
-          <li><a href="#section-45">Problem</a></li>
-          <li><a href="#section-61">Solution</a></li>
-          <li><a href="#section-87">Practical Patterns</a></li>
-          <li><a href="#section-99">Common Pitfalls</a></li>
-          <li><a href="#section-108">Connection to Other Patterns</a></li>
-          <li><a href="#section-116">Signs of Success</a></li>
-          <li><a href="#section-123">For Teachers and Mentors</a></li>
-          <li><a href="#section-128">The Ultimate Insight</a></li>
-      </ol>
-    </details>
-
-    <article class="detail-text">
-<p>Pattern Language for Junior Developers - How to Solve the Right Problems by Separating the Problem Space and the Solution Space</p>
-<p><a href="https://wiki.wooridle.net/TwoWorlds?action=AttachFile&amp;do=get&amp;target=TwoWorlds.pdf">TwoWorlds.pdf</a></p>
-<h2 id="section-10">The Story 1: The Wrong Search Engine (Programming)</h2>
-<p>Two developers, Minsu and Hana, are developing a 'Order History Lookup' feature.</p>
-<p><strong>Minsu’s Approach (The Premature Solution):</strong> Minsu started building as soon as he heard the request. “They need to find past orders easily, so we’ll need a powerful search engine.” He spent two weeks integrating Elasticsearch and building more than 10 elaborate filter options. The users surprised him at the demo. “We don’t need an elaborate search. We only need a button to reorder what we bought last time.” Minsu had jumped into the solution space so quickly that he solved the wrong problem.</p>
-<p><strong>Hana’s Approach (The Problem Explorer):</strong> Hana asked the user before coding. 'Why do you want to find your order history?' (Exploring the Problem Space) 'I usually want to reorder supplies I bought last time, but I forget the item names.' Hana discovered the real problem. Instead of building complex search functionality, she created 'Recent Order List' and a 'Reorder Button'. Hana satisfied the user in just one day. Hana knew that understanding the problem space sufficiently is the fastest solution.</p>
-<h2 id="section-21">The Story 2: The Travel Plan (Ordinary Life)</h2>
-<p>Minsu and Hana are planning their summer vacation.</p>
-<p><strong>Minsu’s Plan (The How First):</strong> Minsu opened the airplane ticket reservation website. "The flight to Sapporo is the cheapest right now! Let's book this first." Minsu booked the ticket while being fixated on 'how' to travel. However, later he realized that Hana wanted to surf in the warm sea during this vacation. The Sapporo Minsu booked did not match what Hana wanted at all, and in the end, he had to cancel the ticket after paying the fees.</p>
-<p><strong>Hana’s Plan (The What First):</strong> One asked Minsu first. "What do we really want to do this vacation? Rest, or activities?" After a sufficient conversation, the two decided on the destination of 'scuba diving in a warm country'. As the objective (Problem Space) became clear, the flight route and accommodation (Solution Space) were naturally determined. One knew that the world that decides what one wants and the world that decides how to achieve it must be separated.</p>
-<h2 id="section-32">Context</h2>
-<p>After a sufficient conversation, the two decided on the destination of 'scuba diving in a warm country'. As the destination (Problem Space) became clear, the flight route and accommodation (Solution Space) were naturally determined. Hana knew that the world that decides what one wants and the world that decides how to achieve it must be separated.</p>
-<p>Everyday situation: * Everyday situation: * Start coding as soon as you receive the requirements. * Think, "This is simple, just add X." * While implementing, proceed by guessing because the requirements are vague. Later, you receive feedback like, "It wasn't this..."</p>
-<p>You are thinking about the <strong>solution</strong> but do not fully understand the <strong>problem</strong>'.</p>
-<h2 id="section-45">Problem</h2>
-<p><strong>Many programming errors stem from mixing the "problem space" and the "solution space" too early in the thought process.</strong></p>
-<h3 id="section-49">The Premature Solution</h3>
-<p>When you hear a problem, the solution comes to mind immediately. This feels like a mark of experience. "I know how to build this!" But this is a trap. Gerald Weinberg says in "Are Your Lights On?": <strong>You cannot solve a problem unless you define what the problem is.</strong>" But we try to solve before defining it.</p>
-<h3 id="section-52">The Cost of Wrong Problems</h3>
-<p>Solving the wrong problem is <strong>a huge waste of resources</strong>. The fact that a feature developed over two weeks becomes useless goes beyond just the loss of time; it damages the team's morale and trust.</p>
-<h3 id="section-55">Two Worlds Confused</h3>
-<ul>
-<li><strong>Problem Space:</strong> What are we trying to solve? (What the user truly wants, goals, use cases)</li>
-<li><strong>Solution Space:</strong> How do we implement it? (Data structures, algorithms, libraries, performance optimization) These two worlds require <strong>different ways of thinking</strong>'. But we mix them too easily.</li>
-</ul>
-<h2 id="section-61">Solution</h2>
-<p><strong>Explore the problem space thoroughly. Then move to the solution space.</strong> If you consciously separate these two worlds, you will find better solutions and often much simpler solutions.</p>
-<h3 id="section-65">Principle 1: Stay in Problem Space Longer</h3>
-<p>Suppress the urge to propose a solution. Stay in the problem space and explore deeply. * Rephrase the problem in other words. * Identify the core elements and constraints. * Like George Polya, clarify what you do not know.</p>
-<h3 id="section-71">Principle 2: Define Before Solving</h3>
-<p>Weinberg's lesson: 'Problem definition is half the solution.' * What is the current state? * What is the desired state? * What is the gap between them, and why is that gap important?</p>
-<h3 id="section-77">Principle 3: Separate Thinking Modes</h3>
-<p>Consciously switch between the two modes. Use only one mode at a time. * Problem Mode (Why &amp; What): 'Why is this a problem?', 'What is the real goal?' * Solution Mode (How): "How will it be implemented?", "What technology will be used?"</p>
-<h3 id="section-82">Principle 4: Maximize Work Not Done</h3>
-<p>Agile principle: <strong>Simplicity is essential - maximize the amount of work not done.</strong> When deeply exploring the problem space, you often discover features that do not need to be implemented or much simpler alternatives.</p>
-<h2 id="section-87">Practical Patterns</h2>
-<h3 id="section-89">Pattern 1: The Five Whys</h3>
-<p>The Toyota method: To find the root cause of the problem, ask "why?" five times.</p>
-<h3 id="section-92">Pattern 2: Problem Statement Template</h3>
-<p>When you deeply explore the problem space, you often discover features that do not need to be implemented or much simpler alternatives.</p>
-<h3 id="section-95">Pattern 3: Solution Space Exploration</h3>
-<p>Toyota Method: Ask 'why?' five times to find the root cause of the problem.</p>
-<h2 id="section-99">Common Pitfalls</h2>
-<h3 id="section-101">"But I Know the Solution!"</h3>
-<p>The more experience you gain, the faster you recognize patterns, but this can be a trap. Invest just 5 more minutes to check the problem.</p>
-<h3 id="section-104">"We Need to Move Fast!"</h3>
-<p>After understanding the problem, explore several options in the solution space and compare the trade-offs.</p>
-<h2 id="section-108">Connection to Other Patterns</h2>
-<ul>
-<li><strong><a href="working-first.html">Make It Work First</a></strong> - After understanding the problem, start with the simplest working solution. <em>Sequence</em></li>
-<li><a href="strong-center.html">A Strong Center</a> - Understanding the core of the problem is like finding the strong center of the system. 'Essence'</li>
-<li><a href="data-as-foundation.html">Data as the Foundation</a> - Exploring the problem space often reveals the correct data structure. 'Evolution'</li>
-<li><a href="detective-work.html">Detective Work</a> - Bug investigation is also a process of exploring the problem space. 'Mindset'</li>
-<li><a href="tiny-experiment.html">A Tiny Experiment</a> - If the problem is unclear, clarify the problem with small experiments. 'Exploration'</li>
-</ul>
-<h2 id="section-116">Signs of Success</h2>
-<ul>
-<li>There are more questions before coding.</li>
-<li>Consequently, the resulting code becomes much simpler than before.</li>
-<li>You quickly reach an agreement with team members about the problem definition.</li>
-<li>The rework ratio is significantly reduced.</li>
-</ul>
-<h2 id="section-123">For Teachers and Mentors</h2>
-<p>When a junior tries to start implementation immediately, stop them and ask, 'Wait, can you explain this problem before coding?' Ask 'Why does the user want this?', 'Can we achieve the same goal in a different way?' to help them distinguish between the two worlds.</p>
-<h2 id="section-128">The Ultimate Insight</h2>
-<p>Spending time in the problem space is an investment, while making something wrong in the solution space is a waste.</p>
-<p>Separate the two worlds. Explore the problem sufficiently, and then create the solution. This is not just about saving time; it is the only way to create the 'right thing'. And creating the right thing is the essence of programming.</p>
-<hr />
-    </article>
-
-    <footer>
-      <nav class="detail-neighbors" aria-label="Nearby entries">
-        <a rel="prev" href="cognitive-microscope.html">Previous · The Cognitive Microscope</a>
-        <a rel="next" href="data-as-foundation.html">Next · Data as the Foundation</a>
-      </nav>
-      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/TwoWorlds">Korean wiki source</a></p>
-    </footer>
-  </main>
+  <p><a href="https://toracle.github.io/books/thoughtful-programmer/patterns/two-worlds.html">Continue to the new address</a></p>
 </body>
 </html>

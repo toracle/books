@@ -3,102 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The 95 Percent Rule</title>
-  <link rel="canonical" href="https://toracle.github.io/books/thinking-developer/patterns/the95-percent-rule.html">
-  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/the95-percent-rule.html">
-  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/the95-percent-rule.html">
-  <link rel="stylesheet" href="../book.css">
+  <title>Continue to the new address</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/the95-percent-rule.html">
+  <script>
+    location.replace(document.querySelector('link[rel="canonical"]').href + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://toracle.github.io/books/thoughtful-programmer/patterns/the95-percent-rule.html"></noscript>
 </head>
 <body>
-  <nav class="topbar" aria-label="Pattern Atlas">
-    <a href="../?map=the95-percent-rule#pattern-map">Pattern Atlas</a>
-    <a href="../../ko/thinking-developer/patterns/the95-percent-rule.html" lang="ko" hreflang="ko">한국어</a>
-  </nav>
-
-  <main class="container detail">
-    <header class="book-header">
-      <h1>The 95 Percent Rule</h1>
-    </header>
-    <details class="contents">
-      <summary>On this page</summary>
-      <ol>
-          <li><a href="#section-8">The Story 1: The Migration Script Trap (Programming)</a></li>
-          <li><a href="#section-13">The Story 2: The Perfect Garden (Ordinary Life)</a></li>
-          <li><a href="#section-24">Context</a></li>
-          <li><a href="#section-35">Problem</a></li>
-          <li><a href="#section-50">Solution</a></li>
-          <li><a href="#section-70">Real Examples</a></li>
-          <li><a href="#section-79">Common Pitfalls</a></li>
-          <li><a href="#section-88">Connection to Other Patterns</a></li>
-          <li><a href="#section-95">Signs of Success</a></li>
-          <li><a href="#section-102">The Ultimate Insight</a></li>
-      </ol>
-    </details>
-
-    <article class="detail-text">
-<p>Pattern Language for Junior Developers - The Wisdom of Choosing Simplicity Over Abandoning the Last 5% of Automation</p>
-<h2 id="section-8">The Story 1: The Migration Script Trap (Programming)</h2>
-<p>A junior developer was writing a script to migrate a legacy DB to a new system. "95% is done. But the remaining 5% of data is the problem." He pointed to hundreds of lines of complex exception handling code. "I'm writing an algorithm to automatically correct about 50 data points that have arbitrary formats. I've been doing only this for three days."</p>
-<h2 id="section-13">The Story 2: The Perfect Garden (Ordinary Life)</h2>
-<p>Minsu and Hana are each cultivating a 'garden' in their yards.</p>
-<p><strong>Minsu’s Garden (The 100% Perfectionist):</strong> Min-su cannot tolerate even a single weed in the garden. He picks out even the tiniest blade of grass with tweezers from morning till evening. "I must create a perfect garden." However, Min-su did not have time to water the flowers or tend to the trees while pulling weeds. Min-su's garden had no weeds, but the owner became exhausted, and the flowers lost their vitality.</p>
-<p><strong>Hana’s Garden (The 95% Pragmatist):</strong> One weeds out only the large weeds. "If 95% is clean enough, that is sufficient. Think of the remaining 5% of small plants as part of the natural landscape." One saved the energy to pull weeds and instead planted new flowers and pruned the trees. One's garden was not perfectly smooth, but it always had flowers blooming and abundant vitality. One knew that one could value greater things when not obsessing over the final 5% of perfection.</p>
-<h2 id="section-24">Context</h2>
-<p>You are automating repetitive tasks or creating tools. Handling the first 90-95% of cases was easy and fast. However, the remaining few edge cases, irregular data, and parts requiring subjective judgment hold you back.</p>
-<p>Everyday situation: * They spend days saying, "It's perfect if only this is automated..." * Create a block larger than <code>if-else</code> than the main logic for exception handling. * I built an automation tool, but it is too complex, so my colleagues find it difficult to use. * We are captivated by the romance of "full automation."</p>
-<h2 id="section-35">Problem</h2>
-<p>'The cost to automate the last 5% is often more expensive than the other 95%.' Trying to automate this excessively causes the system's complexity to explode and maintenance to become impossible.</p>
-<h3 id="section-39">The Complexity Curve</h3>
-<p>The cost curve of automation is not linear, but exponential. * 0% → 80% automation: Very easy (Happy Path) * 80% → 95% automation: Moderate effort (Common Edge Cases) * 95% → 100% automation: Immense cost (Chaos, Human Judgment) The last 5% usually lacks regularity, requires contextual understanding, or depends on external factors. Trying to solve this with code results in the cost outweighing the benefit.</p>
-<h3 id="section-46">The Fragility of 100%</h3>
-<p>Logic forcibly fitted to cover even the last 5% is very brittle. If the data format changes even slightly, the entire script breaks. As a result, a "fully automated" tool loses trust and no one uses it.</p>
-<h2 id="section-50">Solution</h2>
-<p>'Choose intentional incompleteness in automation (Semi-Automation).' Let the machine handle the 95% it does well, and let humans handle the 5% they do well.</p>
-<h3 id="section-54">Principle 1: Distinguish the Goal</h3>
-<p>First, ask. 'Does this need to run without human intervention (Unattended)?' 1. YES (e.g., CI/CD Pipeline):' In this case, 100% automation is essential. Achieve 100% by strictly controlling the input. 2. NO (e.g., Migration, Report Gen):' If it is a tool where a person presses a button, it is wise to do only up to 95% and pass the rest with the instruction, 'You check the rest.'</p>
-<h3 id="section-59">Principle 2: The Human-in-the-Loop Pattern</h3>
-<p>The most powerful pattern is **"the machine drafts (Draft), and the human reviews/finalizes (Finalize)"<em>. </em> Process only what the machine is certain about, and put anything ambiguous into a "Review Needed" folder. This is much easier to create, more flexible, and results in higher quality than 100% automation.</p>
-<h3 id="section-63">Principle 3: Stop at the "Knee of the Curve"</h3>
-<p>On the effort vs. effect graph, stop at the point where the slope bends (Knee). If the remaining work is about 10 minutes or less, stopping the automation is economical.</p>
-<h3 id="section-66">Principle 4: Make the Manual Part Easy</h3>
-<p>Instead of giving up on automation, make the manual process easy. Aim for a friendly semi-automatic system, such as, "I saved the 50 unprocessed items in <code>review_needed.csv</code>. Open them, check, and run again."</p>
-<h2 id="section-70">Real Examples</h2>
-<h3 id="section-72">Example 1: The Daily Report</h3>
-<p>Automate the standard formatting, and implement a system that alerts and stops if strange formatting is found. A human intervention of just one minute can complete the report without complex parsers.</p>
-<h3 id="section-75">Example 2: Code Migration Tool</h3>
-<p>When converting Java code to Kotlin, use the IDE's automatic conversion feature, and have the developer manually correct only the few places where red lines (errors) appear. This is 10 times faster than a perfect converter.</p>
-<h2 id="section-79">Common Pitfalls</h2>
-<h3 id="section-81">"But Manual Work is Bad!"</h3>
-<p>Remember that the goal is not automation itself, but <strong>problem-solving</strong>. For one-off tasks or tasks with high cost, manual work is often the best option.</p>
-<h3 id="section-84">"I Can Fix This with One More Regex..."</h3>
-<p>That single regular expression might be the last straw that turns your code into an unmaintainable monster.</p>
-<h2 id="section-88">Connection to Other Patterns</h2>
-<ul>
-<li><strong><a href="working-first.html">Make It Work First</a></strong> - First, make it work even at 95%. Don't remain at 0% while striving for perfection. <em>Order</em></li>
-<li><strong><a href="artisan-mind.html">The Artisan’s Mind</a></strong> - Knowing where to stop is the artisan's sense. Look for practical value rather than mechanical perfection. "Mindfulness"</li>
-<li><strong><a href="tiny-experiment.html">A Tiny Experiment</a></strong> - Experiment on how long it will take to automate 5%, and if no quote comes out, give up. "Exploration"</li>
-<li><strong><a href="complexity-taming.html">Taming Complexity</a></strong> - Stopping at 95% is the core strategy for managing system complexity. "Regulation"</li>
-</ul>
-<h2 id="section-95">Signs of Success</h2>
-<ul>
-<li>The tools are simple and the code is short, making it easy to understand.</li>
-<li>Exception handling is clear so the user does not panic.</li>
-<li>The stress of debugging all night because of edge cases disappears.</li>
-<li>You receive feedback like, "It's not perfect, but it saves me 90% of my work, so it's very convenient."</li>
-</ul>
-<h2 id="section-102">The Ultimate Insight</h2>
-<p>The legendary programmer Tom Cargill's "90-90 Rule": <strong>"The first 90% of the code accounts for 90% of the development time. The remaining 10% of the code accounts for 90% of the remaining development time."</strong></p>
-<p>The last 5% is where the devil lives. Do not enter there. Instead, open up the <strong>beautiful manual interface</strong> for that 5%. That is how machines and humans cooperate harmoniously.</p>
-<hr />
-    </article>
-
-    <footer>
-      <nav class="detail-neighbors" aria-label="Nearby entries">
-        <a rel="prev" href="green-refuge.html">Previous · The Green Refuge</a>
-        <a rel="next" href="strong-center.html">Next · A Strong Center</a>
-      </nav>
-      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/The95PercentRule">Korean wiki source</a></p>
-    </footer>
-  </main>
+  <p><a href="https://toracle.github.io/books/thoughtful-programmer/patterns/the95-percent-rule.html">Continue to the new address</a></p>
 </body>
 </html>

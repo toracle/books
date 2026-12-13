@@ -3,107 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Augmented Investigation</title>
-  <link rel="canonical" href="https://toracle.github.io/books/thinking-developer/patterns/augmented-investigation.html">
-  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/augmented-investigation.html">
-  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/augmented-investigation.html">
-  <link rel="stylesheet" href="../book.css">
+  <title>Continue to the new address</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/augmented-investigation.html">
+  <script>
+    location.replace(document.querySelector('link[rel="canonical"]').href + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://toracle.github.io/books/thoughtful-programmer/patterns/augmented-investigation.html"></noscript>
 </head>
 <body>
-  <nav class="topbar" aria-label="Pattern Atlas">
-    <a href="../?map=augmented-investigation#pattern-map">Pattern Atlas</a>
-    <a href="../../ko/thinking-developer/patterns/augmented-investigation.html" lang="ko" hreflang="ko">한국어</a>
-  </nav>
-
-  <main class="container detail">
-    <header class="book-header">
-      <h1>Augmented Investigation</h1>
-    </header>
-    <details class="contents">
-      <summary>On this page</summary>
-      <ol>
-          <li><a href="#section-8">The Story 1: The Vague Question vs. The Context-Rich Inquiry (Programming)</a></li>
-          <li><a href="#section-23">The Story 2: The Doctor&#x27;s Appointment (Ordinary Life)</a></li>
-          <li><a href="#section-38">Context</a></li>
-          <li><a href="#section-51">Problem</a></li>
-          <li><a href="#section-59">Solution</a></li>
-          <li><a href="#section-84">Real Examples</a></li>
-          <li><a href="#section-94">Common Pitfalls</a></li>
-          <li><a href="#section-103">Connection to Other Patterns</a></li>
-          <li><a href="#section-110">Signs of Success</a></li>
-          <li><a href="#section-117">The Ultimate Insight</a></li>
-      </ol>
-    </details>
-
-    <article class="detail-text">
-<p>Pattern Language for Junior Developers - How to see through the core of a problem by providing clear clues to the AI partner, AI.</p>
-<h2 id="section-8">The Story 1: The Vague Question vs. The Context-Rich Inquiry (Programming)</h2>
-<p>Two developers, Minsu and Hana, are using ChatGPT to resolve a bug.</p>
-<p><strong>Minsu’s Questions (The Vague Prompt):</strong> Minsu asked the question in a hurry. "There is an error while sorting data in a list. Why is this happening?" ChatGPT listed general sorting methods and dozens of possible error lists. Minsu spent more time reading the long answer but it did not help him solve his actual problem.</p>
-<p><strong>Hana’s Questions (The Augmented Investigation):</strong> Hana provided three key pieces of information to the AI. 1. <strong>Intent:</strong> "I am trying to sort in descending order based on the user's points." 2. <strong>Context:</strong> She copied and pasted the core code containing the actual data structure and sorting logic. 3. <strong>Fact:</strong> "The message <code>TypeError: ...</code> appears in the console." ChatGPT immediately replied. "There are cases where the point values come in as strings. Add <code>parseInt</code>." Hana obtained a clear answer with just one question.</p>
-<h2 id="section-23">The Story 2: The Doctor's Appointment (Ordinary Life)</h2>
-<p>Minsu and Hana went to the hospital because they were not feeling well.</p>
-<p><strong>Minsu’s Consultation (The Vague Patient):</strong> Minsu sat in front of the doctor and said. "Doctor, I just don't feel well. What hurts?" The doctor had to ask Minsu numerous questions, taking his temperature, listening with a stethoscope, and what he had eaten recently. Minsu had to wait a long time at the hospital until the test results came out, and the prescription was also delayed.</p>
-<p><strong>Hana’s Consultation (The Augmented Inquiry):</strong> Hana organized her condition before entering the examination room. 1. <strong>Intention:</strong> "I want to cure the headache that started this morning." 2. <strong>Context:</strong> "I jogged while getting cold air last night, and this morning I drank stronger coffee than usual." 3. <strong>Fact:</strong> "My body temperature is 37.5 degrees, and I feel a throbbing sensation on the left temple." The doctor immediately pinpointed the cause after hearing a clear explanation. "It seems like a mild body ache reacted sensitively to caffeine." I was able to leave the examination room in just 5 minutes with an accurate diagnosis. I knew that clear clues maximize the expert's ability.</p>
-<h2 id="section-38">Context</h2>
-<p>Stuck while performing <a href="detective-work.html">Detective Work</a> or implementing a new feature. I tried to solve it myself, but time is being wasted, and I am in a situation where I want to ask AI (like ChatGPT) for help.</p>
-<p>Everyday situation: * "Why isn't it working?" only remains in my mind, which is distressing. * I feel that the answers given by the AI do not match my situation and feel contradictory. * I search for error messages on Google, but I find it difficult to connect them to my code, leaving me at a loss. * I don't have the energy to code because I spend too much time explaining the problem.</p>
-<p>Even with a <strong>omnipotent assistant</strong> by my side, I am struggling alone because I don't know how to communicate.</p>
-<h2 id="section-51">Problem</h2>
-<p>Asking questions without sufficient context and evidence causes AI hallucination and delays resolution.</p>
-<ul>
-<li>Lack of Information: The AI is not looking at your monitor. Information you do not tell it causes the AI to guess, and those guesses are highly likely to be wrong.</li>
-<li>Time Dissipation: You waste energy verifying ambiguous answers and asking follow-up questions.</li>
-<li>Disruption of Learning: If you do not receive an answer that precisely points out the cause of the problem, you will repeat the same mistake next time, and expertise will not grow.</li>
-</ul>
-<h2 id="section-59">Solution</h2>
-<p>Provide the AI with "what you are trying to do (intent)", "the actual code (context)", and "the error message (fact)" all at once to get a clear answer in a single go.</p>
-<p>This is an ‘Augmented Investigation’ technique that divides the cognitive load with the AI to increase the resolution of the solution.</p>
-<h3 id="section-65">Principle 1: The Trinity of Prompt</h3>
-<p>Be sure to include the following three things in your question. * Intent: What is the business goal or logical intention you are trying to achieve? * Code: The core source code containing the data structure and logic at the point where the problem occurs. * Error: The raw error message and stack trace that the system outputs.</p>
-<h3 id="section-71">Principle 2: Fact over Interpretation</h3>
-<p>Do not state your guess that it is "a permission issue." * Copy and paste the entire error message. Let the AI reason based on objective evidence, not your preconceptions (<a href="present-moment.html">The Present Moment</a>).</p>
-<h3 id="section-75">Principle 3: Minimum Viable Context</h3>
-<p>You do not need to provide thousands of lines of code. * Only provide the classes/functions, and the shape of the data related to the point where you suspect a problem. The sharper the context, the sharper the AI's answer.</p>
-<h3 id="section-79">Principle 4: Dialogue for Expertise</h3>
-<p>If you receive an answer, be sure to ask 'why' it behaves that way. * Ask AI, 'Why does this code solve my problem?' Make the AI's answer your implicit knowledge. Simply copying code is not augmented rhetoric.</p>
-<h2 id="section-84">Real Examples</h2>
-<h3 id="section-86">Example 1: The API Mystery</h3>
-<p><strong>Bad:</strong> "The API is not working." <strong>Good:</strong> "I am trying to update the user profile (intention), but I am getting a 403 Forbidden error in this controller code (context). Is there a permission policy I missed in the settings?"</p>
-<h3 id="section-90">Example 2: Logical Trap</h3>
-<p>When a complex regular expression does not work, giving the AI the desired matching result (intention), the current pattern (context), and the failed test case (fact) allowed it to find the correct answer in one minute.</p>
-<h2 id="section-94">Common Pitfalls</h2>
-<h3 id="section-96">"Assuming the AI knows your history"</h3>
-<p>Each chat session is independent. Provide the necessary context anew each time, but concisely.</p>
-<h3 id="section-99">Blindly Copying AI Code</h3>
-<p>Pasting code without understanding what the AI provided. This destroys the system's Wholeness and leads to bigger bugs later.</p>
-<h2 id="section-103">Connection to Other Patterns</h2>
-<ul>
-<li><strong><a href="detective-work.html">Detective Work</a></strong> - AugmentedInvestigation is a modern way of conducting an investigation with AI. <em>Investigation Tactics</em></li>
-<li><strong><a href="present-moment.html">The Present Moment</a></strong> - The core is to face and convey the raw fact of the error message. "Foundation"</li>
-<li><strong><a href="cognitive-microscope.html">The Cognitive Microscope</a></strong> - Through the AI's answer, you can discover the logical gaps in your thought process. "Discovery"</li>
-<li><strong><a href="thinking-mirror.html">A Mirror for Thinking</a></strong> - The conversation history with the AI becomes a fine mirror for excellent thinking in the future. "Record"</li>
-</ul>
-<h2 id="section-110">Signs of Success</h2>
-<ul>
-<li>You get the solution in one question: "Ah, this was the problem!"</li>
-<li>The time spent on debugging is drastically reduced, allowing you to focus more on essential design.</li>
-<li>Utilize the AI not just as a coding machine, but as an excellent code reviewer that points out logical flaws.</li>
-<li>In the process of explaining the problem, one also finds the answer themselves (RubberDucking).</li>
-</ul>
-<h2 id="section-117">The Ultimate Insight</h2>
-<p><strong>The quality of the question determines the quality of the answer, and your ability to ask questions reflects your cognitive ability.</strong></p>
-<p>The AI is not a magic wand, but a lens that amplifies your thinking. When it provides clear clues, the AI reflects the truth that was not visible to your eyes. Ask accurately and learn surely. That is the attitude of a clever craftsman living in the age of AI.</p>
-<hr />
-    </article>
-
-    <footer>
-      <nav class="detail-neighbors" aria-label="Nearby entries">
-        <a rel="prev" href="detective-work.html">Previous · Detective Work</a>
-        <a rel="next" href="root-hunting.html">Next · Hunting for Root Causes</a>
-      </nav>
-      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/AugmentedInvestigation">Korean wiki source</a></p>
-    </footer>
-  </main>
+  <p><a href="https://toracle.github.io/books/thoughtful-programmer/patterns/augmented-investigation.html">Continue to the new address</a></p>
 </body>
 </html>

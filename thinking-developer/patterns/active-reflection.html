@@ -3,108 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reflection in Action</title>
-  <link rel="canonical" href="https://toracle.github.io/books/thinking-developer/patterns/active-reflection.html">
-  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/active-reflection.html">
-  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/active-reflection.html">
-  <link rel="stylesheet" href="../book.css">
+  <title>Continue to the new address</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/active-reflection.html">
+  <script>
+    location.replace(document.querySelector('link[rel="canonical"]').href + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://toracle.github.io/books/thoughtful-programmer/patterns/active-reflection.html"></noscript>
 </head>
 <body>
-  <nav class="topbar" aria-label="Pattern Atlas">
-    <a href="../?map=active-reflection#pattern-map">Pattern Atlas</a>
-    <a href="../../ko/thinking-developer/patterns/active-reflection.html" lang="ko" hreflang="ko">한국어</a>
-  </nav>
-
-  <main class="container detail">
-    <header class="book-header">
-      <h1>Reflection in Action</h1>
-    </header>
-    <details class="contents">
-      <summary>On this page</summary>
-      <ol>
-          <li><a href="#section-8">The Story 1: The Blind Runner vs. The Conscious Runner (Programming)</a></li>
-          <li><a href="#section-19">The Story 2: The Jazz Improvisor (Ordinary Life)</a></li>
-          <li><a href="#section-30">Context</a></li>
-          <li><a href="#section-43">Problem</a></li>
-          <li><a href="#section-51">Solution</a></li>
-          <li><a href="#section-79">Real Examples</a></li>
-          <li><a href="#section-88">Common Pitfalls</a></li>
-          <li><a href="#section-101">Connection to Other Patterns</a></li>
-          <li><a href="#section-108">Signs of Success</a></li>
-          <li><a href="#section-115">The Ultimate Insight</a></li>
-      </ol>
-    </details>
-
-    <article class="detail-text">
-<p>Pattern Language for Junior Developers - How to Sharpen Expertise While Doing and Thinking Simultaneously</p>
-<h2 id="section-8">The Story 1: The Blind Runner vs. The Conscious Runner (Programming)</h2>
-<p>Two developers, Minsu and Hana, are working on 'server performance optimization'.</p>
-<p><strong>Minsu’s Practice (The Blind Performance):</strong> Minsu changes several settings to improve performance. "If I turn this option on, it will get faster, right? (Correction) No, it won't. Then should I try that option? (Correction)" Minsu acts mechanically. While acting, he is not aware of why he made those choices or what his feelings are when the result differs from his expectation. When the work is finished, Minsu is exhausted and cannot remember what was decisive. His experience has been 'evaporated'.</p>
-<p><strong>Hana’s Practice (The Active Reflection):</strong> Hana observes her state even as she types on the keyboard. "The reason I am changing this setting now is to lower the CPU utilization. (Conscious intention) Oh, but the result has actually gotten worse? This is a signal that my hypothesis is wrong. (Real-time detection)" Hana reflects while performing. She corrects her mistakes as soon as she discovers them and imprints the sensation of success onto her brain. For her, coding is not just a task but a highly psychological game where she and the system exchange information in real time.</p>
-<h2 id="section-19">The Story 2: The Jazz Improvisor (Ordinary Life)</h2>
-<p>Minsu and Hana are learning musical instruments as a hobby. Today's lesson is 'Jazz Improvisation', playing spontaneously without a set score.</p>
-<p><strong>Minsu’s Performance (The Memorized Lick):</strong> Minsu is eager to play the short phrase (Lick) he has memorized without mistakes. His eyes are fixed intently on the fretboard, and his ears are closed. After the performance, Minsu cannot remember what he played. "I just played as my hands led me." For Minsu, playing was like an uncontrollable storm.</p>
-<p><strong>Hana’s Performance (The Listening Player):</strong> The moment Hana makes a note, she hears the sound that resonates in the air. "Ah, that note was a little sharp. Let's make the next note softer." Hana has a 'third ear' that critiques her playing while she performs. If the sound is strange, she immediately adjusts the angle of her fingers and the rhythm. Hana knows that the process of real-time feedback and correction of her sound is the joy of playing.</p>
-<h2 id="section-30">Context</h2>
-<p>Performing specific tasks (coding, debugging, design) on <a href="craft-path.html">The Path of the Craft</a>. Focusing on <a href="present-moment.html">The Present Moment</a>, and practicing <a href="detective-work.html">Detective Work</a> or <a href="baby-steps.html">Baby Steps</a>.</p>
-<p>Everyday situation: * When working frantically, one does not know how time passed and feels like there is nothing left. * Only after the work is finished does one regret, "Ah, why did I do that then?" * It feels like you don't have a sense of proficiency and it is overwhelming as if you are doing everything for the first time. * Mistakes are repeated, but you fail to capture the 'decisive moment' when the mistake is made.</p>
-<p>You are sacrificing the living sensation of 'now' to reflect on 'later'.</p>
-<h2 id="section-43">Problem</h2>
-<p>If you separate 'practice' and 'reflection', you miss the subtle sensations and lessons that can only be felt in the field.</p>
-<ul>
-<li><strong>Hindsight Bias:</strong> After the work is finished, since you already know the result, it is difficult to objectively review the uncertain situation at the time. The illusion that "I knew it all along" blocks learning.</li>
-<li><strong>Delayed Learning:</strong> Without real-time feedback, you cannot prevent bad habits (Bad Practice) from becoming ingrained muscle memory.</li>
-<li><strong>Performance Degradation:</strong> You make mistakes because you do not notice that psychological states like tension or haste are lowering your performance.</li>
-</ul>
-<h2 id="section-51">Solution</h2>
-<p>Do not think about your actions, decisions, and the results that follow them consciously in 'later', but think about them 'while performing'.</p>
-<p>Donald Schön called this "Reflection-in-action". This is like a skilled surgeon being highly aware of the sensation of their fingertips while performing surgery.</p>
-<h3 id="section-57">Principle 1: Monitor Your Internal Dialogue</h3>
-<p>Keep asking and answering yourself while coding. * "Why am I changing this variable name right now?" * "What am I worrying about when I choose this library?" * When you become aware of your thought process as if broadcasting it live in your mind, the cognitive resolution of the brain increases dramatically.</p>
-<h3 id="section-63">Principle 2: Spot the Surprise</h3>
-<p>Make the moment when you get a result different from your expectation the 'golden time' for learning. * "Why isn't this working?" That feeling of bewilderment is the point where reflection is needed. * Pause your actions and analyze right there where your thoughts (Mental Model) and reality (Reality) diverge.</p>
-<h3 id="section-68">Principle 3: Feel the Flow and Tension</h3>
-<p>Observe your emotional state as data. * "I am feeling impatient right now. That's why I want to skip <a href="baby-steps.html">Baby Steps</a> and finish quickly." * Just by becoming aware of your emotions, you can prevent 80% of bad decision-making.</p>
-<h3 id="section-73">Principle 4: Real-time Correction</h3>
-<p>Reflect the results immediately in your actions. * "I felt that the code I just wrote is a bit messy. Let's invest just one minute right now to clean it up before going further." * Reflective thinking that is not postponed prevents the pain of massive refactoring that will occur later.</p>
-<h2 id="section-79">Real Examples</h2>
-<h3 id="section-81">Example 1: The Debugging Pivot</h3>
-<p>The moment you realize the reasoning chain is getting too long while catching a bug (<a href="short-leash.html">Keep Assumptions on a Short Leash</a>): "Wait, my assumptions are getting too complicated. Let's go back to base camp and re-verify the most certain facts." (Decision through reflection during action)</p>
-<h3 id="section-84">Example 2: The Design Shift</h3>
-<p>The moment you feel a sense of frustration while designing a class: "Why do I feel frustrated? Ah, this class is trying to do too many things. I need to split the responsibilities." (Real-time design change using emotion as a signal)</p>
-<h2 id="section-88">Common Pitfalls</h2>
-<h3 id="section-90">"I can't focus on both"</h3>
-<p>Initially, the cognitive load is very high. But with consistent practice, reflection becomes as natural as a musician listening to their own sound while playing an instrument.</p>
-<h3 id="section-93">Over-thinking</h3>
-<p>Action completely stopping while reflecting. * Reflection should not be a censor that hinders action, but rather a 'soft background music' that enhances the quality of the action.</p>
-<h3 id="section-97">Ignoring Intuition</h3>
-<p>Ignoring the inner voice that says "something feels wrong" and pushing forward only with logic. Intuition is the fastest real-time reflection signal sent by the brain. Cherish this.</p>
-<h2 id="section-101">Connection to Other Patterns</h2>
-<ul>
-<li><strong><a href="cognitive-microscope.html">The Cognitive Microscope</a></strong> - The cognitive lens used when performing ActiveReflection. <em>Tool</em></li>
-<li><strong><a href="thinking-mirror.html">A Mirror for Thinking</a></strong> - The snapshots of ActiveReflection come together to form a complete mirror of thought. <em>Record</em></li>
-<li><strong><a href="present-moment.html">The Present Moment</a></strong> - It is only possible to be aware of this very moment, not past regrets or future worries. <em>Premise</em></li>
-<li><strong><a href="tight-loop.html">A Tight Feedback Loop</a></strong> - A fast feedback loop is the best environment for inducing real-time reflection. <em>Catalyst</em></li>
-</ul>
-<h2 id="section-108">Signs of Success</h2>
-<ul>
-<li>Stopping yourself with an "Oops!" in the moment when making a mistake during work.</li>
-<li>Maintain composure by objectively observing your emotions (impatience, irritation, exhilaration).</li>
-<li>When asked "Why did you do that?", vividly answer with the concerns and reasoning behind your decision at that time.</li>
-<li>Perform the work by leading, adjusting, and continuously refining it in a rhythmic and elegant manner, like a skilled artisan.</li>
-</ul>
-<h2 id="section-115">The Ultimate Insight</h2>
-<p><strong>The greatest learning happens not after the action is finished, but in the hot field where the action is happening.</strong></p>
-<p>You are not just a machine that writes code. You are the supervisor that coordinates and directs your actions. Be aware of what your fingers and brain are doing in this very moment. One hour of coding while being aware will lead you to a higher place than 100 hours of labor spent while asleep.</p>
-<hr />
-    </article>
-
-    <footer>
-      <nav class="detail-neighbors" aria-label="Nearby entries">
-        <a rel="prev" href="thinking-mirror.html">Previous · A Mirror for Thinking</a>
-      </nav>
-      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/ActiveReflection">Korean wiki source</a></p>
-    </footer>
-  </main>
+  <p><a href="https://toracle.github.io/books/thoughtful-programmer/patterns/active-reflection.html">Continue to the new address</a></p>
 </body>
 </html>

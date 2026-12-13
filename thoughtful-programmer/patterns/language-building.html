@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building a Language</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/language-building.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/language-building.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/language-building.html">
+  <link rel="stylesheet" href="../book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Pattern Atlas">
+    <a href="../?map=language-building#pattern-map">Pattern Atlas</a>
+    <a href="../../ko/thoughtful-programmer/patterns/language-building.html" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>Building a Language</h1>
+    </header>
+    <details class="contents">
+      <summary>On this page</summary>
+      <ol>
+          <li><a href="#section-8">The Story 1: The Evolving Vocabulary (Programming)</a></li>
+          <li><a href="#section-30">The Story 2: The Barista&#x27;s Tongue (Ordinary Life)</a></li>
+          <li><a href="#section-41">Context</a></li>
+          <li><a href="#section-48">Problem</a></li>
+          <li><a href="#section-56">Solution</a></li>
+          <li><a href="#section-79">Real Examples</a></li>
+          <li><a href="#section-88">Common Pitfalls</a></li>
+          <li><a href="#section-97">Connection to Other Patterns</a></li>
+          <li><a href="#section-104">Signs of Success</a></li>
+          <li><a href="#section-111">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p>Pattern Language for Junior Developers - How to Program by Creating a Language for the Problem Domain</p>
+<h2 id="section-8">The Story 1: The Evolving Vocabulary (Programming)</h2>
+<p>Two developers, Minsu and Hana, are writing the code for the 'Order Processing System'.</p>
+<p><strong>Minsu’s Code (The Raw Primitives):</strong> Minsu's code is full of <code>if-else</code> and primitive data operations. "Process the order. Check inventory, make the payment, prepare the delivery..." However, when reading Minsu's code, the intention is not immediately clear. The meaning of the business is embedded in the <code>for</code> statements and array manipulation logic. The code is written in the language of the machine.</p>
+<p><strong>Hana’s Code (The Domain Story):</strong> Hana started differently. She first defined the business concepts as functions and methods.</p>
+<pre><code>order
+  .validate_inventory()
+  .process_payment()
+  .prepare_shipment()
+  .notify_customer()</code></pre>
+<p>"We are creating new words. We are creating a language for the problem domain." One followed the tradition of Lisp programmers. "Write the program toward the language while making the language toward the program." One code read like prose well-written in specialized vocabulary.</p>
+<h2 id="section-30">The Story 2: The Barista's Tongue (Ordinary Life)</h2>
+<p>Minsu and Hana are receiving barista training at a coffee shop.</p>
+<p><strong>Minsu’s Expression (The General Language):</strong> Minsu expresses the coffee taste in a very simple way. "This coffee is bitter and a little sour. It's hot." In Minsu's language, it is difficult to explain the subtle differences between this bean and that bean to a colleague or to devise specific strategies for extracting better taste. His language is too general.</p>
+<p><strong>Hana’s Expression (The Specialized Vocabulary):</strong> Hana learned the specialized terminology of baristas. "This bean has a rich 'body' in the 'brewing' process. The 'acidity' is in the orange family."</p>
+<h2 id="section-41">Context</h2>
+<p>Hana used terms like 'extraction yield' and 'roasting point' to precisely define the world of taste. These terms became the 'theory' Hana used to handle the complex problem of coffee, allowing her to communicate with colleagues without even the slightest error. Hana knew that specialized vocabulary enables specialized skill.</p>
+<p>You understand the importance of data structures through <a href="data-as-foundation.html">Data as the Foundation</a> and recognize the value of good naming through <a href="names-as-design.html">Naming as Design</a>. However, you feel the need for something higher-level that expresses the entire problem domain, beyond individual functions and data structures.</p>
+<h2 id="section-48">Problem</h2>
+<p>Only the primitive elements of a general-purpose language are not sufficient to naturally express the problem domain.</p>
+<ul>
+<li>Python, Java, JavaScript, etc., are designed to solve all problems, so they are too general to express a 'specific problem'.</li>
+<li>If the business logic gets buried in implementation details (for, if, append), the intention is lost.</li>
+<li>If the vocabulary between domain experts and developers differs, the communication cost increases exponentially.</li>
+</ul>
+<h2 id="section-56">Solution</h2>
+<p>'Approach programming as the process of creating a language to express problems.'</p>
+<p>This is the way Lisp programmers have done for decades: first create a language that can express problems well, and then write the solution in that language.</p>
+<h3 id="section-62">Principle 1: Programming as Theory Building</h3>
+<p>Peter Naur said, 'Programming is not just writing code, but building a theory about the problem domain.' Code is just an implementation of that theory, and the real value lies in the theory of understanding the problem and creating the vocabulary.</p>
+<h3 id="section-65">Principle 2: Bottom-Up Language Construction</h3>
+<p>Build the language from the bottom up. 1. Level 0: Primitive operations (filter, map) 2. Level 1: Defining domain concepts (<code>is_overdue</code>, <code>is_urgent</code>) 3. Level 2: Domain Language Synthesis (<code>urgent_overdue_tasks</code>) 4. Level 3: Problem Solving</p>
+<h3 id="section-72">Principle 3: Domain Vocabulary as Functions</h3>
+<p>Turn the words of the problem area into functions. Readability and maintainability are maximized when the code consists of words that domain experts can understand.</p>
+<h3 id="section-75">Principle 4: Two Languages - Problem and Solution</h3>
+<p>Remember <a href="two-worlds.html">The Two Worlds of Problem and Solution</a>. The language of the problem space (domain concepts) and the language of the solution space (technical abstraction) should be clearly separated, but both should be richly built.</p>
+<h2 id="section-79">Real Examples</h2>
+<h3 id="section-81">Example 1: Test DSL - RSpec</h3>
+<p>RSpec makes tests read as a specification, such as "The user authenticates with the correct password." This is a new language for writing tests.</p>
+<h3 id="section-84">Example 2: Rails - Convention over Configuration</h3>
+<p>Rails created its own language for web development. By expressing intent in a declarative language, the framework handles the complex details.</p>
+<h2 id="section-88">Common Pitfalls</h2>
+<h3 id="section-90">"Let's Build a Framework First!"</h3>
+<p>Do not try to build from a giant framework before fully understanding the problem. The language should grow incrementally as needed (<a href="organic-growth.html">Organic Growth</a>).</p>
+<h3 id="section-93">"DSL for Everything!"</h3>
+<p>Creating a unique language for everything increases the learning curve and maintenance burden. Remember <a href="the95-percent-rule.html">The 95 Percent Rule</a> and stop at the appropriate point.</p>
+<h2 id="section-97">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="data-as-foundation.html">Data as the Foundation</a></strong> - This is the process of determining the nouns of the language. A solid data structure is the start of a good language. <em>Foundation</em></li>
+<li><strong><a href="living-vocabulary.html">A Living Vocabulary</a></strong> - The language is not fixed; it must live and evolve with the system as it grows. 'Continuous Refinement'</li>
+<li><strong><a href="names-as-design.html">Naming as Design</a></strong> - The specific act of creating a language is fundamentally the design activity of 'naming'. 'Core Tool'</li>
+<li><strong><a href="complexity-taming.html">Taming Complexity</a></strong> - A well-designed domain-specific language tames complexity by transforming complex business logic into simple sentences. 'Goal'</li>
+</ul>
+<h2 id="section-104">Signs of Success</h2>
+<ul>
+<li>When you read the code, you hear the business story.</li>
+<li>The conversation with the domain expert is directly reflected in the code.</li>
+<li>It becomes self-documenting code that requires almost no comments.</li>
+<li>When adding new features, it is added naturally, as if extending the language.</li>
+</ul>
+<h2 id="section-111">The Ultimate Insight</h2>
+<p>'Programming = Creating a language + Expressing with that language'</p>
+<p>General-purpose programming languages are just materials. The real art is creating the language of the problem domain with these materials. If you create a language that expresses the problem well, the solution naturally follows.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="Nearby entries">
+        <a rel="prev" href="data-as-foundation.html">Previous · Data as the Foundation</a>
+        <a rel="next" href="names-as-design.html">Next · Naming as Design</a>
+      </nav>
+      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/LanguageBuilding">Korean wiki source</a></p>
+    </footer>
+  </main>
+</body>
+</html>

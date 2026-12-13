@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>문제로 향하는 직선 경로</title>
+  <link rel="canonical" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/direct-path.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/direct-path.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/direct-path.html">
+  <link rel="stylesheet" href="../../../thoughtful-programmer/book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="패턴 지도">
+    <a href="../?map=direct-path#pattern-map">패턴 지도</a>
+    <a href="../../../thoughtful-programmer/patterns/direct-path.html" lang="en" hreflang="en">English</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>문제로 향하는 직선 경로</h1>
+    </header>
+    <details class="contents">
+      <summary>이 글의 목차</summary>
+      <ol>
+          <li><a href="#section-8">The Story 1: The Maze of Indirection (Programming)</a></li>
+          <li><a href="#section-19">The Story 2: The Shortcut Home (Ordinary Life)</a></li>
+          <li><a href="#section-30">Context</a></li>
+          <li><a href="#section-43">Problem</a></li>
+          <li><a href="#section-51">Solution</a></li>
+          <li><a href="#section-74">Real Examples</a></li>
+          <li><a href="#section-83">Common Pitfalls</a></li>
+          <li><a href="#section-92">Connection to Other Patterns</a></li>
+          <li><a href="#section-99">Signs of Success</a></li>
+          <li><a href="#section-106">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p><em>주니어 개발자들을 위한 패턴 언어 - 복잡한 미로를 걷어내고 문제와 해결책 사이의 최단 거리를 찾는 법</em></p>
+<h2 id="section-8">The Story 1: The Maze of Indirection (Programming)</h2>
+<p>두 명의 개발자, 민수와 하나가 '사용자 이름 조회' 기능을 구현하고 있다.</p>
+<p><strong>민수의 설계 (The Maze):</strong> 민수는 "확장성"을 중요하게 생각했다. 그는 <code>UserDTO</code>를 정의하고, <code>IUserRepository</code> 인터페이스와 구현체, <code>IUserService</code> 인터페이스와 구현체를 각각 만들었다. 단순히 DB에서 이름 하나 가져오는데 5개의 파일과 10개의 메서드 호출이 얽혀 있었다. 나중에 버그가 생겼을 때, 민수는 데이터가 어디서 어떻게 변하는지 찾기 위해 수많은 파일을 넘나들며 길을 잃었다.</p>
+<p><strong>하나의 설계 (The Straight Line):</strong> 하나는 "명확함"을 선택했다. "지금은 복잡한 추상화가 필요 없어. 그냥 컨트롤러에서 필요한 데이터를 바로 가져오자." 하나는 불필요한 인터페이스와 추상 레이어를 걷어냈다. 입력(Request)이 들어오면 바로 데이터(DB)에 접근하여 결과(Response)를 내보내는 직선 경로를 만들었다. 코드는 단 몇 줄뿐이었고, 누가 읽어도 흐름이 한눈에 보였다. 하나는 나중에 정말로 확장이 필요할 때 레이어를 나누기로 했다.</p>
+<h2 id="section-19">The Story 2: The Shortcut Home (Ordinary Life)</h2>
+<p>민수와 하나는 낯선 도시에서 숙소를 찾아가고 있다.</p>
+<p><strong>민수의 경로 (The Official Route):</strong> 민수는 내비게이션이 알려주는 대로만 가려 한다. 내비게이션은 일방통행로와 큰 교차로를 거쳐 길게 돌아가는 경로를 안내했다. "규칙대로 가야 안전해." 민수는 수많은 신호등에 걸리고 복잡한 일방통행 표시를 확인하느라 진을 다 뺐다. 분명 바로 눈앞에 숙소 건물이 보이는데도, 민수는 차를 돌려 멀리 우회해야만 했다.</p>
+<p><strong>하나의 경로 (The Direct Path):</strong> 하나는 차를 세우고 지도를 직접 살폈다. "저기 골목길 하나만 지나면 바로 숙소 주차장이 나오는데?" 하나는 복잡한 우회로 대신 보행자 통로와 연결된 짧은 지름길을 택했다. 불필요한 신호 대기 없이 하나는 2분 만에 숙소에 도착했다. 목적지가 눈앞에 보일 때는 복잡한 절차보다 직선의 경로가 가장 강력한 지혜임을 하나는 알고 있었다.</p>
+<h2 id="section-30">Context</h2>
+<p><a href="strong-center.html">강한 중심</a>를 중심으로 기능을 구현하고 있다. <a href="clean-isolation.html">깨끗한 격리</a>을 위해 의존성을 관리하려고 노력 중이다. 하지만 어느 순간부터 코드가 너무 많은 레이어와 "위임(Delegation)"으로 가득 차기 시작한다.</p>
+<p>일상적인 상황: * 코드 한 줄을 고치기 위해 5개 이상의 파일을 열어야 한다. * "이 인터페이스의 실제 구현체가 어디 있지?"를 찾느라 시간을 다 쓴다. * 단순히 값을 전달하기만 하는 '깡통' 메서드들이 너무 많다. * "나중에 필요할 것 같아서" 미리 레이어를 나누어 두었다.</p>
+<p>당신은 지금 <strong>미래의 유령</strong>과 싸우느라, 현재의 명확함을 희생하고 있다.</p>
+<h2 id="section-43">Problem</h2>
+<p><strong>과도한 간접성(Indirection)과 레이어는 시스템의 흐름을 가리고 인지 부하를 높인다.</strong></p>
+<ul>
+<li><strong>흐름의 파편화:</strong> 데이터가 어떻게 변하는지 추적하기가 매우 힘들어진다.</li>
+<li><strong>수정의 고통:</strong> 필드 하나를 추가하려면 모든 레이어(DTO, Mapper, Service 등)를 고쳐야 한다.</li>
+<li><strong>가짜 추상화:</strong> 구현체가 하나뿐인 인터페이스는 추상화가 아니라 장애물일 뿐이다.</li>
+</ul>
+<h2 id="section-51">Solution</h2>
+<p><strong>입력에서 출력에 이르는 경로를 가리는 불필요한 레이어를 제거하고, 가능한 한 직접적으로 표현하라.</strong></p>
+<p>추상화는 공짜가 아니다. 그 비용을 지불할 가치가 있을 때만 도입하라.</p>
+<h3 id="section-57">Principle 1: Eliminate Empty Layers (깡통 레이어 제거)</h3>
+<p>단순히 다음 단계로 넘겨주기만 하는 클래스나 서비스는 과감히 삭제하라. * 비즈니스 로직이 없는 Service 레이어는 필요 없다. * Controller에서 Repository를 직접 호출하는 것이 죄는 아니다. 단순한 CRUD라면 그것이 더 명확하다.</p>
+<h3 id="section-62">Principle 2: Value Clarity over "Best Practices" (관행보다 명확성)</h3>
+<p>"레이어드 아키텍처는 반드시 n계층이어야 한다"는 교과서적 원칙에 얽매이지 마라. * 당신의 프로젝트 규모와 복잡성에 맞는 경로를 찾아라. * 복잡함은 필요할 때 도입해도 늦지 않다(<a href="organic-growth.html">유기적 성장</a>).</p>
+<h3 id="section-67">Principle 3: Short Feedback Path (짧은 피드백 경로)</h3>
+<p>코드의 경로가 짧을수록 <a href="tight-loop.html">촘촘한 피드백 루프</a>가 쉬워진다. 확인해야 할 파일이 적을수록 실수를 더 빨리 발견할 수 있다.</p>
+<h3 id="section-70">Principle 4: Flatten the Abstraction (추상화 납작하게 만들기)</h3>
+<p>너무 깊은 상속 구조나 중첩된 함수 호출을 경계하라. 호출이 3단계 이상 깊어진다면 그것을 하나로 합칠 수 없는지 검토하라.</p>
+<h2 id="section-74">Real Examples</h2>
+<h3 id="section-76">Example 1: Implementation-only Interface</h3>
+<p>구현체가 하나뿐인데 인터페이스를 만드는 관행을 깨고, 직접 클래스를 사용한다. 나중에 정말 필요할 때 인터페이스를 추출한다.</p>
+<h3 id="section-79">Example 2: Data Transformation Hell</h3>
+<p>Entity를 DTO로, 다시 VO로 매번 복사하는 대신, 꼭 필요한 경우에만 최소한의 변환을 수행하여 경로를 단순화한다.</p>
+<h2 id="section-83">Common Pitfalls</h2>
+<h3 id="section-85">"But I need to hide implementation!"</h3>
+<p>구현을 숨기는 목적은 변경의 영향을 줄이기 위해서다. 그런데 레이어를 너무 많이 만들어 오히려 모든 레이어를 다 고쳐야 한다면, 그것은 설계 실패다.</p>
+<h3 id="section-88">Fear of "Dirty" Controller</h3>
+<p>"컨트롤러에 로직이 있으면 안 돼!"라는 강박 때문에 5줄짜리 로직을 위해 새로운 서비스를 만드는 것은 과도한 간접성이다.</p>
+<h2 id="section-92">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="organic-growth.html">유기적 성장</a></strong> - 처음엔 DirectPath로 시작하고, 복잡성이 자라나면 레이어를 분화시키십시오. <em>성장 순서</em></li>
+<li><strong><a href="tight-loop.html">촘촘한 피드백 루프</a></strong> - 경로가 짧아야 피드백이 빨라집니다. <em>상호 작용</em></li>
+<li><strong><a href="clean-isolation.html">깨끗한 격리</a></strong> - 격리를 위해 레이어를 만들지만, 그 레이어가 흐름을 방해해서는 안 됩니다. <em>균형</em></li>
+<li><strong><a href="data-as-foundation.html">토대로서의 데이터</a></strong> - 데이터가 흐르는 길을 깨끗하게 닦는 것이 DirectPath의 목표입니다. <em>기반</em></li>
+</ul>
+<h2 id="section-99">Signs of Success</h2>
+<ul>
+<li>전체 코드의 파일 개수가 줄어든다.</li>
+<li>기능을 수정할 때 수정해야 하는 파일의 범위가 좁아진다.</li>
+<li>코드를 처음 보는 사람이 데이터의 흐름을 1분 안에 파악한다.</li>
+<li>불필요한 보일러플레이트 코드가 사라진다.</li>
+</ul>
+<h2 id="section-106">The Ultimate Insight</h2>
+<p><strong>가장 완벽한 설계는 더 보태 것이 없을 때가 아니라, 더 뺄 것이 없을 때 완성된다.</strong> (생텍쥐페리)</p>
+<p>추상화라는 미로를 만드느라 에너지를 낭비하지 마십시오. 문제와 해결책을 잇는 가장 짧고 투명한 길을 만드십시오. 그 길 위에서 코드는 가장 강력한 힘을 발휘합니다.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="다음 읽을 글">
+        <a rel="prev" href="organic-growth.html">이전 · 유기적 성장</a>
+        <a rel="next" href="safety-net.html">다음 · 안전망</a>
+      </nav>
+      <p><a href="../#inventory">패턴 목록</a> · <a href="https://wiki.wooridle.net/DirectPath">위키 원문</a></p>
+    </footer>
+  </main>
+</body>
+</html>

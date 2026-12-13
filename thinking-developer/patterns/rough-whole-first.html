@@ -3,106 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Rough Whole First</title>
-  <link rel="canonical" href="https://toracle.github.io/books/thinking-developer/patterns/rough-whole-first.html">
-  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/rough-whole-first.html">
-  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/rough-whole-first.html">
-  <link rel="stylesheet" href="../book.css">
+  <title>Continue to the new address</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/rough-whole-first.html">
+  <script>
+    location.replace(document.querySelector('link[rel="canonical"]').href + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://toracle.github.io/books/thoughtful-programmer/patterns/rough-whole-first.html"></noscript>
 </head>
 <body>
-  <nav class="topbar" aria-label="Pattern Atlas">
-    <a href="../?map=rough-whole-first#pattern-map">Pattern Atlas</a>
-    <a href="../../ko/thinking-developer/patterns/rough-whole-first.html" lang="ko" hreflang="ko">한국어</a>
-  </nav>
-
-  <main class="container detail">
-    <header class="book-header">
-      <h1>The Rough Whole First</h1>
-    </header>
-    <details class="contents">
-      <summary>On this page</summary>
-      <ol>
-          <li><a href="#section-8">The Story 1: The Dashboard Sketch (Programming)</a></li>
-          <li><a href="#section-19">The Story 2: The IKEA Table (Ordinary Life)</a></li>
-          <li><a href="#section-30">Context</a></li>
-          <li><a href="#section-41">Problem</a></li>
-          <li><a href="#section-49">Solution</a></li>
-          <li><a href="#section-71">Real Examples</a></li>
-          <li><a href="#section-80">Common Pitfalls</a></li>
-          <li><a href="#section-91">Connection to Other Patterns</a></li>
-          <li><a href="#section-98">Signs of Success</a></li>
-          <li><a href="#section-105">The Ultimate Insight</a></li>
-      </ol>
-    </details>
-
-    <article class="detail-text">
-<p>Pattern Language for Junior Developers - How to Refine from a Crude Whole Rather Than Perfect Pieces</p>
-<h2 id="section-8">The Story 1: The Dashboard Sketch (Programming)</h2>
-<p>Two developers, Minsu and Hana, are developing a 'dashboard screen'.</p>
-<p><strong>Minsu’s Approach (The Jigsaw Puzzle):</strong> Minsu is a perfectionist. He began by making the 'User Profile' component in the top left perfectly. He meticulously refined the shadow value of the avatar image and the border thickness over two days. However, when assembling the entire dashboard, he realized that the profile component was too large and left no space for other charts. Minsu had to carve away the pieces he had painstakingly made.</p>
-<p><strong>Hana’s Approach (The Sketch):</strong> Hana started like a painter. First, she filled the entire screen with four empty boxes to establish the overall composition. She first checked if the empty space and arrangement were harmonious, and then replaced them with real code one by one. Hana did not need to carve away any pieces at all. The system existed as a 'whole' from the beginning and was merely <strong>differentiated</strong> more precisely as time passed.</p>
-<h2 id="section-19">The Story 2: The IKEA Table (Ordinary Life)</h2>
-<p>Minsu and Hana are assembling a dining table to use at home.</p>
-<p><strong>Minsu’s Assembly (The Tight Bolt):</strong> Minsu wanted to fasten everything tightly according to the manual. He inserted the first leg into the frame and tightened the screws all the way. "It must not wobble." However, when he tried to assemble the fourth leg and cover it with the tabletop, there was a slight misalignment in the holes. Because he tightened the screws too early, the frame did not move flexibly, and Minsu had to loosen all the screws again to fit the tabletop.</p>
-<p><strong>Hana’s Assembly (The Soft Fastening):</strong> Hana acted differently. She slightly turned the screws by hand to loosely place them. The legs swayed a little, but this created some buffer space. When she placed the tabletop, the loose legs moved slightly and fit perfectly into the holes of the tabletop. Only after confirming that all the pieces were in place did Hana tighten all the screws firmly. Hana knew that the art was about moving from a 'loose whole' to 'tight parts'.</p>
-<h2 id="section-30">Context</h2>
-<p>We are building the system while practicing <a href="organic-growth.html">Organic Growth</a>. We have caught <a href="strong-center.html">A Strong Center</a>, but we are wondering how to start the expansion from the center. This applies to all situations where you are creating some kind of structure, not just coding, but also assembling furniture or writing.</p>
-<p>Everyday situations: * A single small feature is perfect, but when put together, it feels awkward or the architecture is tangled. * We feel tempted by the urge to say, "Let's just build this properly first and move on to the next thing." * Spend too much time on details (UI pixels, specific algorithm optimization) in the early stages of the project. * Because we cannot see the big picture, a situation arises where we have to make large structural changes later.</p>
-<h2 id="section-41">Problem</h2>
-<p><strong>If you perfect a part too early (Hardened), the flexibility needed to achieve overall Wholeness disappears.</strong></p>
-<ul>
-<li><strong>Lack of Flexibility:</strong> If the pieces solidify too early, it becomes very difficult to modify them to fit the overall structure later.</li>
-<li><strong>Cost of Rework:</strong> Like an IKEA table, if the whole thing doesn't fit later, you have to take everything apart from the beginning.</li>
-<li><strong>Delayed Feedback:</strong> If we can only see the "true overall appearance" in the later stages of the project, we discover fatal structural flaws too late.</li>
-</ul>
-<h2 id="section-49">Solution</h2>
-<p><strong>Rather than perfect parts, first create the "overall structure," and gradually branch out the details while the fasteners are loose (Soft Fastening).</strong></p>
-<p>Christopher Alexander emphasized that the development of living organisms is not about assembling cells, but about the whole, the embryo, gradually dividing to form organs.</p>
-<h3 id="section-55">Principle 1: Meta-Planning with TODO.md</h3>
-<p>Before starting to code, you must create a <strong>TODO.md</strong> file to map out the entire work. The act of listing what needs to be done and setting priorities is the first differentiation process in understanding the overall system.</p>
-<h3 id="section-58">Principle 2: Soft Fastening</h3>
-<p>Do not 'finalize' the code from the beginning. * Create the interface but fill the internal implementation with mocks. * Keep the coupling loose until the relationships between classes are finalized. * Leave space that can 'change later' to achieve overall balance.</p>
-<h3 id="section-64">Principle 3: Embryonic Growth</h3>
-<p>The system must be the 'whole' from the beginning. First secure the <strong>Walking Skeleton</strong> from input to output, even if it is very simple and has almost no functionality.</p>
-<h3 id="section-67">Principle 4: Differentiation over Assembly</h3>
-<p>Do not bring pieces from the outside and attach them; divide from the inside. First create a massive class, and only when its interior becomes complex, then split the class. This is the difference between Assembly and Differentiation.</p>
-<h2 id="section-71">Real Examples</h2>
-<h3 id="section-73">Example 1: IKEA Furniture Assembly</h3>
-<p>Not tightening all the parts at once with a screw. The act of checking the overall horizontal alignment and holes before finally tightening them firmly is the basis of engineering.</p>
-<h3 id="section-76">Example 2: Web Dashboard</h3>
-<p>Minsu tries to determine the shadow value of the profile picture in the top left, but first places four empty boxes across the entire screen. Only after the entire layout is finalized does he fill them in one by one with real components.</p>
-<h2 id="section-80">Common Pitfalls</h2>
-<h3 id="section-82">"Premature Hardening"</h3>
-<p>Fixing the library or the DB schema too early. * Maintain the state of a 'flexible screw' until the rough whole is sufficiently verified.</p>
-<h3 id="section-86">"It looks unprofessional"</h3>
-<p>The fear of showing a rough state. * Explain that this is not an unfinished piece, but a growing, living whole.</p>
-<h2 id="section-91">Connection to Other Patterns</h2>
-<ul>
-<li><strong><a href="organic-growth.html">Organic Growth</a></strong> - RoughWholeFirst explains the specific way (differentiation) organic growth occurs. <em>Mechanism</em></li>
-<li><strong><a href="strong-center.html">A Strong Center</a></strong> - The point that must be subdivided first within the rough whole is the strong center. <em>Priority</em></li>
-<li><strong><a href="working-first.html">Make It Work First</a></strong> - Even if it is clumsy, it must work to be truly whole. "Prerequisite"</li>
-<li><strong><a href="designing-in-the-run.html">Designing in the Running System</a></strong> - Adjust the details while looking at the site with loose screws. "Practice"</li>
-</ul>
-<h2 id="section-98">Signs of Success</h2>
-<ul>
-<li>The overall layout and data flow are already established at the beginning of the project.</li>
-<li>Even if the details change, respond lightly with "Ah, then I just need to change the contents of that box."</li>
-<li>The awkwardness of "it doesn't fit" that occurs in the "assembly" stage disappears.</li>
-<li>The coding process becomes rhythmic and enjoyable, like assembling furniture.</li>
-</ul>
-<h2 id="section-105">The Ultimate Insight</h2>
-<p><strong>Patterns and principles are not confined to the code. They are universal principles of how things are made.</strong></p>
-<p>The truth is the same when assembling IKEA furniture or designing a large-scale system. Look at the whole first, keep the screws loose, and only when everything is harmonious should you tie it tightly. The craftsman's touch is always towards the whole from the parts.</p>
-<hr />
-    </article>
-
-    <footer>
-      <nav class="detail-neighbors" aria-label="Nearby entries">
-        <a rel="prev" href="strong-center.html">Previous · A Strong Center</a>
-        <a rel="next" href="organic-growth.html">Next · Organic Growth</a>
-      </nav>
-      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/RoughWholeFirst">Korean wiki source</a></p>
-    </footer>
-  </main>
+  <p><a href="https://toracle.github.io/books/thoughtful-programmer/patterns/rough-whole-first.html">Continue to the new address</a></p>
 </body>
 </html>

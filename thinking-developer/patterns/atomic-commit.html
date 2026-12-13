@@ -3,103 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>An Atomic Commit</title>
-  <link rel="canonical" href="https://toracle.github.io/books/thinking-developer/patterns/atomic-commit.html">
-  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/atomic-commit.html">
-  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/atomic-commit.html">
-  <link rel="stylesheet" href="../book.css">
+  <title>Continue to the new address</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/atomic-commit.html">
+  <script>
+    location.replace(document.querySelector('link[rel="canonical"]').href + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://toracle.github.io/books/thoughtful-programmer/patterns/atomic-commit.html"></noscript>
 </head>
 <body>
-  <nav class="topbar" aria-label="Pattern Atlas">
-    <a href="../?map=atomic-commit#pattern-map">Pattern Atlas</a>
-    <a href="../../ko/thinking-developer/patterns/atomic-commit.html" lang="ko" hreflang="ko">한국어</a>
-  </nav>
-
-  <main class="container detail">
-    <header class="book-header">
-      <h1>An Atomic Commit</h1>
-    </header>
-    <details class="contents">
-      <summary>On this page</summary>
-      <ol>
-          <li><a href="#section-8">The Story 1: The Giant Bundle vs. The Clean History (Programming)</a></li>
-          <li><a href="#section-25">The Story 2: The Laundry Day (Ordinary Life)</a></li>
-          <li><a href="#section-40">Context</a></li>
-          <li><a href="#section-53">Problem</a></li>
-          <li><a href="#section-64">Solution</a></li>
-          <li><a href="#section-91">Real Examples</a></li>
-          <li><a href="#section-107">Common Pitfalls</a></li>
-          <li><a href="#section-120">Connection to Other Patterns</a></li>
-          <li><a href="#section-127">Signs of Success</a></li>
-          <li><a href="#section-134">The Ultimate Insight</a></li>
-      </ol>
-    </details>
-
-    <article class="detail-text">
-<p>Pattern Language for Junior Developers - Recording Changes in Meaningful and Safe Units</p>
-<h2 id="section-8">The Story 1: The Giant Bundle vs. The Clean History (Programming)</h2>
-<p>Two developers, Minsu and Hana, are trying to complete the 'shopping cart feature' and submit the code (Commit).</p>
-<p><strong>Minsu’s Commits (The Big Bang):</strong> Minsu wrote code all day. He changed variable names, fixed bugs, added new features, and deleted unnecessary comments. Just before leaving work, he committed 40 files at once. * Commit Message: <code>장바구니 기능 완성 및 버그 수정</code> Later, a colleague asked, "Minsu, it seems the bug you fixed might be causing problems elsewhere. Can we revert just that part?" Minsu was flustered. "Hmm... it seems difficult to separate just that part because it's mixed with other code..."</p>
-<p><strong>Hana’s Commits (Atomic Steps):</strong> Hana proceeded by breaking down the work. 1. Change the variable name <code>cart</code> to <code>shoppingCart</code> (commit: <code>refactor: 장바구니 변수명 명확화</code>) 2. Add the shopping cart total calculation logic (Commit: <code>feat: 장바구니 합계 계산 기능 구현</code>) 3. Fix the bug where the incorrect discount rate was applied (Commit: <code>fix: VIP 할인율 5% -&gt; 10% 수정</code>) She checked and committed the tests after each step. If a problem was found in bug fixes later, she could revert only that commit in just one second.</p>
-<h2 id="section-25">The Story 2: The Laundry Day (Ordinary Life)</h2>
-<p>Minsu and Hana are doing their laundry from home.</p>
-<p><strong>Minsu’s Laundry (The Mixed Load):</strong> Minsu put all the clothes in the laundry basket into the washing machine all at once. White towels, black jeans, and delicate silk shirts were mixed together and spun. After the washing finished, Minsu was shocked. The water that leaked from the jeans stained the white towels blue, and the silk shirts were ruined. By the time he realized what went wrong, it was already too late.</p>
-<p><strong>Hana’s Laundry (The Sorted Cycle):</strong> Hana divided the laundry by type and ran the washing machine three times. 1. Gathered only the white towels and did a high-temperature wash. 2. Gathered only the colored outerwear and did a standard wash. 3. Gathered only the delicate garments and did a wool course wash. Hana checked and organized the status every time each washing cycle ended. Thanks to this, the fabrics were not damaged, and it was much easier to find the clothes later. Hana knew that processing the work in meaningful units was the way to maintain the overall quality.</p>
-<h2 id="section-40">Context</h2>
-<p>You are implementing the functionality by stepping on <a href="baby-steps.html">Baby Steps</a>. Now it is time to record the written code in the repository.</p>
-<p>In everyday situations: * When leaving work, you commit everything at once with "Today's work." * Words like <code>and</code>, <code>also</code>, <code>fixed many things</code> frequently appear in commit messages. * Refactoring and feature additions are mixed together in a single commit. * It becomes difficult to find or revert only specific changes later.</p>
-<p>You are currently treating the code as a <strong>huge lump</strong>, and the past record is becoming a burden for the future.</p>
-<h2 id="section-53">Problem</h2>
-<p><strong>A giant commit mixed with multiple changes makes collaboration and maintenance impossible.</strong></p>
-<p>If a commit is not "Atomic," the following problems arise: * <strong>Review Pain:</strong> When a colleague reviews the code, it is difficult to distinguish what the core functionality is and what is just a simple typo correction. * <strong>Irreversible Selective Undo:</strong> Even if you want to revert only bug fixes while keeping the feature implementation, it is impossible because the code is mixed. * <strong>Conflict Resolution Hell:</strong> The larger the commit, the higher the probability of conflict with other people's code, and it becomes more complicated to resolve. * Loss of Reliability: If a single commit does not compile or tests fail, that record is worthless.</p>
-<h2 id="section-64">Solution</h2>
-<p>Let a single commit contain only "one complete and consistent change."</p>
-<p>An Atomic Commit is the minimum unit that transitions the system from one stable state to another.</p>
-<h3 id="section-70">Principle 1: One Commit, One Purpose</h3>
-<p>A single commit should tell only one story. * Do not mix refactoring and feature additions. Refactor first, commit, and then add the feature. * Separate typo fixes or formatting changes into a separate commit. * If <code>and</code> is needed in the commit message, it is a signal to split the commit.</p>
-<h3 id="section-76">Principle 2: Always Stable</h3>
-<p>The code at the time of the commit must always be in a state where it is <strong>built and passes tests</strong>. * Do not commit code that is in "Work In Progress (WIP)" to the main branch. * The best time to commit is when one step of <a href="baby-steps.html">Baby Steps</a> is completed.</p>
-<h3 id="section-81">Principle 3: Minimum Viable Change</h3>
-<p>Changes should be as small as possible. However, they must also have meaning in themselves. * It is acceptable to merge pieces that do not affect the system, even if they are too small. * However, if you have touched more than 5 files, review whether they can be further broken down.</p>
-<h3 id="section-86">Principle 4: Descriptive Messages</h3>
-<p>The message should explain 'why' something was done rather than just 'what' was done. * <code>fix: VIP 할인 로직이 결제 단계에서 누락되는 문제 해결</code> is better than <code>fix: ...</code>.</p>
-<h2 id="section-91">Real Examples</h2>
-<h3 id="section-93">Example 1: Refactoring before Feature</h3>
-<p>I need to add a new search filter. But the existing code is too messy to fix. 1. (Step 1) Clean up the code. (Commit: <code>refactor: 검색 필터 확장성을 위한 인터페이스 추출</code>) 2. (Step 2) Add the new filter. (Commit: <code>feat: 날짜 범위 검색 필터 추가</code>) If you separate it this way, even if a bug occurs in the search filter feature later, the refactored part will be safely maintained.</p>
-<h3 id="section-99">Example 2: Small Fixes</h3>
-<p>A typo was found during feature development. 1. Pause the current work for a moment (or <code>git stash</code>). 2. Fix only the typo and commit. (Commit: <code>docs: README 오타 수정</code>) 3. Return to the work you were doing. If you clean up the small things immediately, the commit of the main work remains clean.</p>
-<h2 id="section-107">Common Pitfalls</h2>
-<h3 id="section-109">"I forgot to commit!"</h3>
-<p>While coding frantically, two hours had passed and she had fixed ten files. * In this situation, use <code>git add -p</code> (patch mode) to divide the files and commit them partially. * You can reorganize the code by breaking it into pieces and logical flows.</p>
-<h3 id="section-114">"Small commits are noisy"</h3>
-<p>Don't be afraid of long commit logs. * Ten clean and small commits are much easier to read than one messy and large commit. * If necessary, you can merge them later via <code>squash</code>, but it is very difficult to split what is already mixed from the beginning.</p>
-<h2 id="section-120">Connection to Other Patterns</h2>
-<ul>
-<li><strong><a href="baby-steps.html">Baby Steps</a></strong> - The end of each BabyStep is the point of AtomicCommit. 'Practical Relationship'</li>
-<li><strong><a href="green-refuge.html">The Green Refuge</a></strong> - If a commit is atomic, it is very safe and easy to revert to the previous commit when a problem occurs. 'Safety Net'</li>
-<li><strong><a href="tight-loop.html">A Tight Feedback Loop</a></strong> - The faster the feedback loop, the easier it is to gain small units of certainty and to commit more frequently. 'Momentum'</li>
-<li><strong><a href="organic-growth.html">Organic Growth</a></strong> - The system grows organically by accumulating small atomic changes. 'Philosophy'</li>
-</ul>
-<h2 id="section-127">Signs of Success</h2>
-<ul>
-<li>Just by reading the commit log, you can hear the story of how this feature was created.</li>
-<li>When doing a code review, you can understand it by stepping through it one commit at a time.</li>
-<li>When a bug occurs, you can accurately find the commit that caused it using <code>git bisect</code>.</li>
-<li>You can immediately execute a suggestion like, 'Shall we just roll back this part for a moment?'</li>
-</ul>
-<h2 id="section-134">The Ultimate Insight</h2>
-<p>A commit is not just a tool for saving your code, but a means of communicating with your colleagues (and your future self).</p>
-<p>The habit of making atomic commits refines your thinking and increases the development speed of the entire team. Keep your records clean. That is the responsibility of a professional.</p>
-<hr />
-    </article>
-
-    <footer>
-      <nav class="detail-neighbors" aria-label="Nearby entries">
-        <a rel="prev" href="baby-steps.html">Previous · Baby Steps</a>
-        <a rel="next" href="short-leash.html">Next · Keep Assumptions on a Short Leash</a>
-      </nav>
-      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/AtomicCommit">Korean wiki source</a></p>
-    </footer>
-  </main>
+  <p><a href="https://toracle.github.io/books/thoughtful-programmer/patterns/atomic-commit.html">Continue to the new address</a></p>
 </body>
 </html>
