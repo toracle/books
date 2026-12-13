@@ -222,6 +222,14 @@ p { margin: 0 0 1rem; overflow-wrap: break-word; }
 .map-bridges details a { display: inline-block; min-height: 1.5rem; }
 
 .pattern { padding: 1rem 0; border-top: 1px solid var(--rule); }
+.pattern-list-entry {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+}
+.pattern-list-symbol { display: block; width: 128px; height: 128px; }
+.pattern-list-content { overflow-wrap: anywhere; }
 .pattern p { margin-bottom: 0.55rem; }
 .pattern-key { font-size: 0.82rem; font-weight: 400; color: var(--muted); }
 .related { font-size: 0.9rem; color: var(--muted); }
