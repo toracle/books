@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="226" viewBox="0 0 720 226" role="img" aria-labelledby="title desc"><title id="title">작게 만들어본 경험이 가능성을 넓힌다</title><desc id="desc">깊이 사용하며 한계를 만나고 필요한 작은 부분을 만든다. 만들기 경험은 구조 이해와 자신감을 키우고 다음 사용과 만들기의 가능 범위를 넓힌다. 본문 개념정리이며 원전의 정식 모형이나 전체 단계를 대체하지 않습니다.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5 1 9" fill="none" stroke="#147d85" stroke-width="1.6"/></marker><marker id="gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5 1 9" fill="none" stroke="#b77b28" stroke-width="1.6"/></marker></defs><rect width="720" height="226" fill="#fff"/><g font-family="Malgun Gothic,Noto Sans KR,sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="24" y="34" text-anchor="start" font-size="23" fill="#233448"><tspan x="24" dy="0">작게 만들어본 경험이 가능성을 넓힌다</tspan></text><rect x="32" y="72" width="141.5" height="60" rx="7" fill="#f2f7f7" stroke="#d7e0e5"/><text x="102.75" y="109" text-anchor="middle" font-size="20" fill="#233448"><tspan x="102.75" dy="0">깊이 사용</tspan></text><path d="M178.5 102H197.5" fill="none" stroke="#147d85" stroke-width="2" marker-end="url(#arr)"/><rect x="203.5" y="72" width="141.5" height="60" rx="7" fill="#f2f7f7" stroke="#d7e0e5"/><text x="274.25" y="109" text-anchor="middle" font-size="20" fill="#233448"><tspan x="274.25" dy="0">한계 발견</tspan></text><path d="M350 102H369" fill="none" stroke="#147d85" stroke-width="2" marker-end="url(#arr)"/><rect x="375" y="72" width="141.5" height="60" rx="7" fill="#f2f7f7" stroke="#d7e0e5"/><text x="445.75" y="95" text-anchor="middle" font-size="20" fill="#233448"><tspan x="445.75" dy="0">작게</tspan><tspan x="445.75" dy="26">만들기</tspan></text><path d="M521.5 102H540.5" fill="none" stroke="#147d85" stroke-width="2" marker-end="url(#arr)"/><rect x="546.5" y="72" width="141.5" height="60" rx="7" fill="#f2f7f7" stroke="#d7e0e5"/><text x="617.25" y="95" text-anchor="middle" font-size="20" fill="#233448"><tspan x="617.25" dy="0">가능 범위</tspan><tspan x="617.25" dy="26">확대</tspan></text><path d="M612 138V172H108V138" fill="none" stroke="#b77b28" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#gold)"/><text x="360" y="202" text-anchor="middle" font-size="18" fill="#586879"><tspan x="360" dy="0">다음 시도의 범위가 넓어짐</tspan></text><g transform="translate(395 78) scale(0.8333333333333334)" fill="none" stroke="#147d85" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></g></g><!-- Lucide 1.91.0 wrench icon. ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+- -
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ --></svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="222" viewBox="0 0 800 222" role="img" aria-labelledby="title desc"><title id="title">전문가의 판단을 드러내는 질문</title><desc id="desc">구체적 사건의 단서와 판단, 행동의 머릿속 검토를 질문하면 전문가의 지식 일부를 배울 수 있는 형태로 드러낼 수 있습니다. RPD에서 전문가는 단서를 알아차리고 경험의 패턴으로 상황을 판단한 뒤 가능한 행동을 머릿속에서 검토한다. CTA는 구체적 사건에 관해 질문하여 단서와 선택 이유를 드러낸다. 모든 판단이 이 순서인 것도, 모든 암묵지가 언어화되는 것도 아니다.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5 1 9" fill="none" stroke="#147d85" stroke-width="1.6"/></marker><marker id="gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5 1 9" fill="none" stroke="#b77b28" stroke-width="1.6"/></marker></defs><rect width="800" height="222" fill="#fff"/><g font-family="Malgun Gothic,Noto Sans KR,sans-serif" stroke-linecap="round" stroke-linejoin="round"><text x="24" y="34" text-anchor="start" font-size="23" fill="#233448"><tspan x="24" dy="0">전문가의 판단을 드러내는 질문</tspan></text><rect x="32" y="72" width="161.5" height="60" rx="7" fill="#f2f7f7" stroke="#d7e0e5"/><text x="112.75" y="109" text-anchor="middle" font-size="20" fill="#233448"><tspan x="112.75" dy="0">단서</tspan></text><path d="M198.5 102H217.5" fill="none" stroke="#147d85" stroke-width="2" marker-end="url(#arr)"/><rect x="223.5" y="72" width="161.5" height="60" rx="7" fill="#f2f7f7" stroke="#d7e0e5"/><text x="304.25" y="109" text-anchor="middle" font-size="20" fill="#233448"><tspan x="304.25" dy="0">상황 인식</tspan></text><path d="M390 102H409" fill="none" stroke="#147d85" stroke-width="2" marker-end="url(#arr)"/><rect x="415" y="72" width="161.5" height="60" rx="7" fill="#f2f7f7" stroke="#d7e0e5"/><text x="495.75" y="109" text-anchor="middle" font-size="20" fill="#233448"><tspan x="495.75" dy="0">머릿속 검토</tspan></text><path d="M581.5 102H600.5" fill="none" stroke="#147d85" stroke-width="2" marker-end="url(#arr)"/><rect x="606.5" y="72" width="161.5" height="60" rx="7" fill="#f2f7f7" stroke="#d7e0e5"/><text x="687.25" y="109" text-anchor="middle" font-size="20" fill="#233448"><tspan x="687.25" dy="0">행동</tspan></text><path d="M124 146V163H676V146" fill="none" stroke="#d7e0e5" stroke-width="2"/><text x="400" y="199" text-anchor="middle" font-size="19" fill="#586879"><tspan x="400" dy="0">무엇을 봤고, 왜 그렇게 판단했는가?</tspan></text><g transform="translate(60 91) scale(0.875)" fill="none" stroke="#147d85" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></g></g><!-- Lucide 1.91.0 search icon. ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+- -
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ --></svg>
