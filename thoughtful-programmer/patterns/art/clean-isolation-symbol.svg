@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Clean Isolation symbol</title>
+  <g transform="translate(14 14)" fill="none" stroke="#454545" color="#454545" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="15" y="24" width="49" height="52" rx="5" stroke-dasharray="4 4"/><rect x="26" y="37" width="27" height="26" rx="2"/><path d="m32 50 5 5 9-10m17 6h9m7-5v10m5-8v6m-5-8h10m-10 10h10"/>
+  </g>
+</svg>

@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/clean-isolation.html">
   <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/clean-isolation.html">
   <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/clean-isolation.html">
-  <link rel="stylesheet" href="../../../thoughtful-programmer/book.css">
+  <link rel="stylesheet" href="../../../thoughtful-programmer/book.css?v=3">
 </head>
 <body>
   <nav class="topbar" aria-label="패턴 지도">
@@ -16,7 +16,8 @@
   </nav>
 
   <main class="container detail">
-    <header class="book-header">
+    <header class="book-header pattern-title">
+      <img class="pattern-symbol" src="../../../thoughtful-programmer/patterns/art/clean-isolation-symbol.svg" width="128" height="128" alt="" decoding="async">
       <h1>깨끗한 격리</h1>
     </header>
     <details class="contents">
@@ -53,6 +54,17 @@
 <p><strong>숨겨진 의존성(Hidden Dependencies)은 코드를 "고립된 상태"로 검증하는 것을 불가능하게 만든다.</strong></p>
 <p>코드가 외부 환경(DB, Network, Global State, Time)에 직접 의존하면: * <strong>느리다:</strong> I/O가 개입되면 피드백 루프가 밀리초(ms)에서 초(s) 단위로 느려진다. * <strong>불안정하다:</strong> 외부 요인(네트워크 장애 등)으로 테스트가 실패하면, 내 로직이 틀린 건지 환경이 문제인지 알 수 없다. * <strong>재사용 불가:</strong> 다른 환경에서 이 코드를 쓰고 싶어도, 딸려오는 의존성 때문에 가져갈 수 없다.</p>
 <h2 id="section-53">Solution</h2>
+<figure class="pattern-diagram">
+  <img src="../../../thoughtful-programmer/patterns/art/clean-isolation-diagram.svg" width="480" height="170" alt="" loading="lazy" decoding="async">
+  <figcaption>
+    <ol role="list" aria-label="그림의 번호">
+      <li>외부 의존성이 섞인 코드</li>
+      <li>인터페이스를 사이에 둔 테스트 대상</li>
+      <li>가짜 외부 환경을 붙여 하는 검증</li>
+    </ol>
+    <p>분리하고 싶은 의존성을 이름 붙인 인터페이스로 꺼냅니다. 네트워크나 데이터베이스를 대신하는 값을 넣어 대상의 동작만 시험할 수 있습니다.</p>
+  </figcaption>
+</figure>
 <p><strong>테스트 대상 코드와 외부 환경 사이의 연결 고리를 "끊을 수 있는 형태(Seam)"로 만들어라.</strong></p>
 <p>격리(Isolation)는 단순히 테스트를 위한 것이 아니다. 시스템의 <strong>유연성</strong>을 확보하는 것이다.</p>
 <h3 id="section-59">Principle 1: Explicit Dependencies (의존성 명시화)</h3>

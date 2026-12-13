@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/green-refuge.html">
   <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/green-refuge.html">
   <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/green-refuge.html">
-  <link rel="stylesheet" href="../../../thoughtful-programmer/book.css">
+  <link rel="stylesheet" href="../../../thoughtful-programmer/book.css?v=3">
 </head>
 <body>
   <nav class="topbar" aria-label="패턴 지도">
@@ -16,7 +16,8 @@
   </nav>
 
   <main class="container detail">
-    <header class="book-header">
+    <header class="book-header pattern-title">
+      <img class="pattern-symbol" src="../../../thoughtful-programmer/patterns/art/green-refuge-symbol.svg" width="128" height="128" alt="" decoding="async">
       <h1>초록색 피난처</h1>
     </header>
     <details class="contents">
@@ -54,6 +55,17 @@
 <p>많은 개발자들이 실패를 마주했을 때 "고치면서 앞으로 가야 한다"는 압박을 느낀다. 하지만 깨진 상태에서의 코딩은 위험하다: * <strong>불확실성의 누적:</strong> 실패의 원인이 방금 바꾼 1줄 때문인지, 아니면 그 다음에 고친 3줄 때문인지 알 수 없게 된다. * <strong>인지 부하 급증:</strong> 깨진 시스템을 머릿속에서 시뮬레이션하느라 뇌의 에너지가 고갈된다. * <strong>매몰 비용 오류:</strong> "지금까지 고친 게 아까워서" 계속 붙잡고 있다가 결국 전체 작업을 망친다.</p>
 <p>실패한 상태는 시스템이 당신에게 보내는 경고다: <strong>"너는 지금 네가 생각하는 것만큼 이 상황을 잘 알고 있지 않아."</strong></p>
 <h2 id="section-55">Solution</h2>
+<figure class="pattern-diagram">
+  <img src="../../../thoughtful-programmer/patterns/art/green-refuge-diagram.svg" width="480" height="170" alt="" loading="lazy" decoding="async">
+  <figcaption>
+    <ol role="list" aria-label="그림의 번호">
+      <li>테스트가 통과한 상태</li>
+      <li>실패한 변경을 5분 안에 못 풀었음</li>
+      <li>마지막 통과 상태로 돌아가 새로 시도</li>
+    </ol>
+    <p>초록색 피난처를 기억해 두면 실패한 변경에 계속 얽매일 필요가 줄어듭니다. 작동하던 곳에서 다음 가설을 작게 시험합니다.</p>
+  </figcaption>
+</figure>
 <p><strong>테스트가 실패하고 5분 이내에 해결되지 않으면, 즉시 마지막으로 성공했던 상태(Green)로 되돌려라.</strong></p>
 <p>GreenRefuge는 단순한 되돌리기가 아니라, <strong>정신적 평온함과 시스템의 통제권을 회복하는 행위</strong>다.</p>
 <h3 id="section-61">Principle 1: Revert is a Feature (되돌리기는 기능이다)</h3>

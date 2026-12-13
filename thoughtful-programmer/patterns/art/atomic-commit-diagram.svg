@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="170" viewBox="0 0 480 170">
+  <title>An Atomic Commit diagram</title>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="m1 1 5 2.5L1 6" fill="none" stroke="#454545" stroke-width="1.2"/>
+  </marker>
+  </defs>
+  <g fill="none" stroke="#454545" color="#454545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M113 66H207" marker-end="url(#tip)"/>
+  <path d="M273 66H367" marker-end="url(#tip)"/>
+  <g transform="translate(56 42)"><path d="M8 9h22v30H8zm20 18 8-8 5 5-8 8-7 2zM12 16h13m-13 7h9m-9 7h6"/></g>
+  <g transform="translate(216 42)"><path d="M5 24h10m18 0h10M15 13h18v22H15zm5 11 3 4 6-7"/></g>
+  <g transform="translate(376 42)"><path d="M6 8h29v22H22l-8 6v-6H6zM19 18l4 4 7-8m5 9h7v15H31l-7 5v-6"/></g>
+  <circle cx="80" cy="105" r="11.5" fill="white"/><text x="80" y="110" text-anchor="middle" fill="#454545" stroke="none" font-family="system-ui, sans-serif" font-weight="600" font-size="15">1</text>
+  <circle cx="240" cy="105" r="11.5" fill="white"/><text x="240" y="110" text-anchor="middle" fill="#454545" stroke="none" font-family="system-ui, sans-serif" font-weight="600" font-size="15">2</text>
+  <circle cx="400" cy="105" r="11.5" fill="white"/><text x="400" y="110" text-anchor="middle" fill="#454545" stroke="none" font-family="system-ui, sans-serif" font-weight="600" font-size="15">3</text>
+  </g>
+</svg>

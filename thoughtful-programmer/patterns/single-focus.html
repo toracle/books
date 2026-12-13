@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/single-focus.html">
   <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/single-focus.html">
   <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/single-focus.html">
-  <link rel="stylesheet" href="../book.css">
+  <link rel="stylesheet" href="../book.css?v=3">
 </head>
 <body>
   <nav class="topbar" aria-label="Pattern Atlas">
@@ -16,7 +16,8 @@
   </nav>
 
   <main class="container detail">
-    <header class="book-header">
+    <header class="book-header pattern-title">
+      <img class="pattern-symbol" src="./art/single-focus-symbol.svg" width="128" height="128" alt="" decoding="async">
       <h1>Single Focus</h1>
     </header>
     <details class="contents">
@@ -57,6 +58,17 @@
 <li><strong>Lack of completeness:</strong> Because I touched various things, I only accumulate a state of 'in progress' where none of them are perfectly finished.</li>
 </ul>
 <h2 id="section-55">Solution</h2>
+<figure class="pattern-diagram">
+  <img src="./art/single-focus-diagram.svg" width="480" height="170" alt="" loading="lazy" decoding="async">
+  <figcaption>
+    <ol role="list" aria-label="Diagram key">
+      <li>A queue of fixes, refactors, and features</li>
+      <li>The one bug fix to finish now</li>
+      <li>Other work recorded for later</li>
+    </ol>
+    <p>Name the change you are making and finish it. Record the refactor separately so it does not break your concentration.</p>
+  </figcaption>
+</figure>
 <p><strong>Set only one goal at a time, and block other temptations until that task is completely finished.</strong></p>
 <p>The fastest way to take the rhythm of the work is to do it "one by one, surely."</p>
 <h3 id="section-61">Principle 1: Separate "Red" and "Green"</h3>

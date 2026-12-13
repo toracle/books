@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/tiny-experiment.html">
   <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/tiny-experiment.html">
   <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/tiny-experiment.html">
-  <link rel="stylesheet" href="../../../thoughtful-programmer/book.css">
+  <link rel="stylesheet" href="../../../thoughtful-programmer/book.css?v=3">
 </head>
 <body>
   <nav class="topbar" aria-label="패턴 지도">
@@ -16,7 +16,8 @@
   </nav>
 
   <main class="container detail">
-    <header class="book-header">
+    <header class="book-header pattern-title">
+      <img class="pattern-symbol" src="../../../thoughtful-programmer/patterns/art/tiny-experiment-symbol.svg" width="128" height="128" alt="" decoding="async">
       <h1>아주 작은 실험</h1>
     </header>
     <details class="contents">
@@ -53,6 +54,17 @@
 <p>하지만 이런 습관방식은 심각한 문제들을 만든다. <strong>피드백이 늦다</strong>. 전체에 대해 무엇이 잘못된 것인지 어떻게 작동하는지 잘 모르는데도 추진한다. <strong>실수 비용이 크다</strong>. 잘못되면 처음부터 다시 해야 한다. <strong>학습이 일어나지 않는다</strong>. 왜 작동하는지 작동하지 않는지 메커니즘을 놓친다. <strong>창의성이 막힌다</strong>. 큰 것이 앞에 서있으면 압도되어 어떤 길로 가야 할지 모른다.</p>
 <p>실제 문제는 큰 것들에 대해 우리 대부분이 가지고 있는 <strong>잘못된 접근 방식</strong>이다. 다시 정리하면 <strong>큰 전체 시스템에서 작은 작동 가능한 부분들을 분리해내는 능력</strong>이 부족하다는 점이다. 300줄짜리 함수를 보면서 "복잡한 것에서부터 어떤 길로 갈까?" 고민한다. 새로운 것이 많은데 "전체 시스템을 이해해서..." 라고 접근한다. 새로운 라이브러리를 배울 때 전체 문서를 다 읽으려 한다.</p>
 <h2 id="section-44">Solution</h2>
+<figure class="pattern-diagram">
+  <img src="../../../thoughtful-programmer/patterns/art/tiny-experiment-diagram.svg" width="480" height="170" alt="" loading="lazy" decoding="async">
+  <figcaption>
+    <ol role="list" aria-label="그림의 번호">
+      <li>반죽 일부로 쿠키 두 개 굽기</li>
+      <li>맛과 익은 정도를 살피기</li>
+      <li>설탕이나 온도를 조정해 다시 굽기</li>
+    </ol>
+    <p>아주 작은 표본에서 결과를 배웁니다. 만족스러울 때 전체 200개를 만들면 한 번의 큰 실패가 작은 조정으로 바뀝니다.</p>
+  </figcaption>
+</figure>
 <p><strong>TinyExperiment의 3단계 사이클</strong></p>
 <h3 id="section-48">1단계: 작은 부분 분리하기 (Detachment)</h3>
 <p>큰 전체 시스템에서 독립적이고 작은 부분만 떼어낸다. 이것이 TinyExperiment의 핵심 시작점이다. 전체 시스템이 아니라 <strong>극히 작고 특별한 특정 기능만</strong> 분리한다.</p>

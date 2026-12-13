@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>A Tight Feedback Loop symbol</title>
+  <g transform="translate(14 14)" fill="none" stroke="#454545" color="#454545" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19 47a33 33 0 0 1 57-21m0-10v12H64m17 25a33 33 0 0 1-57 21m0 10V72h12M28 52h12l5-13 8 25 6-12h12"/>
+  </g>
+</svg>

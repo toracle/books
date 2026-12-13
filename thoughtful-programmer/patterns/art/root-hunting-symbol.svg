@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Hunting for Root Causes symbol</title>
+  <g transform="translate(14 14)" fill="none" stroke="#454545" color="#454545" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 46h76M50 46V19m0 15c9-1 13-5 18-12-10-1-16 3-18 12m0 0c-8-1-14-5-18-12 10-1 16 3 18 12m0 12v31m0-25-17 13-9 13m26-26 17 13 9 13m-43-13-12-3m46 3 12-3"/><circle cx="50" cy="81" r="7"/>
+  </g>
+</svg>

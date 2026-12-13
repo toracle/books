@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Intuitive Choice symbol</title>
+  <g transform="translate(14 14)" fill="none" stroke="#454545" color="#454545" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M49 82V56c0-8-6-15-13-21l-9-8m22 29c0-8 7-15 14-21l9-8M49 59V23m-6 6 6-6 6 6" /><path d="M19 34l-6-5 6-4m62 9 6-5-6-4M23 39l-3 5m57-5 3 5" stroke-dasharray="3 3"/><circle cx="49" cy="84" r="4"/>
+  </g>
+</svg>

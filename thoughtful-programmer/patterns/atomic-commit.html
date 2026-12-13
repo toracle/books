@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/atomic-commit.html">
   <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/atomic-commit.html">
   <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/atomic-commit.html">
-  <link rel="stylesheet" href="../book.css">
+  <link rel="stylesheet" href="../book.css?v=3">
 </head>
 <body>
   <nav class="topbar" aria-label="Pattern Atlas">
@@ -16,7 +16,8 @@
   </nav>
 
   <main class="container detail">
-    <header class="book-header">
+    <header class="book-header pattern-title">
+      <img class="pattern-symbol" src="./art/atomic-commit-symbol.svg" width="128" height="128" alt="" decoding="async">
       <h1>An Atomic Commit</h1>
     </header>
     <details class="contents">
@@ -53,6 +54,17 @@
 <p><strong>A giant commit mixed with multiple changes makes collaboration and maintenance impossible.</strong></p>
 <p>If a commit is not "Atomic," the following problems arise: * <strong>Review Pain:</strong> When a colleague reviews the code, it is difficult to distinguish what the core functionality is and what is just a simple typo correction. * <strong>Irreversible Selective Undo:</strong> Even if you want to revert only bug fixes while keeping the feature implementation, it is impossible because the code is mixed. * <strong>Conflict Resolution Hell:</strong> The larger the commit, the higher the probability of conflict with other people's code, and it becomes more complicated to resolve. * Loss of Reliability: If a single commit does not compile or tests fail, that record is worthless.</p>
 <h2 id="section-64">Solution</h2>
+<figure class="pattern-diagram">
+  <img src="./art/atomic-commit-diagram.svg" width="480" height="170" alt="" loading="lazy" decoding="async">
+  <figcaption>
+    <ol role="list" aria-label="Diagram key">
+      <li>Changes that serve one intent</li>
+      <li>One commit that stands on its own</li>
+      <li>A record others can review or revert</li>
+    </ol>
+    <p>Put changes that can be explained together in one commit. Reviewers can follow the intent, and that unit can be reverted if it causes a problem.</p>
+  </figcaption>
+</figure>
 <p>Let a single commit contain only "one complete and consistent change."</p>
 <p>An Atomic Commit is the minimum unit that transitions the system from one stable state to another.</p>
 <h3 id="section-70">Principle 1: One Commit, One Purpose</h3>

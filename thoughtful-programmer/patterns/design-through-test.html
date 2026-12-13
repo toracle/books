@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/design-through-test.html">
   <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/design-through-test.html">
   <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/design-through-test.html">
-  <link rel="stylesheet" href="../book.css">
+  <link rel="stylesheet" href="../book.css?v=3">
 </head>
 <body>
   <nav class="topbar" aria-label="Pattern Atlas">
@@ -16,7 +16,8 @@
   </nav>
 
   <main class="container detail">
-    <header class="book-header">
+    <header class="book-header pattern-title">
+      <img class="pattern-symbol" src="./art/design-through-test-symbol.svg" width="128" height="128" alt="" decoding="async">
       <h1>Design Through Tests</h1>
     </header>
     <details class="contents">
@@ -59,6 +60,17 @@
 <p><strong>If you implement first, you get "working code," but it is difficult to get "usable code."</strong></p>
 <p>If you write the code from an implementation perspective, you prioritize the convenience of the internal implementation. The moment you think, "It would be convenient to query the DB right here," the coupling increases, and when viewed by the party using this code (client) or the test code later, it is discovered to be terribly inconvenient to use.</p>
 <h2 id="section-58">Solution</h2>
+<figure class="pattern-diagram">
+  <img src="./art/design-through-test-diagram.svg" width="480" height="170" alt="" loading="lazy" decoding="async">
+  <figcaption>
+    <ol role="list" aria-label="Diagram key">
+      <li>A test written the way you want to call the code</li>
+      <li>An interface that makes that call possible</li>
+      <li>A design refined by rerunning the test</li>
+    </ol>
+    <p>Writing the test first makes you look at the call from the caller’s point of view. That desired use guides the implementation.</p>
+  </figcaption>
+</figure>
 <p>**Before writing the code, write the tests that will use that code first.'</p>
 <p>Allen Holub emphasized "Design by Coding." Design is not drawing blueprints, but the process of writing code itself. Therefore, writing tests first is the most concrete activity of designing before implementation.</p>
 <h3 id="section-64">Principle 1: Coding IS Design</h3>

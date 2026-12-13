@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/present-moment.html">
   <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/present-moment.html">
   <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/present-moment.html">
-  <link rel="stylesheet" href="../../../thoughtful-programmer/book.css">
+  <link rel="stylesheet" href="../../../thoughtful-programmer/book.css?v=3">
 </head>
 <body>
   <nav class="topbar" aria-label="패턴 지도">
@@ -16,7 +16,8 @@
   </nav>
 
   <main class="container detail">
-    <header class="book-header">
+    <header class="book-header pattern-title">
+      <img class="pattern-symbol" src="../../../thoughtful-programmer/patterns/art/present-moment-symbol.svg" width="128" height="128" alt="" decoding="async">
       <h1>지금 이 순간</h1>
     </header>
     <details class="contents">
@@ -48,6 +49,17 @@
 <p><strong>"일어나야 한다고 생각하는 일"에 집착하면, "지금 실제로 일어나고 있는 일"을 보지 못한다.</strong></p>
 <p>우리의 뇌는 현실을 있는 그대로 보는 게 아니라, 기대하는 대로 보려는 경향(확증 편향)이 있다. * <strong>증거 무시:</strong> 로그에 찍힌 명백한 에러 메시지를 "이건 상관없는 거야"라고 무시한다. * <strong>가상의 문제 해결:</strong> 실제 버그는 A에 있는데, B가 문제일 거라고 상상하며 B를 고친다. * <strong>현실 부정:</strong> "내 로직은 완벽해"라는 자존심이 진실을 가린다.</p>
 <h2 id="section-49">Solution</h2>
+<figure class="pattern-diagram">
+  <img src="../../../thoughtful-programmer/patterns/art/present-moment-diagram.svg" width="480" height="170" alt="" loading="lazy" decoding="async">
+  <figcaption>
+    <ol role="list" aria-label="그림의 번호">
+      <li>예상한 동작</li>
+      <li>지금 화면의 로그와 오류</li>
+      <li>관찰한 사실에 근거한 판단</li>
+    </ol>
+    <p>예상과 실행 결과가 어긋나는 지점이 조사할 단서입니다. 지금 볼 수 있는 로그와 상태부터 확인합니다.</p>
+  </figcaption>
+</figure>
 <p><strong>기대와 가정을 모두 내려놓고, 지금 눈앞에 보이는 현상(Data, Log, Error)만을 유일한 진실로 받아들여라.</strong></p>
 <p>명상에서 호흡에 집중하듯, 프로그래밍에서는 <strong>데이터</strong>에 집중해야 한다.</p>
 <h3 id="section-55">Principle 1: The Map is Not the Territory (지도는 영토가 아니다)</h3>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Hunting for Patterns symbol</title>
+  <g transform="translate(14 14)" fill="none" stroke="#454545" color="#454545" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m13 22 7 7-7 7-7-7zm0 25 7 7-7 7-7-7zm27-24 7 7-7 7-7-7zm30 27 19 19-7 7-19-19"/><circle cx="54" cy="48" r="20"/><path d="m54 39 9 9-9 9-9-9z"/>
+  </g>
+</svg>

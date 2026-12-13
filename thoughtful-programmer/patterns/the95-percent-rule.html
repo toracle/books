@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/the95-percent-rule.html">
   <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/the95-percent-rule.html">
   <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/the95-percent-rule.html">
-  <link rel="stylesheet" href="../book.css">
+  <link rel="stylesheet" href="../book.css?v=3">
 </head>
 <body>
   <nav class="topbar" aria-label="Pattern Atlas">
@@ -16,7 +16,8 @@
   </nav>
 
   <main class="container detail">
-    <header class="book-header">
+    <header class="book-header pattern-title">
+      <img class="pattern-symbol" src="./art/the95-percent-rule-symbol.svg" width="128" height="128" alt="" decoding="async">
       <h1>The 95 Percent Rule</h1>
     </header>
     <details class="contents">
@@ -53,6 +54,17 @@
 <h3 id="section-46">The Fragility of 100%</h3>
 <p>Logic forcibly fitted to cover even the last 5% is very brittle. If the data format changes even slightly, the entire script breaks. As a result, a "fully automated" tool loses trust and no one uses it.</p>
 <h2 id="section-50">Solution</h2>
+<figure class="pattern-diagram">
+  <img src="./art/the95-percent-rule-diagram.svg" width="480" height="170" alt="" loading="lazy" decoding="async">
+  <figcaption>
+    <ol role="list" aria-label="Diagram key">
+      <li>The common 95% to automate</li>
+      <li>The exceptional 5% that can stay manual</li>
+      <li>The cost boundary worth deciding on</li>
+    </ol>
+    <p>The top row shows the share of cases. The bottom shows how much effort the exceptions can absorb. The proportions illustrate a trade-off to assess in context.</p>
+  </figcaption>
+</figure>
 <p>'Choose intentional incompleteness in automation (Semi-Automation).' Let the machine handle the 95% it does well, and let humans handle the 5% they do well.</p>
 <h3 id="section-54">Principle 1: Distinguish the Goal</h3>
 <p>First, ask. 'Does this need to run without human intervention (Unattended)?' 1. YES (e.g., CI/CD Pipeline):' In this case, 100% automation is essential. Achieve 100% by strictly controlling the input. 2. NO (e.g., Migration, Report Gen):' If it is a tool where a person presses a button, it is wise to do only up to 95% and pass the rest with the instruction, 'You check the rest.'</p>

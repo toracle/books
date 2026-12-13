@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="170" viewBox="0 0 480 170">
+  <title>The Two Worlds of Problem and Solution diagram</title>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="m1 1 5 2.5L1 6" fill="none" stroke="#454545" stroke-width="1.2"/>
+  </marker>
+  </defs>
+  <g fill="none" stroke="#454545" color="#454545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M169 43H321" marker-end="url(#tip)"/>
+  <path d="M169 115H321" marker-end="url(#tip)"/>
+  <path d="M61 79h358" stroke-dasharray="2 6" opacity=".45"/>
+  <g transform="translate(88 19)"><circle cx="24" cy="24" r="17"/><path d="M19 18c0-6 10-6 10 0 0 6-5 4-5 9m0 6h.1"/></g>
+  <g transform="translate(340 19)"><path d="M6 10h36L29 25v9l-10 6V25zM14 15h20"/></g>
+  <g transform="translate(88 91)"><path d="M4 24c10-17 30-17 40 0-10 17-30 17-40 0z"/><circle cx="24" cy="24" r="6"/></g>
+  <g transform="translate(340 91)"><path d="M14 36c-2-4-7-8-6-11 1-2 4-1 6 1l4 3V12c0-4 5-4 5 0v12-8c0-4 5-4 5 0v8-5c0-3 5-4 5 0v6-2c0-3 5-3 5 1v7c0 7-5 11-13 11-5 0-9-2-11-6z"/></g>
+  <circle cx="143" cy="63" r="11.5" fill="white"/><text x="143" y="68" text-anchor="middle" fill="#454545" stroke="none" font-family="system-ui, sans-serif" font-weight="600" font-size="15">1</text>
+  <circle cx="395" cy="63" r="11.5" fill="white"/><text x="395" y="68" text-anchor="middle" fill="#454545" stroke="none" font-family="system-ui, sans-serif" font-weight="600" font-size="15">2</text>
+  <circle cx="143" cy="135" r="11.5" fill="white"/><text x="143" y="140" text-anchor="middle" fill="#454545" stroke="none" font-family="system-ui, sans-serif" font-weight="600" font-size="15">3</text>
+  <circle cx="395" cy="135" r="11.5" fill="white"/><text x="395" y="140" text-anchor="middle" fill="#454545" stroke="none" font-family="system-ui, sans-serif" font-weight="600" font-size="15">4</text>
+  </g>
+</svg>

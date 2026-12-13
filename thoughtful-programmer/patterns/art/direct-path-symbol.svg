@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>A Direct Path to the Problem symbol</title>
+  <g transform="translate(14 14)" fill="none" stroke="#454545" color="#454545" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="15" cy="68" r="5"/><circle cx="85" cy="68" r="5"/><path d="M21 68h57m-7-6 7 6-7 6"/><path d="M15 60V34h20v10h19V24h31v35" stroke-dasharray="4 4"/>
+  </g>
+</svg>

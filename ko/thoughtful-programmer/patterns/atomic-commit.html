@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/atomic-commit.html">
   <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/atomic-commit.html">
   <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/atomic-commit.html">
-  <link rel="stylesheet" href="../../../thoughtful-programmer/book.css">
+  <link rel="stylesheet" href="../../../thoughtful-programmer/book.css?v=3">
 </head>
 <body>
   <nav class="topbar" aria-label="패턴 지도">
@@ -16,7 +16,8 @@
   </nav>
 
   <main class="container detail">
-    <header class="book-header">
+    <header class="book-header pattern-title">
+      <img class="pattern-symbol" src="../../../thoughtful-programmer/patterns/art/atomic-commit-symbol.svg" width="128" height="128" alt="" decoding="async">
       <h1>원자적 커밋</h1>
     </header>
     <details class="contents">
@@ -53,6 +54,17 @@
 <p><strong>여러 목적의 변경이 섞인 거대한 커밋은 협업과 유지보수를 불가능하게 만든다.</strong></p>
 <p>커밋이 "원자적(Atomic)"이지 않으면 다음과 같은 문제가 생긴다: * <strong>리뷰의 고통:</strong> 동료가 코드를 리뷰할 때, 무엇이 핵심 기능이고 무엇이 단순한 오타 수정인지 구분하기 어렵다. * <strong>선택적 취소 불가:</strong> 기능 구현은 유지하고 버그 수정만 되돌리고 싶어도, 코드가 섞여 있어 불가능하다. * <strong>충돌(Conflict) 해결의 지옥:</strong> 커밋이 클수록 다른 사람의 코드와 충돌할 확률이 높아지고, 해결하기도 복잡해진다. * <strong>신뢰도 하락:</strong> 커밋 하나가 컴파일되지 않거나 테스트가 실패하는 상태라면, 그 기록은 아무런 가치가 없다.</p>
 <h2 id="section-64">Solution</h2>
+<figure class="pattern-diagram">
+  <img src="../../../thoughtful-programmer/patterns/art/atomic-commit-diagram.svg" width="480" height="170" alt="" loading="lazy" decoding="async">
+  <figcaption>
+    <ol role="list" aria-label="그림의 번호">
+      <li>하나의 의도에 맞춘 변경</li>
+      <li>독립적으로 설명되는 커밋</li>
+      <li>동료가 읽고 필요하면 되돌릴 수 있는 기록</li>
+    </ol>
+    <p>같이 설명할 수 있는 변경만 한 커밋에 담습니다. 리뷰하는 사람은 그 의도를 따라가고, 문제가 생기면 그 단위만 되돌릴 수 있습니다.</p>
+  </figcaption>
+</figure>
 <p><strong>하나의 커밋이 "하나의 완전하고 일관된 변경"만을 담게 하라.</strong></p>
 <p>원자적 커밋(Atomic Commit)은 시스템을 한 상태에서 다른 안정적인 상태로 전이시키는 최소 단위다.</p>
 <h3 id="section-70">Principle 1: One Commit, One Purpose (한 커밋에 한 목적)</h3>

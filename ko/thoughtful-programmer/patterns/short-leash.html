@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/short-leash.html">
   <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/short-leash.html">
   <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/short-leash.html">
-  <link rel="stylesheet" href="../../../thoughtful-programmer/book.css">
+  <link rel="stylesheet" href="../../../thoughtful-programmer/book.css?v=3">
 </head>
 <body>
   <nav class="topbar" aria-label="패턴 지도">
@@ -16,7 +16,8 @@
   </nav>
 
   <main class="container detail">
-    <header class="book-header">
+    <header class="book-header pattern-title">
+      <img class="pattern-symbol" src="../../../thoughtful-programmer/patterns/art/short-leash-symbol.svg" width="128" height="128" alt="" decoding="async">
       <h1>추측의 끈 짧게 쥐기</h1>
     </header>
     <details class="contents">
@@ -57,6 +58,17 @@
 <li><strong>인지적 매몰:</strong> 공들여 복잡한 시나리오를 쓰고 나면, 나중에 그 시나리오가 틀렸다는 증거가 나와도 그것을 부정하고 싶어집니다. 뇌는 자신의 노력을 정당화하려 하기 때문입니다.</li>
 </ul>
 <h2 id="section-51">Solution</h2>
+<figure class="pattern-diagram">
+  <img src="../../../thoughtful-programmer/patterns/art/short-leash-diagram.svg" width="480" height="170" alt="" loading="lazy" decoding="async">
+  <figcaption>
+    <ol role="list" aria-label="그림의 번호">
+      <li>첫 가설 하나</li>
+      <li>그 가설을 관찰로 빠르게 검증</li>
+      <li>검증을 통과한 다음 판단</li>
+    </ol>
+    <p>네트워크 타임아웃이 첫 가설이라면 설정을 연달아 추측하기 전에 먼저 로그나 작은 실험으로 그 가설을 확인합니다.</p>
+  </figcaption>
+</figure>
 <p><strong>가설을 세웠다면, 다음 가설로 넘어가기 전에 "가장 빠르고 직접적인 방법"으로 그 가설을 즉시 검증하라.</strong></p>
 <p>추측의 끈(Leash)을 짧게 쥐고, 수시로 잡아당겨 진실과 대조해야 합니다.</p>
 <h3 id="section-57">Principle 1: Smallest Jump (최소한의 점프)</h3>

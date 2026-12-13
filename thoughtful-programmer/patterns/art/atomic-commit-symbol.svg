@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>An Atomic Commit symbol</title>
+  <g transform="translate(14 14)" fill="none" stroke="#454545" color="#454545" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 53h24m28 0h24m-51-17h26v32H37zM46 54l3 4 7-9m-12-9h12"/><circle cx="19" cy="53" r="4" fill="white"/><circle cx="81" cy="53" r="4" fill="white"/><path d="M34 27h32M34 78h32"/>
+  </g>
+</svg>

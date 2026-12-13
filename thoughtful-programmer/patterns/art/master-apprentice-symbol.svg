@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Master and Apprentice symbol</title>
+  <g transform="translate(14 14)" fill="none" stroke="#454545" color="#454545" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="28" cy="25" r="8"/><circle cx="74" cy="34" r="7"/><path d="M15 65V49c0-9 24-11 29-4l14 10m6 13v-16c2-7 19-8 23 1v15M13 77h76M53 61l9-4-2-5-10 4zm21-17v6"/>
+  </g>
+</svg>

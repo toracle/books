@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/root-hunting.html">
   <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/root-hunting.html">
   <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/root-hunting.html">
-  <link rel="stylesheet" href="../../../thoughtful-programmer/book.css">
+  <link rel="stylesheet" href="../../../thoughtful-programmer/book.css?v=3">
 </head>
 <body>
   <nav class="topbar" aria-label="패턴 지도">
@@ -16,7 +16,8 @@
   </nav>
 
   <main class="container detail">
-    <header class="book-header">
+    <header class="book-header pattern-title">
+      <img class="pattern-symbol" src="../../../thoughtful-programmer/patterns/art/root-hunting-symbol.svg" width="128" height="128" alt="" decoding="async">
       <h1>근본 원인 추적</h1>
     </header>
     <details class="contents">
@@ -61,6 +62,17 @@
 <li><strong>신뢰도 하락:</strong> 사용자 입장에서는 "고쳤다면서 또 그러네?"라는 불신이 쌓인다.</li>
 </ul>
 <h2 id="section-61">Solution</h2>
+<figure class="pattern-diagram">
+  <img src="../../../thoughtful-programmer/patterns/art/root-hunting-diagram.svg" width="480" height="170" alt="" loading="lazy" decoding="async">
+  <figcaption>
+    <ol role="list" aria-label="그림의 번호">
+      <li>겉으로 드러난 증상</li>
+      <li>재현하며 반복한 왜?</li>
+      <li>증상을 되풀이시키는 근본 원인</li>
+    </ol>
+    <p>증상에서 출발해 원인 후보를 재현으로 검증합니다. 같은 문제가 돌아오게 하는 원인까지 내려갈 때 수정의 범위가 분명해집니다.</p>
+  </figcaption>
+</figure>
 <p><strong>문제가 발생한 지점에서 멈추지 말고, "왜?"를 5번 물어 가장 깊은 원인을 찾아 제거하라.</strong></p>
 <p>근본 원인을 해결하면 코드는 오히려 더 단순해진다.</p>
 <h3 id="section-67">Principle 1: The 5 Whys (5번의 왜)</h3>

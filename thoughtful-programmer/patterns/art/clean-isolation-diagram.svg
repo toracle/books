@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="170" viewBox="0 0 480 170">
+  <title>Clean Isolation diagram</title>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="m1 1 5 2.5L1 6" fill="none" stroke="#454545" stroke-width="1.2"/>
+  </marker>
+  </defs>
+  <g fill="none" stroke="#454545" color="#454545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M155 80H225L249 54Q258 45 270 45H317" marker-end="url(#tip)"/>
+  <path d="M225 80L249 106Q258 115 270 115H317" marker-end="url(#tip)"/>
+  <g transform="translate(82 56)"><path d="M6 23h7m0-8h13v18H13zm13 4h7m-7 10h7m4-5h8m0-6v12m-20 8v5"/></g>
+  <g transform="translate(336 21)"><rect x="8" y="11" width="32" height="26" rx="4"/><path d="M8 20h32m-23-4h1m5 0h1m5 0h1"/></g>
+  <g transform="translate(336 91)"><path d="M9 7h30v35H9zm6 10 3 3 5-6m3 5h7m-18 9 3 3 5-6m3 5h7"/></g>
+  <circle cx="137" cy="100" r="11.5" fill="white"/><text x="137" y="105" text-anchor="middle" fill="#454545" stroke="none" font-family="system-ui, sans-serif" font-weight="600" font-size="15">1</text>
+  <circle cx="391" cy="65" r="11.5" fill="white"/><text x="391" y="70" text-anchor="middle" fill="#454545" stroke="none" font-family="system-ui, sans-serif" font-weight="600" font-size="15">2</text>
+  <circle cx="391" cy="135" r="11.5" fill="white"/><text x="391" y="140" text-anchor="middle" fill="#454545" stroke="none" font-family="system-ui, sans-serif" font-weight="600" font-size="15">3</text>
+  </g>
+</svg>

@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/flowing-feedback.html">
   <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/flowing-feedback.html">
   <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/flowing-feedback.html">
-  <link rel="stylesheet" href="../book.css">
+  <link rel="stylesheet" href="../book.css?v=3">
 </head>
 <body>
   <nav class="topbar" aria-label="Pattern Atlas">
@@ -16,7 +16,8 @@
   </nav>
 
   <main class="container detail">
-    <header class="book-header">
+    <header class="book-header pattern-title">
+      <img class="pattern-symbol" src="./art/flowing-feedback-symbol.svg" width="128" height="128" alt="" decoding="async">
       <h1>Flowing Feedback</h1>
     </header>
     <details class="contents">
@@ -57,6 +58,17 @@
 <li><strong>Loss of core:</strong> If one focuses on trivial styles, the flaws in the actual important business logic are overlooked.</li>
 </ul>
 <h2 id="section-51">Solution</h2>
+<figure class="pattern-diagram">
+  <img src="./art/flowing-feedback-diagram.svg" width="480" height="170" alt="" loading="lazy" decoding="async">
+  <figcaption>
+    <ol role="list" aria-label="Diagram key">
+      <li>Review returned on a small change</li>
+      <li>A required fix for a bug or security issue</li>
+      <li>A suggestion or nit left to the author’s discretion</li>
+    </ol>
+    <p>Mark the feedback that must be addressed. That keeps minor suggestions from becoming release blockers.</p>
+  </figcaption>
+</figure>
 <p>Structure feedback to maintain the development flow and accelerate learning rather than creating bottlenecks.</p>
 <p>Feedback should be a 'dialogue' not a 'check'.</p>
 <h3 id="section-57">Principle 1: Separate Styles from Substance</h3>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="170" viewBox="0 0 480 170">
+  <title>The Cognitive Microscope diagram</title>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="m1 1 5 2.5L1 6" fill="none" stroke="#454545" stroke-width="1.2"/>
+  </marker>
+  </defs>
+  <g fill="none" stroke="#454545" color="#454545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M92 66H147" marker-end="url(#tip)"/>
+  <path d="M213 66H267" marker-end="url(#tip)"/>
+  <path d="M333 66H388" marker-end="url(#tip)"/>
+  <g transform="translate(35 42)"><path d="M4 24c10-17 30-17 40 0-10 17-30 17-40 0z"/><circle cx="24" cy="24" r="6"/></g>
+  <g transform="translate(156 42)"><path d="M8 12h12V9c0-5 8-5 8 0v3h12v12h-3c-5 0-5 8 0 8h3v8H28v-3c0-5-8-5-8 0v3H8V28h3c5 0 5-8 0-8H8z"/></g>
+  <g transform="translate(276 42)"><path d="m24 7 19 33H5zM24 18v10m0 5h.1"/></g>
+  <g transform="translate(397 42)"><path d="M14 36c-2-4-7-8-6-11 1-2 4-1 6 1l4 3V12c0-4 5-4 5 0v12-8c0-4 5-4 5 0v8-5c0-3 5-4 5 0v6-2c0-3 5-3 5 1v7c0 7-5 11-13 11-5 0-9-2-11-6z"/></g>
+  <circle cx="59" cy="105" r="11.5" fill="white"/><text x="59" y="110" text-anchor="middle" fill="#454545" stroke="none" font-family="system-ui, sans-serif" font-weight="600" font-size="15">1</text>
+  <circle cx="180" cy="105" r="11.5" fill="white"/><text x="180" y="110" text-anchor="middle" fill="#454545" stroke="none" font-family="system-ui, sans-serif" font-weight="600" font-size="15">2</text>
+  <circle cx="300" cy="105" r="11.5" fill="white"/><text x="300" y="110" text-anchor="middle" fill="#454545" stroke="none" font-family="system-ui, sans-serif" font-weight="600" font-size="15">3</text>
+  <circle cx="421" cy="105" r="11.5" fill="white"/><text x="421" y="110" text-anchor="middle" fill="#454545" stroke="none" font-family="system-ui, sans-serif" font-weight="600" font-size="15">4</text>
+  </g>
+</svg>

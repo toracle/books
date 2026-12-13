@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Reflection in Action symbol</title>
+  <g transform="translate(14 14)" fill="none" stroke="#454545" color="#454545" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 49c0-17 15-31 33-31l-6-6m6 6-6 6m41 27c0 18-15 32-33 32l6-6m-6 6 6 6M25 56h12l9-17 10 25 7-8h12M57 22c13 3 23 12 26 22M43 80c-13-3-23-11-26-22"/>
+  </g>
+</svg>

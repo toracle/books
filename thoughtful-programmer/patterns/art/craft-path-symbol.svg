@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>The Path of the Craft symbol</title>
+  <g transform="translate(14 14)" fill="none" stroke="#454545" color="#454545" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 84h22V65h21V47h20V23h13M24 77c8-11 16-13 24-16 12-4 18-16 25-32m-5 4 5-4 1 6M76 23V12h14l-3 5 3 6H76"/><circle cx="24" cy="77" r="3"/>
+  </g>
+</svg>

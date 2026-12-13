@@ -228,6 +228,14 @@ p { margin: 0 0 1rem; overflow-wrap: break-word; }
 footer { padding-top: 1.3rem; border-top: 1px solid var(--rule); font-size: 0.88rem; }
 
 .detail summary { cursor: pointer; font-weight: 700; }
+.detail .pattern-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem clamp(1rem, 4vw, 1.75rem);
+}
+.pattern-title h1 { flex: 1 1 11rem; margin: 0; }
+.pattern-symbol { display: block; width: clamp(4.5rem, 19vw, 8rem); height: auto; }
 .detail-text { margin: 2rem 0; }
 .detail-text li { margin-bottom: 0.3rem; }
 .detail-text ul, .detail-text ol { padding-left: 1.4rem; }
@@ -241,6 +249,43 @@ footer { padding-top: 1.3rem; border-top: 1px solid var(--rule); font-size: 0.88
   line-height: 1.55;
 }
 .detail-text :not(pre) > code { overflow-wrap: anywhere; }
+.pattern-diagram {
+  margin: 0.9rem 0 1.5rem;
+  padding: 0.9rem clamp(0.8rem, 3vw, 1.3rem);
+  border: 1px solid #d9d9d9;
+  border-radius: 0.35rem;
+  background: #fff;
+  color: #353535;
+}
+.pattern-diagram > img { display: block; width: 100%; height: auto; max-width: 35rem; margin: 0 auto; }
+.pattern-diagram figcaption { font-size: 0.9rem; line-height: 1.5; }
+.pattern-diagram ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.45rem 1.1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.65rem 0;
+  counter-reset: diagram-number;
+}
+.pattern-diagram li {
+  display: grid;
+  grid-template-columns: 1.35rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.45rem;
+  margin: 0;
+  counter-increment: diagram-number;
+}
+.pattern-diagram li::before {
+  content: counter(diagram-number);
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: calc(1.35rem - 2px);
+  text-align: center;
+}
+.pattern-diagram figcaption p { padding-top: 0.65rem; margin: 0; border-top: 1px solid #e6e6e6; }
 .detail-neighbors { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-bottom: 1rem; }
 
 @media (max-width: 32rem) {

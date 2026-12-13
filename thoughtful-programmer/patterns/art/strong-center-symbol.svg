@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>A Strong Center symbol</title>
+  <g transform="translate(14 14)" fill="none" stroke="#454545" color="#454545" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m50 25 22 25-22 25-22-25zM50 13v12m37 25H72M50 87V75M13 50h15M26 25l9 11m39-11-9 11m9 39-9-11M26 75l9-11"/><circle cx="50" cy="50" r="6" fill="currentColor" stroke="none"/>
+  </g>
+</svg>

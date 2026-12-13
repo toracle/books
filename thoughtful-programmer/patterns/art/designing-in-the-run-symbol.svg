@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Designing in the Running System symbol</title>
+  <g transform="translate(14 14)" fill="none" stroke="#454545" color="#454545" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="11" y="19" width="78" height="62" rx="5"/><path d="M11 32h78m-70-6h.1m6 0h.1m6 0h.1M23 62h18m-18 8h29m1-11 24-17 5 7-23 17-8 1zm19-13 5 7M47 49l-5-4-5 4m-2 0-5 4 5 4"/>
+  </g>
+</svg>

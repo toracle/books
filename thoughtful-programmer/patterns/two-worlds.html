@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/two-worlds.html">
   <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/two-worlds.html">
   <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/two-worlds.html">
-  <link rel="stylesheet" href="../book.css">
+  <link rel="stylesheet" href="../book.css?v=3">
 </head>
 <body>
   <nav class="topbar" aria-label="Pattern Atlas">
@@ -16,7 +16,8 @@
   </nav>
 
   <main class="container detail">
-    <header class="book-header">
+    <header class="book-header pattern-title">
+      <img class="pattern-symbol" src="./art/two-worlds-symbol.svg" width="128" height="128" alt="" decoding="async">
       <h1>The Two Worlds of Problem and Solution</h1>
     </header>
     <details class="contents">
@@ -63,6 +64,18 @@
 <li><strong>Solution Space:</strong> How do we implement it? (Data structures, algorithms, libraries, performance optimization) These two worlds require <strong>different ways of thinking</strong>'. But we mix them too easily.</li>
 </ul>
 <h2 id="section-61">Solution</h2>
+<figure class="pattern-diagram">
+  <img src="./art/two-worlds-diagram.svg" width="480" height="170" alt="" loading="lazy" decoding="async">
+  <figcaption>
+    <ol role="list" aria-label="Diagram key">
+      <li>Assume a search feature is needed</li>
+      <li>Build elaborate filters</li>
+      <li>Observe what the user actually does</li>
+      <li>Put repeat ordering one click away</li>
+    </ol>
+    <p>What you investigate first changes the outcome. Finding out that the user wants to repeat a past order changes the shape of the solution.</p>
+  </figcaption>
+</figure>
 <p><strong>Explore the problem space thoroughly. Then move to the solution space.</strong> If you consciously separate these two worlds, you will find better solutions and often much simpler solutions.</p>
 <h3 id="section-65">Principle 1: Stay in Problem Space Longer</h3>
 <p>Suppress the urge to propose a solution. Stay in the problem space and explore deeply. * Rephrase the problem in other words. * Identify the core elements and constraints. * Like George Polya, clarify what you do not know.</p>

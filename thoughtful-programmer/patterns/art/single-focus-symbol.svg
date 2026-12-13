@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Single Focus symbol</title>
+  <g transform="translate(14 14)" fill="none" stroke="#454545" color="#454545" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="50" cy="50" r="18"/><circle cx="50" cy="50" r="5" fill="currentColor" stroke="none"/><path d="M18 36V18h18m28 0h18v18m0 28v18H64m-28 0H18V64M50 29v6m0 30v6M29 50h6m30 0h6"/>
+  </g>
+</svg>

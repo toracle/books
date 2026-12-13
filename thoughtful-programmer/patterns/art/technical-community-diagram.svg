@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="170" viewBox="0 0 480 170">
+  <title>A Technical Community diagram</title>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="m1 1 5 2.5L1 6" fill="none" stroke="#454545" stroke-width="1.2"/>
+  </marker>
+  </defs>
+  <g fill="none" stroke="#454545" color="#454545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M197 76H146" marker-end="url(#tip)"/>
+  <path d="M283 76H337" marker-end="url(#tip)"/>
+  <circle cx="240" cy="76" r="41" stroke-dasharray="3 4" opacity=".45"/>
+  <g transform="translate(216 52)"><path d="M24 13c-5-3-10-4-17-3v26c7-1 12 0 17 3 5-3 10-4 17-3V10c-7-1-12 0-17 3zm0 0v26M13 19l6 2m-6 6 6 2m10-8 6-2m-6 10 6-2"/></g>
+  <g transform="translate(77 52)"><circle cx="24" cy="13" r="7"/><path d="M12 38V27c1-8 23-8 24 0v11"/></g>
+  <g transform="translate(355 52)"><circle cx="24" cy="13" r="5"/><circle cx="10" cy="21" r="4"/><circle cx="38" cy="21" r="4"/><path d="M16 33v-7c1-6 15-6 16 0v7M4 38v-6c0-4 12-4 12 0v6m16 0v-6c0-4 12-4 12 0v6"/></g>
+  <circle cx="240" cy="122" r="11.5" fill="white"/><text x="240" y="127" text-anchor="middle" fill="#454545" stroke="none" font-family="system-ui, sans-serif" font-weight="600" font-size="15">1</text>
+  <circle cx="101" cy="122" r="11.5" fill="white"/><text x="101" y="127" text-anchor="middle" fill="#454545" stroke="none" font-family="system-ui, sans-serif" font-weight="600" font-size="15">2</text>
+  <circle cx="379" cy="122" r="11.5" fill="white"/><text x="379" y="127" text-anchor="middle" fill="#454545" stroke="none" font-family="system-ui, sans-serif" font-weight="600" font-size="15">3</text>
+  </g>
+</svg>

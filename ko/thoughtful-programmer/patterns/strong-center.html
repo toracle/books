@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/strong-center.html">
   <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/strong-center.html">
   <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/strong-center.html">
-  <link rel="stylesheet" href="../../../thoughtful-programmer/book.css">
+  <link rel="stylesheet" href="../../../thoughtful-programmer/book.css?v=3">
 </head>
 <body>
   <nav class="topbar" aria-label="패턴 지도">
@@ -16,7 +16,8 @@
   </nav>
 
   <main class="container detail">
-    <header class="book-header">
+    <header class="book-header pattern-title">
+      <img class="pattern-symbol" src="../../../thoughtful-programmer/patterns/art/strong-center-symbol.svg" width="128" height="128" alt="" decoding="async">
       <h1>강한 중심</h1>
     </header>
     <details class="contents">
@@ -53,6 +54,17 @@
 <p><strong>핵심 가치를 담은 "중심"이 없으면, 주변부 기능들은 방향을 잃고 비대해진다.</strong></p>
 <p>Christopher Alexander는 "모든 살아있는 구조는 중심(Center)들로 구성되며, 그중 가장 지배적인 강한 중심이 전체의 통일성을 만든다"고 했습니다. * <strong>본질의 상실:</strong> 인프라나 부가 기능에 집착하다 보면, 진짜 해결해야 할 문제의 본질적 복잡성(Essential Complexity)을 놓치게 됩니다. * <strong>중력의 부재:</strong> 강한 중심이 없으면 다른 기능들이 어디에 어떻게 붙어야 할지 결정하기 어렵습니다. 설계가 표류하게 됩니다. * <strong>피드백 지연:</strong> 가장 중요한 비즈니스 로직에 대한 검증을 가장 늦게 받게 되어, 나중에 근본적인 구조를 뒤엎어야 할 위험이 커집니다.</p>
 <h2 id="section-52">Solution</h2>
+<figure class="pattern-diagram">
+  <img src="../../../thoughtful-programmer/patterns/art/strong-center-diagram.svg" width="480" height="170" alt="" loading="lazy" decoding="async">
+  <figcaption>
+    <ol role="list" aria-label="그림의 번호">
+      <li>핵심 가치가 드러나는 중심 동작</li>
+      <li>그 중심에 기대어 쓰는 사용자 흐름</li>
+      <li>중심을 필요할 때 보완하는 주변 기능</li>
+    </ol>
+    <p>중심 동작이 먼저 작동하면 주변부에서 무엇이 필요한지 결정할 기준이 생깁니다.</p>
+  </figcaption>
+</figure>
 <p><strong>시스템이 제공하는 가장 본질적인 가치, 즉 "강한 중심"을 가장 먼저, 가장 단단하게 구축하라.</strong></p>
 <p>인프라와 도구는 중심을 돕기 위해 존재하는 조연일 뿐입니다.</p>
 <h3 id="section-58">Principle 1: Find the Essential Complexity (본질적 복잡성 찾기)</h3>

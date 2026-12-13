@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="170" viewBox="0 0 480 170">
+  <title>Designing Together diagram</title>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="m1 1 5 2.5L1 6" fill="none" stroke="#454545" stroke-width="1.2"/>
+  </marker>
+  </defs>
+  <g fill="none" stroke="#454545" color="#454545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M160 45H201Q216 45 226 57L247 80H318" marker-end="url(#tip)"/>
+  <path d="M160 115H201Q216 115 226 103L247 80" marker-end="url(#tip)"/>
+  <g transform="translate(87 21)"><circle cx="24" cy="13" r="7"/><path d="M12 38V27c1-8 23-8 24 0v11"/></g>
+  <g transform="translate(87 91)"><rect x="8" y="9" width="32" height="30" rx="3"/><path d="M8 17h32M16 6v7m16-7v7M15 24h8m-8 7h16"/></g>
+  <g transform="translate(337 56)"><path d="m5 25 19-17 19 17h-5v16H10V25zM20 41V29h8v12"/><path d="M15 25h18" stroke-dasharray="3 3"/></g>
+  <circle cx="142" cy="65" r="11.5" fill="white"/><text x="142" y="70" text-anchor="middle" fill="#454545" stroke="none" font-family="system-ui, sans-serif" font-weight="600" font-size="15">1</text>
+  <circle cx="142" cy="135" r="11.5" fill="white"/><text x="142" y="140" text-anchor="middle" fill="#454545" stroke="none" font-family="system-ui, sans-serif" font-weight="600" font-size="15">2</text>
+  <circle cx="392" cy="100" r="11.5" fill="white"/><text x="392" y="105" text-anchor="middle" fill="#454545" stroke="none" font-family="system-ui, sans-serif" font-weight="600" font-size="15">3</text>
+  </g>
+</svg>

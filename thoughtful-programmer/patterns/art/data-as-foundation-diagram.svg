@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="170" viewBox="0 0 480 170">
+  <title>Data as the Foundation diagram</title>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="m1 1 5 2.5L1 6" fill="none" stroke="#454545" stroke-width="1.2"/>
+  </marker>
+  </defs>
+  <g fill="none" stroke="#454545" color="#454545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M240 88H135V73" marker-end="url(#tip)"/>
+  <path d="M240 88H345V73" marker-end="url(#tip)"/>
+  <path d="M110 145h260m-245 5h230" opacity=".65"/>
+  <g transform="translate(216 93)"><path d="m24 6 18 10-18 10L6 16zm-18 18 18 10 18-10M6 32l18 10 18-10"/></g>
+  <g transform="translate(111 20)"><path d="M8 12h12V9c0-5 8-5 8 0v3h12v12h-3c-5 0-5 8 0 8h3v8H28v-3c0-5-8-5-8 0v3H8V28h3c5 0 5-8 0-8H8z"/></g>
+  <g transform="translate(321 20)"><path d="M10 6h21l8 8v28H10zM31 6v9h8M16 21h16m-16 7h16m-16 7h11"/></g>
+  <circle cx="271" cy="137" r="11.5" fill="white"/><text x="271" y="142" text-anchor="middle" fill="#454545" stroke="none" font-family="system-ui, sans-serif" font-weight="600" font-size="15">1</text>
+  <circle cx="166" cy="64" r="11.5" fill="white"/><text x="166" y="69" text-anchor="middle" fill="#454545" stroke="none" font-family="system-ui, sans-serif" font-weight="600" font-size="15">2</text>
+  <circle cx="376" cy="64" r="11.5" fill="white"/><text x="376" y="69" text-anchor="middle" fill="#454545" stroke="none" font-family="system-ui, sans-serif" font-weight="600" font-size="15">3</text>
+  </g>
+</svg>

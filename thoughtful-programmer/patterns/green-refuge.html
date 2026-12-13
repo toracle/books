@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/green-refuge.html">
   <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/green-refuge.html">
   <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/green-refuge.html">
-  <link rel="stylesheet" href="../book.css">
+  <link rel="stylesheet" href="../book.css?v=3">
 </head>
 <body>
   <nav class="topbar" aria-label="Pattern Atlas">
@@ -16,7 +16,8 @@
   </nav>
 
   <main class="container detail">
-    <header class="book-header">
+    <header class="book-header pattern-title">
+      <img class="pattern-symbol" src="./art/green-refuge-symbol.svg" width="128" height="128" alt="" decoding="async">
       <h1>The Green Refuge</h1>
     </header>
     <details class="contents">
@@ -54,6 +55,17 @@
 <p>Many developers feel the pressure to "fix it while moving forward" when they encounter failure. However, coding in a broken state is dangerous: * Accumulation of Uncertainty: You cannot tell whether the cause of the failure is the line you just changed or the three lines you fixed afterward. * Cognitive load surge: Brain energy is depleted while simulating a broken system in the mind. * Sunk Cost Fallacy: You keep holding on because you don't want to regret what you've already fixed, and in the end, you ruin the entire task.</p>
 <p>A failed state is a warning the system sends you: "You do not understand this situation as much as you think you do."</p>
 <h2 id="section-55">Solution</h2>
+<figure class="pattern-diagram">
+  <img src="./art/green-refuge-diagram.svg" width="480" height="170" alt="" loading="lazy" decoding="async">
+  <figcaption>
+    <ol role="list" aria-label="Diagram key">
+      <li>Last state with passing tests</li>
+      <li>The change failed and is still unresolved after five minutes</li>
+      <li>Return to green and try a different step</li>
+    </ol>
+    <p>Remember the green refuge so you can leave a failing change behind. Test a smaller or different hypothesis from the last working state.</p>
+  </figcaption>
+</figure>
 <p>If a test fails and is not resolved within 5 minutes, immediately revert to the last successful state (Green).</p>
 <p>GreenRefuge is not just a rollback; it is an act of recovering mental peace and system control.</p>
 <h3 id="section-61">Principle 1: Revert is a Feature</h3>

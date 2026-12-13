@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="170" viewBox="0 0 480 170">
+  <title>A Strong Center diagram</title>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="m1 1 5 2.5L1 6" fill="none" stroke="#454545" stroke-width="1.2"/>
+  </marker>
+  </defs>
+  <g fill="none" stroke="#454545" color="#454545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M197 76H146" marker-end="url(#tip)"/>
+  <path d="M283 76H337" marker-end="url(#tip)"/>
+  <circle cx="240" cy="76" r="41" stroke-dasharray="3 4" opacity=".45"/>
+  <g transform="translate(216 52)"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="8"/><circle cx="24" cy="24" r="2" fill="currentColor"/></g>
+  <g transform="translate(77 52)"><path d="M14 36c-2-4-7-8-6-11 1-2 4-1 6 1l4 3V12c0-4 5-4 5 0v12-8c0-4 5-4 5 0v8-5c0-3 5-4 5 0v6-2c0-3 5-3 5 1v7c0 7-5 11-13 11-5 0-9-2-11-6z"/></g>
+  <g transform="translate(355 52)"><path d="m24 6 18 10-18 10L6 16zm-18 18 18 10 18-10M6 32l18 10 18-10"/></g>
+  <circle cx="240" cy="122" r="11.5" fill="white"/><text x="240" y="127" text-anchor="middle" fill="#454545" stroke="none" font-family="system-ui, sans-serif" font-weight="600" font-size="15">1</text>
+  <circle cx="101" cy="122" r="11.5" fill="white"/><text x="101" y="127" text-anchor="middle" fill="#454545" stroke="none" font-family="system-ui, sans-serif" font-weight="600" font-size="15">2</text>
+  <circle cx="379" cy="122" r="11.5" fill="white"/><text x="379" y="127" text-anchor="middle" fill="#454545" stroke="none" font-family="system-ui, sans-serif" font-weight="600" font-size="15">3</text>
+  </g>
+</svg>

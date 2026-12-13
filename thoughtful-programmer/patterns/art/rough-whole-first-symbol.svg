@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>The Rough Whole First symbol</title>
+  <g transform="translate(14 14)" fill="none" stroke="#454545" color="#454545" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m12 46 38-30 38 30H77v36H23V46zm38 2v34M25 60h24m1 0h24"/><path d="M59 67h9v15m-34-15h8v6h-8z" stroke-dasharray="3 3"/>
+  </g>
+</svg>

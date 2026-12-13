@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/names-as-design.html">
   <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/names-as-design.html">
   <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/names-as-design.html">
-  <link rel="stylesheet" href="../book.css">
+  <link rel="stylesheet" href="../book.css?v=3">
 </head>
 <body>
   <nav class="topbar" aria-label="Pattern Atlas">
@@ -16,7 +16,8 @@
   </nav>
 
   <main class="container detail">
-    <header class="book-header">
+    <header class="book-header pattern-title">
+      <img class="pattern-symbol" src="./art/names-as-design-symbol.svg" width="128" height="128" alt="" decoding="async">
       <h1>Naming as Design</h1>
     </header>
     <details class="contents">
@@ -83,6 +84,17 @@ payment.charge(order.total())</code></pre>
 <h3 id="section-90">Names vs Documentation</h3>
 <p>A good name is more valuable than a comment. "Clean code is when each function does pretty much what you expected." (Ward Cunningham). The name is what creates that expectation.</p>
 <h2 id="section-94">Solution</h2>
+<figure class="pattern-diagram">
+  <img src="./art/names-as-design-diagram.svg" width="480" height="170" alt="" loading="lazy" decoding="async">
+  <figcaption>
+    <ol role="list" aria-label="Diagram key">
+      <li>The context of an Order</li>
+      <li>The name total within that context</li>
+      <li>Intent expressed by order.total()</li>
+    </ol>
+    <p>A method name does not have to carry all the information. The Order context already says what the total belongs to.</p>
+  </figcaption>
+</figure>
 <p>Treat naming as a design activity that clarifies the flow and reveals abstractions. Good names are evaluated in context and have meaning in relationships. A name is a concept, and a good name reflects a good design.</p>
 <h3 id="section-98">Principle 1: Names in Context (Embedding)</h3>
 <p><strong>A name cannot be evaluated in isolation. Evaluate it by embedding it in context.</strong> * <strong>Small Context (inside a function):</strong> In a small scope, short names like <code>total</code> and <code>items</code> are clear. * <strong>Large Context (class, module):</strong> When the class name provides context, the method name can become more concise, such as <code>Order.total()</code>.</p>

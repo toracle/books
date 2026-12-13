@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>The Present Moment symbol</title>
+  <g transform="translate(14 14)" fill="none" stroke="#454545" color="#454545" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="12" y="17" width="76" height="55" rx="5"/><path d="M28 83h44M50 72v11M21 48h14l6-14 9 26 8-19 5 7h16"/><circle cx="50" cy="60" r="3.2" fill="currentColor" stroke="none"/>
+  </g>
+</svg>

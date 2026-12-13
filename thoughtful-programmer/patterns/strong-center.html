@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://toracle.github.io/books/thoughtful-programmer/patterns/strong-center.html">
   <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thoughtful-programmer/patterns/strong-center.html">
   <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thoughtful-programmer/patterns/strong-center.html">
-  <link rel="stylesheet" href="../book.css">
+  <link rel="stylesheet" href="../book.css?v=3">
 </head>
 <body>
   <nav class="topbar" aria-label="Pattern Atlas">
@@ -16,7 +16,8 @@
   </nav>
 
   <main class="container detail">
-    <header class="book-header">
+    <header class="book-header pattern-title">
+      <img class="pattern-symbol" src="./art/strong-center-symbol.svg" width="128" height="128" alt="" decoding="async">
       <h1>A Strong Center</h1>
     </header>
     <details class="contents">
@@ -53,6 +54,17 @@
 <p>'If there is no "center" containing the core values, the peripheral functions lose their direction and become bloated.'</p>
 <p>Christopher Alexander said, "All living structures are composed of centers, and the strongest, dominant center creates the unity of the whole." * 'Loss of Essence:': If you cling to infrastructure or auxiliary functions, you miss the essential complexity of the problem you really need to solve. * 'Absence of Gravity:': If there is no strong center, it becomes difficult to determine where and how other functions should attach. The design drifts. * Feedback Delay: You receive validation for the most important business logic the latest, which increases the risk of having to overturn the fundamental structure later.</p>
 <h2 id="section-52">Solution</h2>
+<figure class="pattern-diagram">
+  <img src="./art/strong-center-diagram.svg" width="480" height="170" alt="" loading="lazy" decoding="async">
+  <figcaption>
+    <ol role="list" aria-label="Diagram key">
+      <li>The core behavior that delivers value</li>
+      <li>A user flow that depends on it</li>
+      <li>Supporting features added around it as needed</li>
+    </ol>
+    <p>Once the core behavior works, you have a reference for deciding what the surrounding features need to do.</p>
+  </figcaption>
+</figure>
 <p>Build the most essential value the system provides, that is the "strong core," first and most solidly.</p>
 <p>Infrastructure and tools are merely supporting roles to help the core.</p>
 <h3 id="section-58">Principle 1: Find the Essential Complexity</h3>

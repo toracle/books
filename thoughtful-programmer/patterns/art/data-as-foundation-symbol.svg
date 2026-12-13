@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Data as the Foundation symbol</title>
+  <g transform="translate(14 14)" fill="none" stroke="#454545" color="#454545" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="12" y="73" width="76" height="13" rx="2"/><path d="M29 73V53h42v20M36 53V38h28v15M50 38V16m-9 9 9-9 9 9M35 74v11m29-11v11"/>
+  </g>
+</svg>
