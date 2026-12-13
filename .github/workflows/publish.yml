@@ -26,9 +26,9 @@ jobs:
           cp index.html       _site/index.html
           mkdir -p _site/ko
           cp ko/index.html    _site/ko/index.html
-          cp -R thoughtful-programmer thinking-developer unfolding-of-remuda boring-ax _site/
-          cp -R ko/thoughtful-programmer ko/thinking-developer _site/ko/
-          cp -R ko/unfolding-of-remuda ko/boring-ax _site/ko/
+          cp -R thoughtful-programmer unfolding-of-remuda boring-ax _site/
+          cp -R ko/thoughtful-programmer ko/unfolding-of-remuda ko/boring-ax _site/ko/
+          python3 .github/scripts/publish_book_redirects.py _site
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
