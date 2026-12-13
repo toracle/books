@@ -1,0 +1,56 @@
+:root {
+  color-scheme: light;
+  --paper: #fafaf8;
+  --ink: #2c3e50;
+  --muted: #586879;
+  --accent: #3a6ea5;
+  --rule: #dce2e8;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.8 -apple-system, BlinkMacSystemFont, "Segoe UI", Pretendard, "Noto Sans KR", sans-serif;
+  overflow-wrap: anywhere;
+}
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  padding: 0.75rem max(1.25rem, calc((100% - 44rem) / 2));
+  border-bottom: 1px solid var(--rule);
+  background: #fff;
+}
+.container { max-width: 48rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2rem) 2rem; }
+.series-heading { margin: 2.6rem 0 1.75rem; }
+.series-name, .byline { color: var(--muted); font-size: 0.9rem; }
+h1 { margin: 0 0 0.5rem; font-size: clamp(1.75rem, 5.5vw, 2.75rem); line-height: 1.2; word-break: keep-all; }
+.series-name + h1 { margin-top: 0.4rem; }
+.deck { margin: 0; font-size: 1.13rem; }
+.byline { margin: 0.4rem 0 0.95rem; }
+h2 { margin: 0 0 0.8rem; font-size: 1.45rem; line-height: 1.4; word-break: keep-all; }
+h3 { margin: 1.55rem 0 0.5rem; font-size: 1.18rem; line-height: 1.5; word-break: keep-all; }
+p { margin: 0 0 1rem; }
+ol, ul { padding-left: 1.5rem; }
+
+.series-list { list-style: none; margin: 0; padding: 0; }
+.series-list > li { padding: 1rem 0; border-top: 1px solid var(--rule); }
+.series-list h3 { margin: 0; }
+.series-list ol { margin: 0.3rem 0 0; }
+.part-toc { padding: 0.9rem 1.2rem; border: 1px solid var(--rule); border-radius: 0.4rem; background: #fff; }
+.part-toc h2 { margin: 0; font-size: 1.05rem; }
+.part-toc ol { margin: 0.35rem 0 0; }
+.episode { margin: 2.65rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--rule); scroll-margin-top: 0.9rem; }
+.episode figure { max-width: min(100%, var(--figure-width, 100%)); margin: 1.45rem auto; }
+.episode img { display: block; width: 100%; height: auto; }
+.episode figcaption { margin-top: 0.45rem; color: var(--muted); font-size: 0.875rem; }
+code { overflow-wrap: anywhere; }
+
+footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; }
+.part-navigation { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; justify-content: space-between; margin: 0 0 0.8rem; }
+.part-navigation [rel="next"] { margin-inline-start: auto; }
