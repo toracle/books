@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Building the Browser, looking at module dependencies, and teaching agents to look again.">
+  <title>Chapter 4. Learning to see the structure · The Unfolding of Remuda</title>
+  <link rel="canonical" href="https://toracle.github.io/books/unfolding-of-remuda/part-4/">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/unfolding-of-remuda/part-4/">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/unfolding-of-remuda/part-4/">
+  <link rel="stylesheet" href="../../ko/unfolding-of-remuda/series.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Book navigation">
+    <a href="../../">Books</a>
+    <a href="../">Series contents</a>
+    <a href="../../ko/unfolding-of-remuda/part-4/" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+
+  <main class="container">
+    <header class="series-heading">
+      <a class="series-name" href="../">The Unfolding of Remuda</a>
+      <h1>Chapter 4. Learning to see the structure</h1>
+      <p class="byline">Jeongsoo Park</p>
+    </header>
+
+    <nav class="part-toc" aria-labelledby="episode-list">
+      <h2 id="episode-list">In this chapter</h2>
+      <ol start="15">
+        <li><a href="#chapter-15">Other People Had Been Thinking Along the Same Lines</a></li>
+        <li><a href="#chapter-16">Do I Need a Terminal on My Phone?</a></li>
+        <li><a href="#chapter-17">What the Build Times Were Telling Me</a></li>
+        <li><a href="#chapter-18">Helping AI See a Good Structure</a></li>
+      </ol>
+    </nav>
+
+    <article>
+      <section class="episode" id="chapter-15" aria-labelledby="chapter-15-title">
+        <h2 id="chapter-15-title">15. Other People Had Been Thinking Along the Same Lines</h2>
+<p><em>Convergent design, different contexts</em></p>
+<p>When I started cc-butler, I paid little attention to what similar software was out there.</p>
+<p>I’d seen cmux, liked its session list, and wanted to put one in Emacs. That was how it started.</p>
+<p>Then I began to hear about more tools. I learned about agent managers such as Orca and found out that other people were building their own ways to run coding agents.</p>
+<h3>How did we end up with such similar ideas?</h3>
+<p>Around the time I was making Remuda’s cluster, I came across a tool called Herdr. It also had a way of running agents across computers.</p>
+<p>I was surprised when I looked closer. Its makers seemed to have wrestled with many of the same questions. They’d used Rust. They’d embedded a runtime, and the runtime they’d chosen was Lua. Even their concerns about handling PTY output looked familiar to me.</p>
+<p>I’d started a standalone program because Emacs was crashing. I’d chosen Rust with installation and distribution in mind. I’d embedded a runtime because I wanted something I could extend as I had with Emacs. I’d considered Guile and other languages and ended up with Lua. When one computer ran out of resources, I’d connected several in a cluster.</p>
+<p>Somewhere else, a piece of software with a similar shape was taking form. That amazed me.</p>
+<figure>
+  <a href="../../ko/unfolding-of-remuda/assets/remuda-v1-21-sept29.png"><img src="../../ko/unfolding-of-remuda/assets/remuda-v1-21-sept29.png" alt="September 29, 2026, GoP. The day I found Herdr." loading="lazy"></a>
+  <figcaption>September 29, 2026, GoP. The day I found Herdr.</figcaption>
+</figure>
+<h3>Had I wasted my time?</h3>
+<p>I also thought, have I gone to all this trouble for nothing? If other people were already making something similar, did I really have to spend this much time making mine?</p>
+<p>I heard about teams that had raised money to make software like this. So there was a market for it. I’d been making something I needed. Other people saw a business.</p>
+<p>I wondered what would have happened if I’d finished it and made it public a little sooner. With two or three months’ head start, I might have been the first to plant a flag.</p>
+<p>I felt a little regret about that.</p>
+<p>At the time, though, I cared more about making a tool for the work in front of me than making a product for other people. I wanted to talk to Butler on Matrix, put my computers to work together, and keep the live programming environment I’d enjoyed in Emacs. A matching feature list would only get me so far. I wanted to see whether I could work the way I wanted to in it.</p>
+<h3>I didn’t find myself reaching for it</h3>
+<p>For a while I didn’t try Herdr. I think my pride was a little hurt.</p>
+<p>A month or two after discovering it, I gave it a try. It addressed a similar problem and made similar technical choices. Once I’d used it, I found myself reaching for it less than I’d expected.</p>
+<p>As I looked at how to set up the cluster, SSH felt like a hurdle. Some of my computers ran an SSH daemon and others didn’t. Having to set that up first was awkward in my environment. For someone else, SSH might be familiar and convenient. It can be a good choice if the infrastructure is already set up that way.</p>
+<h3>Form and context</h3>
+<p>That brings to mind the fit between form and context in Christopher Alexander’s early book <em>Notes on the Synthesis of Form</em>.</p>
+<p>A form has to work in the context where you put it.</p>
+<figure style="--figure-width: 1052px">
+  <a href="../assets/15-1.svg"><img src="../assets/15-1.svg" width="1052" height="468" alt="The same cluster feature in two different settings" loading="lazy"></a>
+  <figcaption>The same cluster feature in two different settings</figcaption>
+</figure>
+<p>Two tools can both list cluster support. Setting up a cluster and using it can feel quite different in each.</p>
+<p>The prerequisites, the preparation you need to do, and the environment you already work in all affect the experience. The tool I’d made fit my environment better. Someone working in a different environment might reach for a different tool.</p>
+<p>I came away feeling there was something to my decision to make what I needed.</p>
+<p>We’d set out from different places. Even working on similar problems, we could build things that took different forms.</p>
+<p>Remuda’s features had started with things I wanted to do. I needed a session list. I wanted a document at the side. I wanted to see whether an agent could do the typing I was doing. There were still things I wanted to try in the environment I’d made.</p>
+<p>And there were still things I wanted to build.</p>
+      </section>
+
+      <section class="episode" id="chapter-16" aria-labelledby="chapter-16-title">
+        <h2 id="chapter-16-title">16. Do I Need a Terminal on My Phone?</h2>
+<p><em>Choosing the right modality</em></p>
+<p>Running agents through Matrix and Element was useful for a while.</p>
+<p>As I used them, I found some things awkward. I wanted to visit the child sessions as well as talking to Butler. I wanted to go and find the file I needed, without waiting until someone sent it to me.</p>
+<p>I particularly wanted to use it on the iPad, where some things in Element didn’t work properly.</p>
+<p>I also had a hard time viewing HTML documents the way I wanted.</p>
+<p>For a while I thought about building another Matrix client like Element.</p>
+<h3>Did I really need a messenger?</h3>
+<p>When I thought through what I wanted to do, improving the messenger would only take me part of the way.</p>
+<p>I wanted to visit a session myself. I wanted to see its terminal if I needed to. I wanted to find what the agents had made and open HTML documents and images on the spot.</p>
+<p>One day I thought, why don’t I just make a GUI?</p>
+<p>Remuda had a session list, a cluster, and Drive. I could give them a place on the same screen. Pick a session from the list and see its terminal. Pick a file in Drive and see its contents in the document panel.</p>
+<p>That was the Remuda Browser.</p>
+<p>In Emacs I’d worked with sessions on the left, the active session in the middle, and a document on the right. This time I could see further. I could open documents made by sessions on several computers.</p>
+<figure>
+  <a href="../../ko/unfolding-of-remuda/assets/remuda-v1-nov26-browser.png"><img src="../../ko/unfolding-of-remuda/assets/remuda-v1-nov26-browser.png" alt="November 26, 2026, GoP. A skill document opened from the virtual drive in Remuda Browser." loading="lazy"></a>
+  <figcaption>November 26, 2026, GoP. A skill document opened from the virtual drive in Remuda Browser.</figcaption>
+</figure>
+<h3>I was tired of terminals</h3>
+<p>The GUI changed how I worked with agents.</p>
+<p>In Matrix I’d mostly talked to the Butlers. In the GUI I could visit the sessions myself.</p>
+<p>Then I noticed something else.</p>
+<p>Did I need to look at a terminal every time I wanted to talk to an agent? To be honest, I was tired of looking at terminals all day. On Facebook I saw a post about someone making a tool to make terminal input easier on a phone.</p>
+<p>I had a different question. Was a terminal the right way to talk to an agent on a phone in the first place?</p>
+<h3>What I wanted to do was talk</h3>
+<p>These were the things I wanted to say.</p>
+<p>Could you work on this? How far did you get? What went wrong? Is there another way? Can you show me what you made?</p>
+<p>Did I need to see all the terminal output to have that conversation?</p>
+<p>Sometimes I wanted to know what command the agent ran, what file it read, or what tool it called. I could look in the terminal.</p>
+<p>Most of the time I wanted to talk at a higher level. The agent could take care of the steps and tell me what I needed to know.</p>
+<p>I once compared it to a machine room. Terminal mode is like walking into the room and working the equipment yourself. I want to be able to go in whenever I need to. I also want somewhere I can give people work and talk to them without standing in the machine room all day.</p>
+<h3>There it was again</h3>
+<p>When I heard about Orca 2.0 and the Orca bot I thought, maybe the game’s nearly over.</p>
+<p>Then I thought, well, I have a chat mode.</p>
+<p>Then I found that Orca had a chat mode too. Oh, they have that as well.</p>
+<p>I wondered if the design behind their chat was different from what I had in mind. From the outside it looked as though they might be rendering terminal input and output in a different form. I hadn’t used it enough or studied the code, so I couldn’t say how it actually worked.</p>
+<p>I had something else in mind for Remuda.</p>
+<h3>A different act</h3>
+<p>In Remuda, doing work in the terminal and sending me a message were two separate acts for the agent.</p>
+<p>The agent used a tool call to write and send a message. It could tell me what it had done, what it had found, and where it needed a decision. Sending that message was another action the agent took in addition to the work it had done in the terminal.</p>
+<figure style="--figure-width: 958px">
+  <a href="../assets/16-1.svg"><img src="../assets/16-1.svg" width="958" height="520" alt="Terminal-centered communication and a separate messaging channel" loading="lazy"></a>
+  <figcaption>Terminal-centered communication and a separate messaging channel</figcaption>
+</figure>
+<p>In early December I quickly put together a phone app and started using it. Instead of following every line of a terminal on a small screen, I talked through the messages that came in via MCP. We tried out different ways to list the conversation threads and reply inside one.</p>
+<figure>
+  <a href="../../ko/unfolding-of-remuda/assets/remuda-v1-dec03-mobile.png"><img src="../../ko/unfolding-of-remuda/assets/remuda-v1-dec03-mobile.png" alt="December 3, 2026, GoP. An exchange carried over MCP in the mobile app." loading="lazy"></a>
+  <figcaption>December 3, 2026, GoP. An exchange carried over MCP in the mobile app.</figcaption>
+</figure>
+<p>I still thought there was something worth exploring in the direction I was going.</p>
+<p>Making a terminal comfortable to operate on a phone and making it comfortable to work with agents on a phone were different problems.</p>
+<p>And Remuda already had the pieces I needed for the second one.</p>
+      </section>
+
+      <section class="episode" id="chapter-17" aria-labelledby="chapter-17-title">
+        <h2 id="chapter-17-title">17. What the Build Times Were Telling Me</h2>
+<p><em>Seeing the architecture</em></p>
+<p>While I was building Remuda Browser, I ran into another problem. Builds took too long.</p>
+<p>With several agents working, changes and builds happened in different places at the same time. Compiling Rust uses a lot of CPU and memory. The computers were already busy with agents. I could make features faster, and the load from building them was becoming a bottleneck of its own.</p>
+<p>At first I needed to build a terminal multiplexer, embed Lua, and run Butler on top. Now I had the Browser and I was adding features there. The daemon and the Browser were doing quite different jobs. The way I developed them gave them too little separation.</p>
+<h3>Did these things need to build together?</h3>
+<p>I wanted to separate the pieces that belonged together from the ones that didn’t.</p>
+<p>Changing the Browser had become a different kind of task from changing the daemon. Why rebuild the daemon because I’d changed the way the Browser displayed something? I wanted to pull apart the things that could change independently.</p>
+<p>It mattered that I was using Remuda to develop Remuda. The daemon was the environment the agents I was working with were actually running in. When I changed how the Browser displayed something, I wanted to be able to leave that environment alone.</p>
+<p>Problems I’d already fixed also came back. Something that had worked would stop working. An agent could fix it when I asked, then changing something else might bring the problem back. I began to think that fixing each feature as it broke would only get me so far.</p>
+<p>I wanted to look at the architecture as it stood. How do you do that? There were already hundreds of files. I could read them one by one and still have a hard time seeing the whole thing.</p>
+<h3>Something I knew from social network analysis</h3>
+<p>I thought of some techniques I’d used in social network analysis.</p>
+<p>When you study relationships between people, you can look at who is connected to whom, who forms a group, and who connects one group to another.</p>
+<p>Could I look at the dependencies between software modules as a network? In fact, I’d analyzed code this way at a previous company.</p>
+<p>I asked the agents to investigate the dependencies between modules. They drew dependency graphs and block diagrams. We looked at a dendrogram to see which modules clustered together.</p>
+<p>I was looking for cohesive groups with plenty of links inside and relatively few links outside. There could still be links between groups. I wanted to be able to see the job of each group and its relationship to the others.</p>
+<figure style="--figure-width: 1000px">
+  <a href="../assets/17-1.svg"><img src="../assets/17-1.svg" width="1000" height="546" alt="A dependency network and a dendrogram" loading="lazy"></a>
+  <figcaption>A dependency network and a dendrogram</figcaption>
+</figure>
+<figure>
+  <a href="../../ko/unfolding-of-remuda/assets/remuda-v1-dec02-architecture.png"><img src="../../ko/unfolding-of-remuda/assets/remuda-v1-dec02-architecture.png" alt="December 2, 2026. In the original image, the upper left graph shows the dependencies after the changes and the upper right shows them before." loading="lazy"></a>
+  <figcaption>December 2, 2026. In the original image, the upper left graph shows the dependencies after the changes and the upper right shows them before.</figcaption>
+</figure>
+<p>I’d brought a method I used in one field into the work of understanding a software system.</p>
+<h3>Looking at the actual structure</h3>
+<p>You can get the dependencies as data. You can put which files refer to which other files into a CSV.</p>
+<p>I wanted to see their shape. Where did the dependencies concentrate? Did related modules form groups? Were modules with different responsibilities tangled up without a good reason?</p>
+<p>I had the AI draw a picture and look at it too.</p>
+<p>Look here. Isn’t this leaning too far to one side? Where are the groups that ought to hold together? Would the structure feel more natural if we pulled something apart?</p>
+<h3>What happened when I worked only from the bottom up</h3>
+<p>I began by analyzing the real dependencies and asking the agents to refactor based on the analysis. We worked from the bottom up, grouping nearby pieces and reducing links we didn’t need.</p>
+<p>It didn’t work as well as I’d expected. Studying the current structure could only get me so far beyond it. We fixed one local problem after another and seemed to keep going around the same place. It was hard to get out of local optimization.</p>
+<p>The files with many connections might have been closely related. They might also have had many connections because of the way we’d implemented them. If I wanted those relationships to change, grouping what was already linked wasn’t enough.</p>
+<p>So I had the agents draw the architecture from the top down too. We thought about Remuda as a whole, what the different pieces should do, and which could change on their own. Then we brought the structure we found from the bottom up together with the one we’d imagined from the top down.</p>
+<p>That was when something else I’d done before came back to me.</p>
+<p>It was something I’d used in coaching.</p>
+      </section>
+
+      <section class="episode" id="chapter-18" aria-labelledby="chapter-18-title">
+        <h2 id="chapter-18-title">18. Helping AI See a Good Structure</h2>
+<p><em>Coaching, vision, and self-feedback</em></p>
+<p>When I was refactoring Remuda, I think I drew quite a bit on what I’d done in coaching.</p>
+<p>One of those things was bringing the As-Is and the To-Be together.</p>
+<h3>Getting stuck in the present</h3>
+<p>It’s important to understand the As-Is. How is the code organized now? Which modules depend on each other? What problems actually show up?</p>
+<p>Looking only at the As-Is, you can get trapped in what is already there. You improve one thing, then another. From far enough away, you may still be going around in circles.</p>
+<p>Looking only at the To-Be can take you away from reality. You draw a plausible architecture without taking the constraints and relationships in the actual code into account.</p>
+<p>I had the agents look at both. Find the structure that’s there. Envision a better one. Bring them together.</p>
+<p>Either could come first. I wanted each perspective to change the other.</p>
+<p>The first target architecture I had them draw had pieces called Operator Workspace, Butler, Cluster Contracts, and Execution Node. We were distinguishing the user’s workspace, the organization of agents, the relationships between computers, and the place where a session actually ran.</p>
+<figure>
+  <a href="../../ko/unfolding-of-remuda/assets/remuda-v1-dec02-architecture.png"><img src="../../ko/unfolding-of-remuda/assets/remuda-v1-dec02-architecture.png" alt="December 2, 2026. The first target architecture is at the bottom of the original image." loading="lazy"></a>
+  <figcaption>December 2, 2026. The first target architecture is at the bottom of the original image.</figcaption>
+</figure>
+<figure style="--figure-width: 680px">
+  <a href="../assets/18-1.svg"><img src="../assets/18-1.svg" width="680" height="368" alt="Bringing As-Is analysis and To-Be design together" loading="lazy"></a>
+  <figcaption>Bringing As-Is analysis and To-Be design together</figcaption>
+</figure>
+<h3>Seeing the data and seeing the structure</h3>
+<p>I had the AI look at the As-Is visually. There were hundreds of files and dependencies between them. It could read them in a CSV. I asked it to draw the dependencies and then look at its picture using vision.</p>
+<p>Look here. Doesn’t it lean too far to one side? Aren’t there things that should form a group but don’t?</p>
+<p>Those were the things I said.</p>
+<p>We looked at the To-Be after drawing it too. Look at this. Isn’t this architecture a little more beautiful?</p>
+<h3>A good structure might be beautiful</h3>
+<p>One of the ideas that inspired me in Christopher Alexander’s books was how he thought of ornament and function together. Beauty belonged to how the thing worked. It could be more than something added at the end.</p>
+<p>A good structure can have a geometric beauty.</p>
+<p>Could I look at software that way too? Related things gather naturally. Each part holds together. The parts relate to each other in ways that make sense. Would that structure show a kind of order when I looked at it?</p>
+<p>A pretty diagram can still depict a poor architecture. Choose a different layout for the same dependency graph and it may look very different. The picture could only take us so far.</p>
+<p>I still found it worthwhile to look at the shape as a whole, spot a possible problem, and check it against the code and the dependencies.</p>
+<h3>Looking again</h3>
+<p>I had them repeat that process.</p>
+<p>Investigate the dependencies in the current code. Draw them. Use vision to look at the drawing. Find a weakness and change the code. Investigate the dependencies again. Draw them again and look again. Is it better than before? Where does it still fall short? Make another change.</p>
+<p>I wanted a self-feedback loop. I wanted the agents to be able to look at and evaluate the result of a change, then use what they saw to improve it.</p>
+<figure style="--figure-width: 500px">
+  <a href="../assets/18-2.svg"><img src="../assets/18-2.svg" width="500" height="436" alt="The feedback loop for observing and improving structure" loading="lazy"></a>
+  <figcaption>The feedback loop for observing and improving structure</figcaption>
+</figure>
+<p>After a few cycles I wanted to draw the To-Be again. Once the structure showed more clearly, I asked the agents to think through its major pieces once more. Entry-point Composition, Remuda Extension Runtime, Operations and Delivery, Cluster and Connections, and Shared Policy emerged.</p>
+<figure>
+  <a href="../../ko/unfolding-of-remuda/assets/remuda-v1-dec02-target.png"><img src="../../ko/unfolding-of-remuda/assets/remuda-v1-dec02-target.png" alt="The target architecture, drawn again later the same day." loading="lazy"></a>
+  <figcaption>The target architecture, drawn again later the same day.</figcaption>
+</figure>
+<p>As the code got better, I could see elements I hadn’t seen clearly before and reconsider what I wanted the structure to become. In Alexander’s language, the latent centers became easier to see. The agents had another chance to look at what they’d made. I was looking at it too, finding things I hadn’t thought of at first.</p>
+<h3>What does it take to recognize a good result?</h3>
+<p>Using AI has made me think about judgment.</p>
+<p>Being able to make something and knowing whether it’s good are different abilities. An AI can write a lot of code and still produce a poor structure. I think it matters as much to give it a way to look at and evaluate what it makes as it does to tell it what to make.</p>
+<p>A test can tell you whether an explicit condition holds. Judging the structure as a whole may take other kinds of observation and feedback. Getting an agent to look at its dependency graph with vision was one attempt.</p>
+<p>Techniques I’d used in coaching people, methods I’d used in social network analysis, and things I’d thought about while reading Alexander all met in the work of building software with AI.</p>
+<p>That was quite an experience too.</p>
+      </section>
+    </article>
+
+    <footer>
+      <nav class="part-navigation" aria-label="Previous and next chapters">
+        <a rel="prev" href="../part-3/">← Chapter 3. Across boundaries</a>
+        <a rel="next" href="../part-5/">Chapter 5. The unfolding →</a>
+      </nav>
+      <p><a href="../">Series contents</a> · <a href="https://warmblood-kr.github.io/remuda/blog.html">Remuda blog</a> · <a href="https://wiki.wooridle.net/TheUnfoldingOfRemuda" hreflang="ko">Korean wiki original</a></p>
+    </footer>
+  </main>
+</body>
+</html>
