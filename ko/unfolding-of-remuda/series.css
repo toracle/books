@@ -41,6 +41,10 @@ ol, ul { padding-left: 1.5rem; }
 .series-list { list-style: none; margin: 0; padding: 0; }
 .series-list > li { padding: 1rem 0; border-top: 1px solid var(--rule); }
 .series-list h3 { margin: 0; }
+.essay-index { padding-top: 0.8rem; border-top: 1px solid var(--rule); }
+.essay-index summary { width: fit-content; font-weight: 600; cursor: pointer; }
+.essay-index summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.essay-index ol { margin: 0.55rem 0 0; }
 .part-toc { padding: 0.9rem 1.2rem; border: 1px solid var(--rule); border-radius: 0.4rem; background: #fff; }
 .part-toc h2 { margin: 0; font-size: 1.05rem; }
 .part-toc ol { margin: 0.35rem 0 0; }
