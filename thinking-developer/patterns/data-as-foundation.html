@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data as the Foundation</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thinking-developer/patterns/data-as-foundation.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/data-as-foundation.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/data-as-foundation.html">
+  <link rel="stylesheet" href="../book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Pattern Atlas">
+    <a href="../?map=data-as-foundation#pattern-map">Pattern Atlas</a>
+    <a href="../../ko/thinking-developer/patterns/data-as-foundation.html" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>Data as the Foundation</h1>
+    </header>
+    <details class="contents">
+      <summary>On this page</summary>
+      <ol>
+          <li><a href="#section-8">The Story: The Tangled Loop</a></li>
+          <li><a href="#section-52">Context</a></li>
+          <li><a href="#section-65">Problem</a></li>
+          <li><a href="#section-132">Solution</a></li>
+          <li><a href="#section-278">The LLM Era: Representation Matters More Than Ever</a></li>
+          <li><a href="#section-301">Practical Examples</a></li>
+          <li><a href="#section-327">Common Pitfalls</a></li>
+          <li><a href="#section-336">Connection to Other Patterns</a></li>
+          <li><a href="#section-343">Signs of Success</a></li>
+          <li><a href="#section-349">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p>Pattern Language for Junior Developers - How to achieve clarity by transforming complex logic into simple data structures</p>
+<h2 id="section-8">The Story: The Tangled Loop</h2>
+<p>Junior developer Minsu wrote the code to display the list of users received from the API on the screen. The code worked, but it stopped while reviewing one.</p>
+<p>"What is happening inside this for loop?" one asked.</p>
+<p>Minsu answered confidently. "I am converting the data received from the API into our format. First, I create an empty array, then iterate through each user, change the format if there is a name, check the permissions, and add only the active users..."</p>
+<p>Hana nodded. "But can someone reading this loop understand that? They have to read all 10 lines to know, 'Ah, this was the active user filtering.'"</p>
+<p>"Shall we add comments?" Minsu suggested.</p>
+<p>"Not comments," Hana said with a smile. "Let the data speak."</p>
+<p>Hana rewrote the code:</p>
+<pre class="javascript"><code>// Before (Procedural)
+const result = []
+for (const user of apiUsers) {
+  if (user.status === &#39;active&#39;) {
+    const formatted = {
+      name: user.firstName + &#39; &#39; + user.lastName,
+      role: user.permissions.role
+    }
+    result.push(formatted)
+  }
+}
+
+// After (Data-Driven)
+const activeUsers = apiUsers.filter(isActive)
+const displayUsers = activeUsers.map(toDisplayFormat)
+
+// Data transformations are explicit
+const isActive = user =&gt; user.status === &#39;active&#39;
+const toDisplayFormat = user =&gt; ({
+  name: `${user.firstName} ${user.lastName}`,
+  role: user.permissions.role
+})</code></pre>
+<p>"See?" Hana explained. "When the logic looks complicated, it's actually because the <strong>data is complicated.</strong> To make the logic simple, you must first structure the data correctly. Then the logic becomes simple by itself."</p>
+<h2 id="section-52">Context</h2>
+<p>You are implementing a feature. You handle API responses, apply business rules, or write code that behaves differently based on various conditions. The code works, but it is difficult to read, difficult to modify, and bugs are easy to hide.</p>
+<p>Everyday situations: * You need to convert external API responses into an internal format. * Business rules are entangled in multiple if-else statements. * The same logic is repeated in several forms in different places. * Every time a new case is added, the code becomes more complicated.</p>
+<p>Your code is full of 'how' but hides the 'what'.</p>
+<h2 id="section-65">Problem</h2>
+<p>'Complexity accumulates in the logic if you focus on the logic.' Many developers are familiar with procedural thinking: 'Do this, then do that, and then...' But this approach creates many problems:</p>
+<h3 id="section-69">Unreadable Loop</h3>
+<pre class="javascript"><code>const result = []
+for (const item of items) {
+  // 10-20 lines of complex logic
+  // What is this loop actually doing?
+}</code></pre>
+<p>You must read the logic inside the loop to know, 'Ah, this was filtering' or 'This was a transformation.' <strong>the intention is hidden in the implementation.</strong></p>
+<h3 id="section-81">Absence of transformation</h3>
+<p>When receiving a response from an external API and using it in internal logic, the common mistake is as follows: 1. Creating an empty variable 2. Iterating with a for loop 3. Adding elements one by one</p>
+<pre class="javascript"><code>const users = []
+for (const apiUser of apiResponse.data) {
+  users.push({
+    id: apiUser.userId,
+    name: apiUser.fullName,
+    active: apiUser.status === &#39;ACTIVE&#39;
+  })
+}</code></pre>
+<p><strong>Problem:</strong> This is data transformation, but the code does not state it. The reader must read the loop to know, 'Ah, it's a transformation.' When data that has the same meaning (semantic) has a different representation, if that transformation is not explicitly made, the intention of the code is hidden.</p>
+<h3 id="section-101">Explosion of logic</h3>
+<p>As business rules increase, so do the if-else statements:</p>
+<pre class="javascript"><code>function calculatePrice(item, user) {
+  let price = item.basePrice
+
+  if (user.type === &#39;premium&#39;) {
+    price = price * 0.9
+  } else if (user.type === &#39;vip&#39;) {
+    price = price * 0.8
+  }
+
+  if (item.category === &#39;electronics&#39;) {
+    if (user.country === &#39;US&#39;) {
+      price = price * 1.1  // tax
+    }
+  }
+
+  if (isHoliday() &amp;&amp; item.onSale) {
+    price = price * 0.95
+  }
+
+  return price
+}</code></pre>
+<p>Problem: The logic is hardcoded in the code. To add a new rule, you have to modify the code. Because the rules are intertwined, changing one can break others. The root cause of all this complexity is that we are treating <strong>data as logic, not data.</strong></p>
+<h2 id="section-132">Solution</h2>
+<p>If you want to simplify the logic, first structure the data correctly. Much of programming is actually transforming data. If you make this explicit, the logic will naturally simplify.</p>
+<h3 id="section-136">Principle 1: Make Data Transformations Explicit</h3>
+<p>Instead of procedural loops, explicitly express the data transformation.</p>
+<p><strong>Before:</strong></p>
+<pre class="javascript"><code>const result = []
+for (const item of items) {
+  if (item.active) {
+    result.push(transform(item))
+  }
+}</code></pre>
+<p><strong>After:</strong></p>
+<pre class="javascript"><code>const result = items
+  .filter(isActive)
+  .map(transform)</code></pre>
+<p>Difference: The second one shows "what is being done" immediately. Filtering, transforming. <strong>the intention is revealed in the structure.</strong></p>
+<h3 id="section-159">Principle 2: Separate External and Internal Representations</h3>
+<p>Data from an external API is an external representation. Explicitly transform it into a representation that matches the internal logic.</p>
+<pre class="javascript"><code>// External representation (from API)
+type ApiUser = {
+  userId: string
+  fullName: string
+  status: &#39;ACTIVE&#39; | &#39;INACTIVE&#39;
+  permissions: { role: string }
+}
+
+// Internal representation (for our domain)
+type User = {
+  id: string
+  name: string
+  active: boolean
+  role: string
+}
+
+// Explicit transformation
+function fromApi(apiUser: ApiUser): User {
+  return {
+    id: apiUser.userId,
+    name: apiUser.fullName,
+    active: apiUser.status === &#39;ACTIVE&#39;,
+    role: apiUser.permissions.role
+  }
+}
+
+// Usage is clear
+const users = apiResponse.data.map(fromApi)</code></pre>
+<p>Now, the code reader can clearly understand what the external data looks like, what the internal data looks like, and how the transformation occurs. <strong>the same semantic, different representation</strong> - and that transformation is explicit.</p>
+<h3 id="section-196">Principle 3: Encode Logic as Data</h3>
+<p>If the logic becomes more complex, ask whether it can be expressed as data.</p>
+<p><strong>Before (Logic as Code):</strong></p>
+<pre class="javascript"><code>function calculatePrice(item, user) {
+  let price = item.basePrice
+
+  if (user.type === &#39;premium&#39;) {
+    price = price * 0.9
+  } else if (user.type === &#39;vip&#39;) {
+    price = price * 0.8
+  }
+
+  return price
+}</code></pre>
+<p><strong>After (Logic as Data):</strong></p>
+<pre class="javascript"><code>const discountRules = {
+  premium: 0.9,
+  vip: 0.8,
+  regular: 1.0
+}
+
+function calculatePrice(item, user) {
+  const discount = discountRules[user.type] || 1.0
+  return item.basePrice * discount
+}</code></pre>
+<p>If the rules become more complex:</p>
+<pre class="javascript"><code>const pricingRules = [
+  {
+    condition: user =&gt; user.type === &#39;vip&#39;,
+    apply: price =&gt; price * 0.8
+  },
+  {
+    condition: user =&gt; user.points &gt; 1000,
+    apply: price =&gt; price * 0.95
+  }
+]
+
+function calculatePrice(item, user) {
+  return pricingRules
+    .filter(rule =&gt; rule.condition(user))
+    .reduce((price, rule) =&gt; rule.apply(price), item.basePrice)
+}</code></pre>
+<p>Now, adding a new rule is <strong>adding data.</strong> You do not modify the code.</p>
+<h3 id="section-252">Principle 4: Build Domain-Specific Languages</h3>
+<p>When the data structure becomes sufficiently complex, it becomes a language. <strong>Express the concept in language, that is, data.</strong></p>
+<pre class="javascript"><code>// Configuration as DSL
+const workflow = {
+  steps: [
+    { type: &#39;validate&#39;, schema: userSchema },
+    { type: &#39;transform&#39;, mapper: toInternalFormat },
+    { type: &#39;save&#39;, repository: userRepo }
+  ]
+}
+
+async function executeWorkflow(data, workflow) {
+  let result = data
+  for (const step of workflow.steps) {
+    result = await executeStep(step, result)
+  }
+  return result
+}</code></pre>
+<p>Business logic is expressed as <strong>configuration data</strong>. The code is merely the engine that interprets that data.</p>
+<h2 id="section-278">The LLM Era: Representation Matters More Than Ever</h2>
+<p>In the age of LLMs, the importance of representation has become even greater.</p>
+<h3 id="section-282">Code as Communication</h3>
+<p>In the past, code was a command for the computer, but currently, code is a <strong>conversation</strong> between humans, AI, and the computer. Well-structured data is easy for LLMs to understand, generate, and modify.</p>
+<pre class="javascript"><code>// LLM이 이해하기 쉬운 코드
+const activeUsers = users.filter(isActive)
+const displayNames = activeUsers.map(toDisplayName)</code></pre>
+<p>The second code is <strong>semantically clear</strong>. LLMs can immediately understand and correct it accurately.</p>
+<h3 id="section-294">Language Beyond Code: Data as Universal Representation</h3>
+<p>LLM stands for Large “<strong>Language</strong>” Model. Here, language encompasses domain knowledge expressed in structured data. The idea is to create a language for representing domain knowledge as structured data, as XML vocabularies such as MathML and MusicXML sought to do in the late 1990s.</p>
+<p><strong>Key Insight:</strong> Designing the data structure is equivalent to designing the <strong>domain language</strong>. And a well-designed domain language facilitates communication between humans, LLMs, and domain experts.</p>
+<h2 id="section-301">Practical Examples</h2>
+<h3 id="section-303">Example 1: API Response Transformation</h3>
+<p><strong>Data-Driven Approach:</strong></p>
+<pre class="javascript"><code>// 1. Define representations
+type ApiUser = { user_id: string, first_name: string, status: string }
+type User = { id: string, name: string, active: boolean }
+
+// 2. Explicit transformations
+const toUser = (apiUser: ApiUser): User =&gt; ({
+  id: apiUser.user_id,
+  name: apiUser.first_name,
+  active: apiUser.status === &#39;active&#39;
+})
+
+// 3. Usage
+const users = apiResponse.data.map(toUser)</code></pre>
+<h3 id="section-322">Example 2: Business Rules as Data</h3>
+<p>If you manage rules as a list, you can add new rules by adding data without touching the code. This maximizes testability and maintainability.</p>
+<h2 id="section-327">Common Pitfalls</h2>
+<h3 id="section-329">"But Loops are Faster!"</h3>
+<p>Optimize performance later. Clarity comes first. Clear code has fewer bugs and is much easier to optimize later.</p>
+<h3 id="section-332">"But Data Structures are Hard!"</h3>
+<p>The time spent designing the data structure significantly saves the time spent debugging later.</p>
+<h2 id="section-336">Connection to Other Patterns</h2>
+<ul>
+<li><a href="language-building.html">Building a Language</a> - When the data structure becomes sufficiently rich, it becomes the language that expresses the domain. 'Natural extension'</li>
+<li><a href="complexity-taming.html">Taming Complexity</a> - Moving complex logic into a data structure is one of the most powerful tools for taming complexity. 'Direct application'</li>
+<li><a href="two-worlds.html">The Two Worlds of Problem and Solution</a> - Separating the data representation from the outside and the inside is like dividing the problem space and the solution space. 'Principle'</li>
+<li><a href="names-as-design.html">Naming as Design</a> - The act of naming the fields of the data itself determines the foundational design of the system. 'Foundation'</li>
+</ul>
+<h2 id="section-343">Signs of Success</h2>
+<ul>
+<li>When you look at the code, you immediately know what it does.</li>
+<li>The transformation is explicit and reusable.</li>
+<li>LLMs can easily understand and modify the code.</li>
+</ul>
+<h2 id="section-349">The Ultimate Insight</h2>
+<p>The essence of programming is 'data + transformation = program'.</p>
+<p>If the logic looks complicated, look at the data. The correct data structure simplifies the logic. This is the start of all clean code.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="Nearby entries">
+        <a rel="prev" href="two-worlds.html">Previous · The Two Worlds of Problem and Solution</a>
+        <a rel="next" href="language-building.html">Next · Building a Language</a>
+      </nav>
+      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/DataAsFoundation">Korean wiki source</a></p>
+    </footer>
+  </main>
+</body>
+</html>

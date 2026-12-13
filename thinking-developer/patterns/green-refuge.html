@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Green Refuge</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thinking-developer/patterns/green-refuge.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/green-refuge.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/green-refuge.html">
+  <link rel="stylesheet" href="../book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Pattern Atlas">
+    <a href="../?map=green-refuge#pattern-map">Pattern Atlas</a>
+    <a href="../../ko/thinking-developer/patterns/green-refuge.html" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>The Green Refuge</h1>
+    </header>
+    <details class="contents">
+      <summary>On this page</summary>
+      <ol>
+          <li><a href="#section-8">The Story 1: The Quick Fix Trap (Programming)</a></li>
+          <li><a href="#section-19">The Story 2: The Mountain Storm (Ordinary Life)</a></li>
+          <li><a href="#section-30">Context</a></li>
+          <li><a href="#section-43">Problem</a></li>
+          <li><a href="#section-55">Solution</a></li>
+          <li><a href="#section-84">Real Examples</a></li>
+          <li><a href="#section-102">Common Pitfalls</a></li>
+          <li><a href="#section-116">Connection to Other Patterns</a></li>
+          <li><a href="#section-123">Signs of Success</a></li>
+          <li><a href="#section-130">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p>Pattern Language for Junior Developers - How to Safely Handle Complexity in a Storm of Confusion</p>
+<h2 id="section-8">The Story 1: The Quick Fix Trap (Programming)</h2>
+<p>Two developers, Minsu and Hana, are working on a difficult bug fix.</p>
+<p><strong>Minsu’s Story (The Deep Hole):</strong> Minsu fixed a single line of code, and the tests broke. "Ah, I just need to fix this part." He fixed another file. Then, three more tests broke. "I didn't expect this... let's fix this too." One hour later, Minsu had eight files open, and twenty tests were failing. He forgot what he was originally trying to fix. His mind went blank, and cold sweat began to break out. "It's too far to revert everything..."</p>
+<p><strong>Hana’s Story (The Base Camp):</strong> Hana fixed some code, and the tests broke. She tried to find the cause for two minutes. But it seemed more complicated than expected. "Hmm, maybe my hypothesis is wrong." Hana immediately ran <code>git checkout .</code> to revert the code to its last working state. "It's back to green. It's safe." Hana took a deep breath and tried again by breaking the problem down into smaller units. Fifteen minutes later, she safely fixed the bug.</p>
+<h2 id="section-19">The Story 2: The Mountain Storm (Ordinary Life)</h2>
+<p>Minsu and Hana are climbing towards the summit of Hallasan Mountain.</p>
+<p><strong>Minsu’s Hike (The Dangerous Climb):</strong> With the summit just 300m away, a sudden, fierce storm began to roll in. Minsu thought, "We're almost there, I don't want to miss it. If we just hold on a little longer, it will be the summit." Despite the lack of visibility, he pushed forward recklessly. However, he lost his way, and his stamina rapidly declined. Minsu found himself isolated near a cliff edge, in a dangerous situation where he had to wait for rescue.</p>
+<p><strong>Hana’s Hike (The Refuge Return):</strong> As the storm began, Hana stopped immediately. "The situation is out of my control now." Without hesitation, she turned and returned to the refuge, which was 10 minutes away. Sheltered in the warm refuge, Hana reviewed the map and waited for the weather to improve. Thanks to securing safety, Hana was able to safely reach the summit under the clear skies the next day. Hana knew that a sure retreat was a faster path than reckless advance.</p>
+<h2 id="section-30">Context</h2>
+<p>You are modifying the code while stepping on <a href="baby-steps.html">Baby Steps</a>. However, the test failed in the step you just performed, or the system began to behave in unexpected ways.</p>
+<p>Normal situation: * The test turned red. * You start to be confused, thinking, "Huh? Why isn't this working?" * You try to modify the code here and there to find the cause, but the situation gets worse. * You want to undo the changes, but you don't know what to undo because you have already touched too much code.</p>
+<p>You are now in a <strong>storm of confusion</strong> and need a safe <strong>refuge</strong>.</p>
+<h2 id="section-43">Problem</h2>
+<p><strong>If you keep moving forward while in a </strong>red light (failure) state, you lose control and fall into the</p>
+<p>Many developers feel the pressure to "fix it while moving forward" when they encounter failure. However, coding in a broken state is dangerous: * Accumulation of Uncertainty: You cannot tell whether the cause of the failure is the line you just changed or the three lines you fixed afterward. * Cognitive load surge: Brain energy is depleted while simulating a broken system in the mind. * Sunk Cost Fallacy: You keep holding on because you don't want to regret what you've already fixed, and in the end, you ruin the entire task.</p>
+<p>A failed state is a warning the system sends you: "You do not understand this situation as much as you think you do."</p>
+<h2 id="section-55">Solution</h2>
+<p>If a test fails and is not resolved within 5 minutes, immediately revert to the last successful state (Green).</p>
+<p>GreenRefuge is not just a rollback; it is an act of recovering mental peace and system control.</p>
+<h3 id="section-61">Principle 1: Revert is a Feature</h3>
+<p>Do not think of reverting as a defeat. It is the most powerful debugging tool. * The working state (Green) is your "base camp". * In the base camp, you can try anything because you can always return. * When you have the certainty that there is a place to return to, you can experiment more boldly and creatively.</p>
+<h3 id="section-67">Principle 2: The 5-Minute Rule</h3>
+<p>Do not look at the red bar for more than 5 minutes. * 2 minutes: Find the cause. * 3 minutes: Formulate a hypothesis and try to modify it. * 5 minutes: If it is not resolved, always Revert.</p>
+<h3 id="section-73">Principle 3: Take a Smaller Step</h3>
+<p>If you have returned to a safe place, plan a <strong>smaller step</strong> than what you just attempted. * You have obtained the information about why it failed, and that is enough. * Do not go back on the failed path. Find another path, or break that path down further.</p>
+<h3 id="section-78">Principle 4: Frequent Commits</h3>
+<p>Create safe havens frequently. * Make local commits every 10 minutes, or every meaningful small change. * The more frequent the commits, the less work you lose when reverting.</p>
+<h2 id="section-84">Real Examples</h2>
+<h3 id="section-86">Example 1: Refactoring Gone Wrong</h3>
+<p>Renaming the method and refactoring the internal logic broke 10 tests. 1. Find typos or simple mistakes for 3 minutes. 2. I don't see it. 3. Execute <code>git reset --hard</code>. 4. Back to the green state. 5. This time, first rename the method and commit. Then fix the internal logic one by one.</p>
+<h3 id="section-94">Example 2: Library Upgrade</h3>
+<p>I installed a new library version, but the existing functionality doesn't work. 1. I try changing the settings, but the error still occurs. 2. 5 minutes have passed. 3. Revert the library version. 4. From the green state, reread the library documentation, investigate the scope of impact, and try again.</p>
+<h2 id="section-102">Common Pitfalls</h2>
+<h3 id="section-104">"I'm almost there!"</h3>
+<p>This is the most dangerous thought. The feeling of "almost done" is often an illusion. In a broken state, that "almost" can extend to several hours.</p>
+<h3 id="section-107">Fear of Losing Work</h3>
+<p>Not undoing because the code written in 10 minutes is a waste. However, spending two hours holding onto messy and broken 10-minute pieces of code is a much greater loss. You can write it in two minutes in a clean refuge.</p>
+<h3 id="section-111">Ego</h3>
+<p>The thought "I can't fix this?" prevents undoing. Senior developers use undoing more often and more boldly. They believe in the power of the <strong>process</strong> rather than their own ability.</p>
+<h2 id="section-116">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="baby-steps.html">Baby Steps</a></strong> - If you take small steps, you lose almost nothing when returning to the sanctuary. <em>Mutual Complementarity</em></li>
+<li><strong><a href="tiny-experiment.html">A Tiny Experiment</a></strong> - If an experiment fails, immediately return to the sanctuary and design another experiment. <em>Flow</em></li>
+<li><strong><a href="atomic-commit.html">An Atomic Commit</a></strong> - Frequent commits make the safe sanctuary tighter. <em>Tools</em></li>
+<li><strong><a href="tight-loop.html">A Tight Feedback Loop</a></strong> - The shorter the feedback loop, the less time you remain in the red state. <em>Effect</em></li>
+</ul>
+<h2 id="section-123">Signs of Success</h2>
+<ul>
+<li>When tests break, you calmly smile and press Revert.</li>
+<li>The time spent seeing the red bar while coding all day is not more than 10 minutes.</li>
+<li>When asked "How did you solve it?", you answer "I reverted it because it wouldn't work and made it easier."</li>
+<li>When leaving work, you always see the green bar and leave in a good mood.</li>
+</ul>
+<h2 id="section-130">The Ultimate Insight</h2>
+<p>**The green bar is not just a simple test pass; it is your "safe zone".*</p>
+<p>When sailing in a stormy sea, the most important skill is not how to go forward, but how to return to the harbor. If you know where the harbor is and when to return, you will never be shipwrecked.</p>
+<p>Cherish your refuge. It is the place where you become the smartest and most creative.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="Nearby entries">
+        <a rel="prev" href="short-leash.html">Previous · Keep Assumptions on a Short Leash</a>
+        <a rel="next" href="the95-percent-rule.html">Next · The 95 Percent Rule</a>
+      </nav>
+      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/GreenRefuge">Korean wiki source</a></p>
+    </footer>
+  </main>
+</body>
+</html>

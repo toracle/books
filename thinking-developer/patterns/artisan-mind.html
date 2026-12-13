@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Artisan’s Mind</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thinking-developer/patterns/artisan-mind.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/artisan-mind.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/artisan-mind.html">
+  <link rel="stylesheet" href="../book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Pattern Atlas">
+    <a href="../?map=artisan-mind#pattern-map">Pattern Atlas</a>
+    <a href="../../ko/thinking-developer/patterns/artisan-mind.html" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>The Artisan’s Mind</h1>
+    </header>
+    <details class="contents">
+      <summary>On this page</summary>
+      <ol>
+          <li><a href="#section-8">The Story: The Physicist and The Carpenter</a></li>
+          <li><a href="#section-31">Context</a></li>
+          <li><a href="#section-44">Problem</a></li>
+          <li><a href="#section-81">Solution</a></li>
+          <li><a href="#section-125">Real Examples</a></li>
+          <li><a href="#section-143">Common Pitfalls</a></li>
+          <li><a href="#section-155">Connection to Other Patterns</a></li>
+          <li><a href="#section-161">Signs of Success</a></li>
+          <li><a href="#section-172">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p>Pattern Language for Junior Developers - How to Approach Programming as Craft, Not Science</p>
+<h2 id="section-8">The Story: The Physicist and The Carpenter</h2>
+<p>A junior developer, who is not a computer science major, had been struggling for days with a database performance issue.</p>
+<p>The senior approached and asked, "Where are you stuck?"</p>
+<p>"I am reading papers on the disk I/O costs of B-Tree and LSM-Tree. I want to prove what is mathematically optimal for our data pattern. Since I am not a major, I'm afraid I won't be able to write code if I don't perfectly understand this basic theory."</p>
+<p>The senior smiled and said, "We are not physicists; we are carpenters."</p>
+<p>"Carpenters?"</p>
+<p>"Think about the old glass artisans. They didn't know the molecular structure (Si atoms) or the boiling point chemically, but they made beautiful stained glass by seeing the temperature of the fire and feeling the viscosity of the glass with their hands."</p>
+<p>The senior took the keyboard and continued.</p>
+<p>“We don’t have to prove with 100% certainty why it works before we start, the way a scientist might. As craftspeople, we need to know how to use the tools to get a result. Put the paper down, insert a million dummy records, and run a benchmark. That’ll be faster.”</p>
+<p>The junior hesitated and wrote the test code. The result came out in 10 minutes.</p>
+<p>'This is the 'Hacker Mind'. What's more important than theory is the courage to create something even with incomplete knowledge.</p>
+<h2 id="section-31">Context</h2>
+<p>You feel overwhelmed in front of a complex technology stack. You feel like you don't know the internal principles of the library, the compiler structure, or the OS kernel.</p>
+<p>Especially if you are not a Computer Science major, you constantly hesitate to write code until you delve into the theory books or until you fully understand it, thinking, 'I lack the fundamentals.'</p>
+<p>Everyday situation: * 'I can't use it because I don't understand how this library works 100%.' * 'The majors must know everything. I am an imposter.' * The time spent reading documentation is ten times longer than the time spent writing code. * You spend time looking for code that is 'elegant and theoretically perfect' rather than working code.</p>
+<h2 id="section-44">Problem</h2>
+<p>If you misunderstand programming as purely a realm of pure science or mathematical proof, you fall into 'Analysis Paralysis' and growth slows down.</p>
+<h3 id="section-48">The Science Trap</h3>
+<p>Science focuses on 'Why'. "Why does an apple fall?" Craft focuses on 'How'. "How do I catch the falling apple?"</p>
+<p>Many juniors try to approach programming only as science. * They try to determine the operating principles of every layer. * They cannot tolerate uncertainty. * They accept failure (errors) not as experiments but as 'wrongness'.</p>
+<p>However, modern software is too complex for one person to know all the principles. We can use a smartphone excellently without knowing the physics of smartphone semiconductors.</p>
+<h3 id="section-60">The Non-CS Handicap Myth</h3>
+<p>The handicap mentality often experienced by non-majors: "I can't do it because I don't have the basics of CS."</p>
+<p>However, what is more important in the field than CS knowledge itself (such as automata, compiler theory, etc.) is the <strong>Hacker Mind</strong> gained while performing CS tasks. * 'If I don't know it, I'll just try it out' (Trial and Error) * 'If it breaks, I'll fix it' (Resilience) * 'Let's just make it work first' (Pragmatism)</p>
+<p>This is not knowledge, but rather an <strong>attitude</strong>. The problem is not a lack of major knowledge, but a lack of this attitude.</p>
+<h3 id="section-71">Implicit vs Explicit Knowledge</h3>
+<p>Explicit knowledge (books, lectures) is easy to learn. However, the path to becoming a master of programming lies in <strong>Implicit Knowledge</strong>. * 'This code smells somehow?' (Code Smell) * 'This structure seems cleaner.' (Intuition) * 'I have a feeling a bug is about to pop up here.' (Insight)</p>
+<p>This is not gained by studying in front of a desk, but only through numerous trial-and-error and experience (Craft).</p>
+<h2 id="section-81">Solution</h2>
+<p>'Treat programming as the refinement of a skill, not as 'scientific inquiry'.' Pursue empirical usefulness rather than theoretical perfection, and do not fear starting with incomplete knowledge.</p>
+<h3 id="section-85">Principle 1: Be a Hacker, Not Just a Scientist</h3>
+<p>The masters of early IT were more hackers than scientists. They discovered principles by taking apart the machines (Hack), poking them, and observing the reactions, even without a manual.</p>
+<ul>
+<li>'Execution comes first:' Do not delay execution while studying theory.</li>
+<li>'Discovery Learning:' Running the code in a REPL (Read-Eval-Print Loop) tells you more than just reading the documentation.</li>
+<li>'Acknowledge the Black Box:' You can use tools through input and output, even if you don't know the inside, just as a glass artisan doesn't need to know the Si atom.</li>
+</ul>
+<h3 id="section-93">Principle 2: Bayesian Programming</h3>
+<p>We can never know everything. Approach it probabilistically with 'Incomplete Knowledge'.</p>
+<ul>
+<li>"I don't fully understand this library internally, but looking at the documentation, it seems to solve 90% of my problem." -&gt; 'Write it.'</li>
+<li>"Let's figure it out when a problem arises." (Just-in-Time Learning)</li>
+<li>Our knowledge is not fixed truth, but a Bayesian probability distribution that is continuously updated through experience.</li>
+</ul>
+<h3 id="section-101">Principle 3: Cultivate Intuition (The Sight)</h3>
+<p>Cultivating the <strong>sight</strong> to distinguish between good design and bad design is more important than memorizing theory.</p>
+<ul>
+<li><strong>Read a lot of good code:</strong> Observe open-source code as if you were viewing masterpieces in a museum.</li>
+<li><strong>Transcribe (Copying):</strong> Follow good structures by hand and learn their 'rhythm'.</li>
+<li><strong>Critique:</strong> Why is this variable name inconvenient? Why is this function readable? Articulate your intuition into language.</li>
+</ul>
+<h3 id="section-109">Principle 4: Trial and Error is the Method</h3>
+<p>In science, failure is the rejection of a hypothesis, but in craft, failure is the process of <strong>adjustment</strong>. Just as a potter immediately corrects the shape when the clay shifts under their hands.</p>
+<ul>
+<li>Do not fear error messages. They are feedback from the compiler.</li>
+<li>Constantly verify hypotheses through <a href="tiny-experiment.html">A Tiny Experiment</a>.</li>
+<li>Innumerable attempts accumulate to become intuition.</li>
+</ul>
+<h3 id="section-117">Principle 5: Know What is "Enough"</h3>
+<p>The master knows when to put down the brush. Scientific rigor is endless, but engineering solutions have finishing and cost.</p>
+<ul>
+<li><a href="the95-percent-rule.html">The 95 Percent Rule</a>': Do not use 95% of the energy for the last 5% of perfection.</li>
+<li>Functionality comes before elegance (<a href="working-first.html">Make It Work First</a>').</li>
+</ul>
+<h2 id="section-125">Real Examples</h2>
+<h3 id="section-127">Example 1: The Regex Struggle</h3>
+<ul>
+<li>Scientific Approach: I will first study the automata theory and backtracking principles of regular expressions. It takes 3 days.</li>
+<li>Artisan Approach: Enter the desired string on a site like <a href="https://regex101.com">Regex101</a> and adjust the pattern until it matches. It takes 30 minutes. I learn empirically that <code>*</code> is greedy.</li>
+</ul>
+<h3 id="section-132">Example 2: Choosing a Framework</h3>
+<ul>
+<li>Scientific Approach: I will analyze and compare the differences in virtual DOM implementation between React and Vue at the source code level. I cannot choose.</li>
+<li>Artisan Approach: I will create both with "Hello World" and a simple to-do list. I feel that "React fits my hand better" and choose it.</li>
+</ul>
+<h3 id="section-137">Example 3: Debugging</h3>
+<ul>
+<li>Scientific Approach: I will look at the code and try to find logical contradictions. (In-brain compilation)</li>
+<li>Artisan Approach: I will print logs. <code>print("Here 1")</code>, <code>print("Here 2")</code>. I will 'observe' where the data changes from.</li>
+</ul>
+<h2 id="section-143">Common Pitfalls</h2>
+<h3 id="section-145">"But Science is Important!"</h3>
+<p>Of course. CS fundamentals (data structures, algorithms, OS) are important. But they are <strong>tools</strong> not <strong>goals</strong>. A master can create better work if they know material science, but becoming a material scientist does not make you a master. Order matters. **Make first, then dig deep later.*</p>
+<h3 id="section-148">"Expertise means Theory"</h3>
+<p>An expert is not someone who knows a lot of theory, but someone who has the intuition to make the right judgment in various situations. Theory is just the language that explains that intuition.</p>
+<h3 id="section-151">"Trial and Error is for Amateurs"</h3>
+<p>"Experts write perfectly in one go" is an illusion. True masters fail ten times and succeed once per minute through test code and REPL. The cycle is just incredibly fast.</p>
+<h2 id="section-155">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="master-apprentice.html">Master and Apprentice</a></strong> - Skill is not taught through books but through people (apprenticeship). Learn that 'feeling' from the master. <em>Transmission</em></li>
+<li><strong><a href="instinctive-choice.html">Intuitive Choice</a></strong> - By continuously practicing the skill, one reaches a state of intuition beyond logic. This is the state ArtisanMind aims for. <em>Goal</em></li>
+<li><strong><a href="present-moment.html">The Present Moment</a></strong> - The master does not rely on theoretical assumptions but applies the skill by observing the phenomenon right in front of them. <em>Foundation</em></li>
+</ul>
+<h2 id="section-161">Signs of Success</h2>
+<p>Signs of having ArtisanMind:</p>
+<ul>
+<li><strong>Hands move first:</strong> Test by opening the terminal before thinking.</li>
+<li>Believe the 'feeling': Even if it's hard to explain logically, intuition like 'this will be a problem later' is valued.</li>
+<li>Enjoying the tools: Viewing learning a new library or language as a 'toy' rather than 'study'.</li>
+<li>View learning a new library or language not as 'studying' but as 'playthings'.</li>
+<li>Love Your Code: Like a master cherishes their pottery, you cherish your code with affection and responsibility.</li>
+</ul>
+<h2 id="section-172">The Ultimate Insight</h2>
+<p>Proceed first even if you don't know something, and look it up when you need it.</p>
+<p>Steven Levy said in hacker ethics. "The access to what can teach you about computers and how the world works must be unlimited and holistic. Do it yourself (Always yield to the Hands-On Imperative)!"</p>
+<p>Just as a master cherishes their pottery, you have affection and responsibility for your code.</p>
+<p>This brings us back to the definition of a 'Hacker'.</p>
+<p>Steven Levy said in hacker ethics: 'Any access to what can teach you about computers and how the world works must be unlimited and holistic. Do it yourself (Always yield to the Hands-On Imperative)!'”,</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="Nearby entries">
+        <a rel="next" href="present-moment.html">Next · The Present Moment</a>
+      </nav>
+      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/ArtisanMind">Korean wiki source</a></p>
+    </footer>
+  </main>
+</body>
+</html>

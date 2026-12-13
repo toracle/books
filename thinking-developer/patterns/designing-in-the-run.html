@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Designing in the Running System</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thinking-developer/patterns/designing-in-the-run.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/designing-in-the-run.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/designing-in-the-run.html">
+  <link rel="stylesheet" href="../book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Pattern Atlas">
+    <a href="../?map=designing-in-the-run#pattern-map">Pattern Atlas</a>
+    <a href="../../ko/thinking-developer/patterns/designing-in-the-run.html" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>Designing in the Running System</h1>
+    </header>
+    <details class="contents">
+      <summary>On this page</summary>
+      <ol>
+          <li><a href="#section-8">The Story 1: The Editor Resident vs. The Runtime Explorer (Programming)</a></li>
+          <li><a href="#section-22">The Story 2: The Tape on the Floor (Ordinary Life)</a></li>
+          <li><a href="#section-33">Context</a></li>
+          <li><a href="#section-46">Problem</a></li>
+          <li><a href="#section-54">Solution</a></li>
+          <li><a href="#section-78">Real Examples</a></li>
+          <li><a href="#section-87">Common Pitfalls</a></li>
+          <li><a href="#section-96">Connection to Other Patterns</a></li>
+          <li><a href="#section-103">Signs of Success</a></li>
+          <li><a href="#section-110">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p>Pattern Language for Junior Developers - How to Make Design Decisions Directly in the Field Where the Program Lives and Moves, Outside the Source Code</p>
+<h2 id="section-8">The Story 1: The Editor Resident vs. The Runtime Explorer (Programming)</h2>
+<p>Two developers, Minsu and Hana, are modifying a complex UI layout and data processing logic.</p>
+<p><strong>Minsu’s Approach (The Editor Resident):</strong> Minsu only looks at the editor (VS Code). He uses his imagination to modify HTML and CSS. "If I give 20px of margin here, it will look pretty," he thinks. He saves the changes, waits for the build, and checks the browser. It doesn't look right. He goes back to the editor. Minsu travels back and forth dozens of times across the long river between the source code and the execution result, draining the water. This is because he realizes too late every time how the map differs from the actual ground.</p>
+<p><strong>Hana’s Approach (The Runtime Explorer):</strong> Hana enters directly into the running browser. (Chrome DevTools) 1. On-site Editing: Open the inspector to modify HTML elements in real-time and drag CSS values to find the optimal values. She immediately check what happens when the screen changes and finalize the design. 2. Logic Exploration: When complex data transformation is needed, she opens a REPL (like django shell) and input actual data to test it. Hana already knows the 'working truth' before fixing the source code. She only 'records' what was decided in the field into the source code at the very end.</p>
+<h2 id="section-22">The Story 2: The Tape on the Floor (Ordinary Life)</h2>
+<p>Minsu and Hana are trying to arrange furniture in an empty new office.</p>
+<p><strong>Minsu’s Layout (The Blueprint Only):</strong> Minsu printed the floor plan drawing. He measured the desk size with a ruler and drew the layout on the drawing with a pencil. "It will fit perfectly if I put the desk here." However, when the desk was actually delivered, he realized he could not place the desk because of the pillar and outlet locations that were not visible on the drawing. Minsu sweated while moving the heavy desk again.</p>
+<p><strong>Hana’s Layout (The On-site Marking):</strong> Hana took masking tape to the office floor. Instead of looking at the drawing, she placed the tape on the actual floor to mark the size of the desk. "Ah, when I put the tape here, the passage is too narrow. Let's move the desk 10cm to the left." Hana finalized the optimal placement on-site before the furniture arrived. The decisions made by feeling the volume and texture of the actual space were sure to be correct. Hana knew that true design happens not in the mind, but on the ground beneath one's feet.</p>
+<h2 id="section-33">Context</h2>
+<p>Developing the functionality while maintaining <a href="tight-loop.html">A Tight Feedback Loop</a>. This is a task where it is difficult to perfectly predict the outcome at the source code level, such as CSS values or complex data processing logic.</p>
+<p>Everyday situation: * Time passes while repeatedly saving and refreshing by changing CSS values by 1px. * One writes the code while praying that complex regular expressions or data filtering logic will align at once. * One adjusts the code by guessing, wondering, "It looks right in the editor, but why is it different when I run it?" * One postpones checking because the time to restart the system is too valuable, and later discovers a major bug.</p>
+<p>You are trying to draw a <strong>completed map</strong> but are not thinking about stepping on the actual <strong>territory</strong>.</p>
+<h2 id="section-46">Problem</h2>
+<p><strong>If you try to decide the design only by imagination within the editor, the feedback cycle will be long, and you will miss the numerous variables of the execution environment.</strong></p>
+<ul>
+<li>Visual Feedback Delay: Subtle adjustments to the UI are nearly impossible without real-time confirmation. Trying to match pixel-level harmony through imagination causes immense fatigue to the brain.</li>
+<li>High Cost of Hypothesis Testing: Building and restarting the entire system every time to verify the logic breaks the forward rhythm.</li>
+<li>Discrepancy with Reality: The runtime environment (browser engine, DB state, etc.) has numerous constraints that the editor does not show. Design that ignores these inevitably fails.</li>
+</ul>
+<h2 id="section-54">Solution</h2>
+<p>Decide the outcome in the 'running environment'—such as the browser inspector, debugger, or REPL—before fixing the source code.</p>
+<p>Just as Christopher Alexander drove stakes into the ground to determine the house's location, developers must finalize the design in the environment where the program is running.</p>
+<h3 id="section-60">Principle 1: Live UI Tweaking</h3>
+<p>Love the browser's developer tools more than the editor. * Directly edit the position, color, and size of elements inline and feel whether they are 'alive'. * When you discover perfect values and structure, reflect those results back into the source code.</p>
+<h3 id="section-65">Principle 2: REPL-Driven Development</h3>
+<p>Verify the data processing logic first in the REPL (Read-Eval-Print Loop). * Touch actual objects in environments like the Django shell or Node.js REPL to confirm the input and output of functions. * There is no place better than the REPL to perform <a href="tiny-experiment.html">A Tiny Experiment</a>.</p>
+<h3 id="section-70">Principle 3: Debugger as an Exploration Tool</h3>
+<p>Do not use the debugger merely for 'post-mortem' remedies to catch bugs. * Set a breakpoint, and while the system is stopped, try changing variable values or executing functions to explore the system's potential possibilities.</p>
+<h3 id="section-74">Principle 4: Real-time Feedback Loop</h3>
+<p>Make what you fix immediately become reality. DesigningInTheRun is the most concrete way to physically practice <a href="tight-loop.html">A Tight Feedback Loop</a>.</p>
+<h2 id="section-78">Real Examples</h2>
+<h3 id="section-80">Example 1: Determining HTML Structure</h3>
+<p>Minsu pondered while breaking down the <code>&lt;div&gt;</code> structure in the editor, but he pressed <code>Edit as HTML</code> in the Chrome inspector to instantly change the structure. Only after confirming that the layout did not collapse did he move the code to the editor.</p>
+<h3 id="section-83">Example 2: Complex Query in Shell</h3>
+<p>When you need to write complex data filtering logic, instead of launching a server, open <code>shell</code> and type commands line by line. After visually confirming that the data is filtered correctly, reflect this in the service logic.</p>
+<h2 id="section-87">Common Pitfalls</h2>
+<h3 id="section-89">"I forgot to save!"</h3>
+<p>Fixing something enthusiastically in the field, then refreshing or closing the window. You must develop the habit of immediately memoing or reflecting the inspiration gained in the field in the editor.</p>
+<h3 id="section-92">Temporary Fix vs. Permanent Code</h3>
+<p>When you bring over code that was roughly matched in the inspector, the overall architecture becomes poor. In the field, you determine the 'result,' and in the editor, you must establish that result as an 'elegant structure'.</p>
+<h2 id="section-96">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="tight-loop.html">A Tight Feedback Loop</a></strong> - DesigningInTheRun is a technique that narrows the feedback loop to physical limits. 'Deepening'</li>
+<li><strong><a href="present-moment.html">The Present Moment</a></strong> - The running state is the most honest present we face. 'Foundation'</li>
+<li><strong><a href="working-first.html">Make It Work First</a></strong> - Making it work in the field first is the start of all design. 'Priority'</li>
+<li><strong><a href="rough-whole-first.html">The Rough Whole First</a></strong> - Display the sloppy whole on the screen and then refine it with the inspector. 'Method'</li>
+</ul>
+<h2 id="section-103">Signs of Success</h2>
+<ul>
+<li>Look more often and more deeply at the browser or terminal window than the editor.</li>
+<li>The probability of it working instantly when writing and executing the code increases.</li>
+<li>The perplexity of 'Huh? Why does this come out like this?' disappears. Because you already know the execution result.</li>
+<li>The speed at which you determine the fine details of the UI or logic increases dramatically.</li>
+</ul>
+<h2 id="section-110">The Ultimate Insight</h2>
+<p><strong>True design is not on paper, but is completed on the ground you stand on.</strong></p>
+<p>The computer breathes not in your mind, but in the real-time execution. Touch the code while directly feeling that breath. When the running scene becomes your laboratory and workshop, your code will finally gain life.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="Nearby entries">
+        <a rel="prev" href="tight-loop.html">Previous · A Tight Feedback Loop</a>
+        <a rel="next" href="baby-steps.html">Next · Baby Steps</a>
+      </nav>
+      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/DesigningInTheRun">Korean wiki source</a></p>
+    </footer>
+  </main>
+</body>
+</html>

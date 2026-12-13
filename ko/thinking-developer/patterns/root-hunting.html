@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>근본 원인 추적</title>
+  <link rel="canonical" href="https://toracle.github.io/books/ko/thinking-developer/patterns/root-hunting.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/root-hunting.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/root-hunting.html">
+  <link rel="stylesheet" href="../../../thinking-developer/book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="패턴 지도">
+    <a href="../?map=root-hunting#pattern-map">패턴 지도</a>
+    <a href="../../../thinking-developer/patterns/root-hunting.html" lang="en" hreflang="en">English</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>근본 원인 추적</h1>
+    </header>
+    <details class="contents">
+      <summary>이 글의 목차</summary>
+      <ol>
+          <li><a href="#section-8">The Story 1: The Null Check Plaster (Programming)</a></li>
+          <li><a href="#section-29">The Story 2: The Mold on the Wallpaper (Ordinary Life)</a></li>
+          <li><a href="#section-40">Context</a></li>
+          <li><a href="#section-53">Problem</a></li>
+          <li><a href="#section-61">Solution</a></li>
+          <li><a href="#section-85">Real Examples</a></li>
+          <li><a href="#section-108">Common Pitfalls</a></li>
+          <li><a href="#section-122">Connection to Other Patterns</a></li>
+          <li><a href="#section-129">Signs of Success</a></li>
+          <li><a href="#section-136">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p><em>주니어 개발자들을 위한 패턴 언어 - 잡초의 잎만 자르지 않고 뿌리까지 뽑아내는 문제 해결법</em></p>
+<h2 id="section-8">The Story 1: The Null Check Plaster (Programming)</h2>
+<p>두 명의 개발자, 민수와 하나가 <code>NullPointerException</code>이 발생하는 버그를 처리하고 있다.</p>
+<p><strong>민수의 해결책 (The Quick Plaster):</strong> 민수는 에러 로그를 보고 즉시 반응했다. "아, <code>user.Address</code>가 <code>null</code>이라서 터졌네." 그는 코드를 수정했다.</p>
+<pre><code>if (user.Address != null) {
+    print(user.Address.City);
+}</code></pre>
+<p>"해결했다!" 하지만 일주일 뒤, 다른 화면에서 똑같은 에러가 발생했다. 민수는 또 <code>if</code> 문을 추가했다. 한 달 뒤, 시스템 곳곳에는 <code>if (user.Address != null)</code> 코드가 50군데나 복사되어 있었고, 코드는 지저분해졌다.</p>
+<p><strong>하나의 해결책 (The Root Hunt):</strong> 하나는 에러를 보고 잠시 멈췄다. "잠깐, <code>user.Address</code>는 가입할 때 필수 항목인데 왜 <code>null</code>이 되었지?" 그녀는 코드를 역추적했다. 1. "왜 <code>null</code>이지?" -&gt; 회원가입 API를 확인해보니 Address를 저장하는 로직이 빠져 있었다. 2. "왜 빠졌지?" -&gt; 최근에 추가된 '간편 가입' 기능에서 주소 입력을 건너뛰게 되어 있었다. 3. "그럼 어떻게 해야 하지?" -&gt; <code>Address</code>를 <code>Nullable</code>로 바꾸는 게 아니라, 간편 가입 시 기본값을 넣거나 저장 로직을 보강해야 한다. 하나는 원인이 발생한 지점을 수정했다. 단 한 곳만 고쳤고, 50군데의 <code>null</code> 체크는 필요 없어졌다. 버그는 다시는 돌아오지 않았다.</p>
+<h2 id="section-29">The Story 2: The Mold on the Wallpaper (Ordinary Life)</h2>
+<p>민수와 하나는 새로 이사한 집의 거실 벽지에 핀 '곰팡이'를 발견했다.</p>
+<p><strong>민수의 해결책 (The Paint Patch):</strong> 민수는 보기에 흉한 곰팡이를 빨리 없애고 싶어 한다. 그는 흰색 페인트를 사 와서 곰팡이 위에 덧칠했다. "이제 깨끗하네!" 하지만 며칠 뒤, 페인트 위로 다시 검은 곰팡이가 피어올랐다. 민수는 다시 페인트를 칠했지만, 곰팡이는 점점 더 넓게 번져나갔다.</p>
+<p><strong>하나의 해결책 (The Leak Hunt):</strong> 하나는 곰팡이를 닦아내기 전에 원인을 찾기로 했다. 그녀는 벽지를 조심스럽게 뜯어내고 벽 안쪽을 살폈다. 결국 벽 뒤에 숨겨진 낡은 배관에서 미세하게 물이 새고 있음을 발견했다. 하나는 배관공을 불러 물이 새는 곳을 완전히 수리했다. 벽은 다시는 축축해지지 않았고, 곰팡이도 영원히 사라졌다. 근본 원인(누수)을 잡지 않으면 겉모습(페인트)은 아무런 의미가 없음을 하나는 알고 있었다.</p>
+<h2 id="section-40">Context</h2>
+<p><a href="detective-work.html">탐정의 수사</a>를 통해 버그가 발생하는 지점(현장)을 찾아냈다. 이제 이것을 고쳐야 한다.</p>
+<p>일상적인 상황: * "바쁘니까 일단 안 죽게만 해놔"라는 압박을 받는다. * 에러가 나면 <code>try-catch</code>로 감싸거나 <code>null</code> 체크를 추가해서 덮어버린다. * 같은 종류의 버그가 계속 재발해서, 그때마다 패치(Patch)를 덧댄다. * 코드가 점점 방어적(Defensive)이고 복잡해진다.</p>
+<p>당신은 잡초를 뽑지 않고, 잡초 위에 페인트를 칠해서 안 보이게 만들고 있다.</p>
+<h2 id="section-53">Problem</h2>
+<p><strong>증상(Symptom)만 치료하면, 원인(Root Cause)은 살아남아 시스템의 더 깊은 곳을 망가뜨린다.</strong></p>
+<ul>
+<li><strong>복잡성의 증가:</strong> 근본 원인을 해결하지 않으면, 그 원인이 만들어내는 수많은 예외 상황을 처리하기 위해 코드가 누더기가 된다.</li>
+<li><strong>버그의 전이:</strong> 여기서 막으면 저기서 터지는 '풍선 효과'가 발생한다.</li>
+<li><strong>신뢰도 하락:</strong> 사용자 입장에서는 "고쳤다면서 또 그러네?"라는 불신이 쌓인다.</li>
+</ul>
+<h2 id="section-61">Solution</h2>
+<p><strong>문제가 발생한 지점에서 멈추지 말고, "왜?"를 5번 물어 가장 깊은 원인을 찾아 제거하라.</strong></p>
+<p>근본 원인을 해결하면 코드는 오히려 더 단순해진다.</p>
+<h3 id="section-67">Principle 1: The 5 Whys (5번의 왜)</h3>
+<p>도요타 생산 방식(Toyota Production System)의 핵심 기법이다. 1. <strong>왜</strong> 서버가 죽었지? -&gt; 메모리가 부족해서. 2. <strong>왜</strong> 부족하지? -&gt; 특정 API가 메모리를 해제하지 않아서. 3. <strong>왜</strong> 해제하지 않지? -&gt; DB 연결을 닫는 코드가 예외 처리에 빠져 있어서. 4. <strong>왜</strong> 예외 처리에 빠져 있지? -&gt; <code>try-finally</code> 블록을 안 써서. 5. <strong>해결책:</strong> 메모리를 늘리는 게 아니라(증상 치료), <code>try-with-resources</code> 구문을 사용한다(근본 치료).</p>
+<h3 id="section-75">Principle 2: Fix the Process, Not Just the Code (코드 너머의 프로세스 수정)</h3>
+<p>버그가 발생했다는 것은, 그 버그가 만들어질 수밖에 없었던 <strong>환경</strong>이 있다는 뜻이다. * 오타가 났다? (원인) -&gt; 왜 오타를 못 잡았지? -&gt; 자동화 테스트가 없어서. (근본 원인) -&gt; CI에 테스트 단계 추가.</p>
+<h3 id="section-79">Principle 3: Simplify, Don't Complicate (더하는 게 아니라 빼는 것)</h3>
+<p>근본 원인을 찾으면 대개 코드를 <strong>삭제</strong>하게 된다. * 방어 코드(<code>if</code>, <code>try-catch</code>)를 추가하는 수정은 의심해봐야 한다. * 올바른 수정은 잘못된 데이터가 생성되는 것을 막음으로써, 방어 코드를 불필요하게 만든다.</p>
+<h2 id="section-85">Real Examples</h2>
+<h3 id="section-87">Example 1: The Z-Index War</h3>
+<p>화면에서 팝업창이 다른 요소 뒤에 가려지는 버그. <strong>Symptom Fix (민수):</strong></p>
+<pre><code>.popup { z-index: 999999; } /* 일단 제일 높게! */</code></pre>
+<p>-&gt; 나중에 더 중요한 알림창이 나오면 <code>z-index: 1000000</code>을 써야 한다.</p>
+<p><strong>Root Fix (하나):</strong> "왜 가려졌지?" -&gt; "부모 요소에 <code>position: relative</code>가 없어서 Stacking Context가 새로 안 생겼구나." -&gt; HTML 구조와 CSS Context를 정리해서 <code>z-index: 10</code>으로도 충분하게 만듦.</p>
+<h3 id="section-99">Example 2: The Reboot Script</h3>
+<p>서버가 일주일에 한 번씩 느려진다. <strong>Symptom Fix (민수):</strong> 매주 일요일 새벽에 서버를 재부팅하는 스크립트를 걸어둔다. (영원히 고통받음)</p>
+<p><strong>Root Fix (하나):</strong> 프로파일링 도구를 돌려본다. -&gt; 로그 파일 핸들러가 닫히지 않고 계속 쌓이는 것을 발견. -&gt; 로그 라이브러리 설정 수정. -&gt; 재부팅 필요 없음.</p>
+<h2 id="section-108">Common Pitfalls</h2>
+<h3 id="section-110">"Blaming the Person" (사람 탓하기)</h3>
+<p>"김 대리가 실수를 했네."라고 결론짓는 것은 가장 게으른 Root Hunting이다. * "왜 김 대리가 실수를 할 수밖에 없었나?"를 물어야 한다. API가 헷갈리게 설계되었기 때문일 수 있다.</p>
+<h3 id="section-114">Stopping at the Code (코드에서 멈추기)</h3>
+<p>코드를 고치는 것에서 끝내지 마라. * "왜 테스트가 이걸 못 잡았지?"를 물어서 <a href="safety-net.html">안전망</a>을 강화해야 진정한 해결이다.</p>
+<h3 id="section-118">"Too deep takes too long" (너무 깊게 파면 오래 걸려요)</h3>
+<p>급한 불을 꺼야 할 때도 있다. 그럴 때는 <strong>증상 치료(Hotfix)</strong>를 먼저 배포하고, 반드시 티켓을 만들어 <strong>근본 치료(Refactoring)</strong>를 후속 작업으로 잡아야 한다.</p>
+<h2 id="section-122">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="detective-work.html">탐정의 수사</a></strong> - 탐정이 되어 증거를 모아야 뿌리를 찾을 수 있습니다. <em>선행 단계</em></li>
+<li><strong><a href="safety-net.html">안전망</a></strong> - 뿌리를 뽑은 후에는 다시는 그 잡초가 자라지 못하도록 테스트로 땅을 덮으십시오. <em>마무리</em></li>
+<li><strong><a href="green-refuge.html">초록색 피난처</a></strong> - 뿌리를 뽑는 수술은 위험할 수 있습니다. 언제든 돌아갈 수 있는 피난처를 확보하고 진행하십시오. <em>안전</em></li>
+<li><strong><a href="present-moment.html">지금 이 순간</a></strong> - 겉으로 보이는 현상을 직시해야 그 이면의 뿌리를 찾을 수 있습니다. <em>시작점</em></li>
+</ul>
+<h2 id="section-129">Signs of Success</h2>
+<ul>
+<li>버그를 고쳤는데 코드 라인 수가 줄어들었다.</li>
+<li>한 가지 버그를 고쳤는데, 관련된 다른 버그들까지 같이 사라졌다.</li>
+<li>"이거 왜 이렇게 짰었지?"라는 의문이 해소되고 로직이 명쾌해진다.</li>
+<li>같은 유형의 버그가 다시는 리포트되지 않는다.</li>
+</ul>
+<h2 id="section-136">The Ultimate Insight</h2>
+<p><strong>버그는 곰팡이와 같다. 습기(근본 원인)를 제거하지 않으면 계속 피어난다.</strong></p>
+<p>벽지를 덧바르는 것(Patch)은 곰팡이를 잠시 가릴 뿐입니다. 환기를 시키고 누수를 잡아야 합니다. 최고의 개발자는 코드를 많이 작성하는 사람이 아니라, 문제의 근원을 제거하여 <strong>작성할 필요가 없는 코드</strong>를 만드는 사람입니다.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="다음 읽을 글">
+        <a rel="prev" href="augmented-investigation.html">이전 · 증강된 수사</a>
+        <a rel="next" href="tiny-research.html">다음 · 5분 연구</a>
+      </nav>
+      <p><a href="../#inventory">패턴 목록</a> · <a href="https://wiki.wooridle.net/RootHunting">위키 원문</a></p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Direct Path to the Problem</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thinking-developer/patterns/direct-path.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/direct-path.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/direct-path.html">
+  <link rel="stylesheet" href="../book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Pattern Atlas">
+    <a href="../?map=direct-path#pattern-map">Pattern Atlas</a>
+    <a href="../../ko/thinking-developer/patterns/direct-path.html" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>A Direct Path to the Problem</h1>
+    </header>
+    <details class="contents">
+      <summary>On this page</summary>
+      <ol>
+          <li><a href="#section-8">The Story 1: The Maze of Indirection (Programming)</a></li>
+          <li><a href="#section-19">The Story 2: The Shortcut Home (Ordinary Life)</a></li>
+          <li><a href="#section-30">Context</a></li>
+          <li><a href="#section-43">Problem</a></li>
+          <li><a href="#section-51">Solution</a></li>
+          <li><a href="#section-74">Real Examples</a></li>
+          <li><a href="#section-83">Common Pitfalls</a></li>
+          <li><a href="#section-92">Connection to Other Patterns</a></li>
+          <li><a href="#section-99">Signs of Success</a></li>
+          <li><a href="#section-106">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p>Pattern Language for Junior Developers - How to Clear Complex Mazes and Find the Shortest Distance Between Problems and Solutions</p>
+<h2 id="section-8">The Story 1: The Maze of Indirection (Programming)</h2>
+<p>Two developers, Minsu and Hana, are implementing a 'user name lookup' feature.</p>
+<p><strong>Minsu’s Design (The Maze):</strong> Minsu valued "scalability". He created <code>UserDTO</code>, an interface and its implementation, <code>IUserRepository</code>, an interface and its implementation, and <code>IUserService</code>, an interface and its implementation. Simply retrieving a name from the DB involved entanglement of five files and ten method calls. When a bug later occurred, Minsu got lost while traversing numerous files to find where and how the data was changing.</p>
+<p><strong>Hana’s Design (The Straight Line):</strong> Hana chose "clarity". "There is no need for complex abstraction right now. Let's just get the necessary data directly from the controller." Hana removed unnecessary interfaces and abstraction layers. She created a straight path where input (Request) directly accessed the data (DB) and delivered the result (Response). The code was just a few lines long, and anyone could see the flow at a glance. Hana decided to split the layers later when true extensibility was needed.</p>
+<h2 id="section-19">The Story 2: The Shortcut Home (Ordinary Life)</h2>
+<p>Minsu and Hana are looking for accommodation in an unfamiliar city.</p>
+<p><strong>Minsu’s Path (The Official Route):</strong> Minsu only followed what the navigation told him. The navigation guided him along a route that went long by going through one-way streets and large intersections. "We must follow the rules to be safe." Minsu was exhausted checking numerous traffic lights and complex one-way signs. Even though the accommodation building was right in front of him, Minsu had to turn the car around and detour far away.</p>
+<p><strong>Hana’s Path (The Direct Path):</strong> Hana stopped the car and examined the map directly. "If I just go through that alley, the parking lot for the accommodation will be right there?" Hana chose a shortcut connected to a pedestrian path instead of a complicated detour. Without unnecessary waiting for signals, Hana arrived at the accommodation in 2 minutes. Hana knew that the straight path is the most powerful wisdom when the destination is in sight, rather than complex procedures.</p>
+<h2 id="section-30">Context</h2>
+<p>Implementing functionality centered around <a href="strong-center.html">A Strong Center</a>. Trying to manage dependencies for <a href="clean-isolation.html">Clean Isolation</a>. But at some point, the code begins to be filled with too many layers and "Delegation".</p>
+<p>Everyday situation: * You have to open more than 5 files to fix a single line of code. * You spend all your time searching for "Where is the actual implementation of this interface?" * There are too many 'empty' methods that only pass values. * You divided the layers in advance, thinking "It might be needed later."</p>
+<p>You are fighting against the "ghosts of the future", sacrificing the clarity of the present.</p>
+<h2 id="section-43">Problem</h2>
+<p><strong>Excessive indirection and layers hide the system's flow and increase cognitive load.</strong></p>
+<ul>
+<li><strong>Fragmentation of flow:</strong> It becomes very difficult to track how data changes.</li>
+<li><strong>Pain of modification:</strong> To add a single field, you have to modify all layers (DTO, Mapper, Service, etc.).</li>
+<li><strong>Fake abstraction:</strong> An interface with only one implementation is not an abstraction, but an obstacle.</li>
+</ul>
+<h2 id="section-51">Solution</h2>
+<p>Remove unnecessary layers that obscure the path from input to output and express it as directly as possible.</p>
+<p>Abstraction is not free. Introduce it only when it is worth the cost.</p>
+<h3 id="section-57">Principle 1: Eliminate Empty Layers</h3>
+<p>Daringly delete classes or services that only pass the next step along. * Service layers without business logic are unnecessary. * Calling the Repository directly from the Controller is not a sin. If it is a simple CRUD, that is clearer.</p>
+<h3 id="section-62">Principle 2: Value Clarity over "Best Practices"</h3>
+<p>Do not be bound by the textbook principle that "Layered architecture must be n layers." * Find the path that matches the scale and complexity of your project. * Complexity can be introduced when needed, it is not too late (<a href="organic-growth.html">Organic Growth</a>).</p>
+<h3 id="section-67">Principle 3: Short Feedback Path</h3>
+<p>The shorter the code path, the easier <a href="tight-loop.html">A Tight Feedback Loop</a> becomes. The fewer files you need to check, the faster you can find mistakes.</p>
+<h3 id="section-70">Principle 4: Flatten the Abstraction</h3>
+<p>Beware of overly deep inheritance structures or nested function calls. If a call is deeper than 3 levels, examine whether it can be consolidated into one.</p>
+<h2 id="section-74">Real Examples</h2>
+<h3 id="section-76">Example 1: Implementation-only Interface</h3>
+<p>Break the convention of creating an interface when there is only one implementation, and use the class directly. Extract the interface only when it is truly necessary later.</p>
+<h3 id="section-79">Example 2: Data Transformation Hell</h3>
+<p>To simplify the path, instead of copying Entity to DTO and then to VO every time, perform only the minimum necessary transformation.</p>
+<h2 id="section-83">Common Pitfalls</h2>
+<h3 id="section-85">"But I need to hide implementation!"</h3>
+<p>The purpose of hiding the implementation is to reduce the impact of changes. However, if you create too many layers and then have to fix all of them, that is a design failure.</p>
+<h3 id="section-88">Fear of "Dirty" Controller</h3>
+<p>Because of the compulsion that "there should be no logic in the controller!", creating a new service for a 5-line of logic is excessive indirection.</p>
+<h2 id="section-92">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="organic-growth.html">Organic Growth</a></strong> - Start with DirectPath initially, and if complexity grows, differentiate the layers. "Order of Growth"</li>
+<li><strong><a href="tight-loop.html">A Tight Feedback Loop</a></strong> - A shorter path results in faster feedback. "Interaction"</li>
+<li><strong><a href="clean-isolation.html">Clean Isolation</a></strong> - Create layers for isolation, but those layers must not obstruct the flow. "Balance"</li>
+<li><strong><a href="data-as-foundation.html">Data as the Foundation</a></strong> - The goal of DirectPath is to clean up the path where data flows. "Foundation"</li>
+</ul>
+<h2 id="section-99">Signs of Success</h2>
+<ul>
+<li>The number of files in the entire code decreases.</li>
+<li>The scope of files that need to be modified when modifying a feature narrows.</li>
+<li>Someone who sees the code for the first time understands the flow of data in 1 minute.</li>
+<li>Unnecessary boilerplate code disappears.</li>
+</ul>
+<h2 id="section-106">The Ultimate Insight</h2>
+<p><strong>The most perfect design is not when there is nothing more to add, but when there is nothing more to subtract.</strong> (Bertrand Meyer)</p>
+<p>Do not waste energy creating a maze of abstraction. Create the shortest and most transparent path connecting the problem and the solution. On that path, the code exerts the most powerful force.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="Nearby entries">
+        <a rel="prev" href="organic-growth.html">Previous · Organic Growth</a>
+        <a rel="next" href="safety-net.html">Next · A Safety Net</a>
+      </nav>
+      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/DirectPath">Korean wiki source</a></p>
+    </footer>
+  </main>
+</body>
+</html>

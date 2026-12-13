@@ -191,6 +191,22 @@ p { margin: 0 0 1rem; overflow-wrap: break-word; }
 .related { font-size: 0.9rem; color: var(--muted); }
 footer { padding-top: 1.3rem; border-top: 1px solid var(--rule); font-size: 0.88rem; }
 
+.detail summary { cursor: pointer; font-weight: 700; }
+.detail-text { margin: 2rem 0; }
+.detail-text li { margin-bottom: 0.3rem; }
+.detail-text ul, .detail-text ol { padding-left: 1.4rem; }
+.detail-text pre {
+  overflow: auto;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.4rem;
+  background: #f0f3f5;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.detail-text :not(pre) > code { overflow-wrap: anywhere; }
+.detail-neighbors { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-bottom: 1rem; }
+
 @media (max-width: 32rem) {
   .container { padding-right: 1.25rem; padding-left: 1.25rem; }
   .book-header { margin-top: 2rem; }

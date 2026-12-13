@@ -21,6 +21,9 @@ for (const [index, section] of Array.from(document.querySelectorAll('.pattern-gr
     const related = new Set(
       Array.from(article.querySelectorAll('.related a[href^="#"]'), link => link.hash.slice(1))
     );
+    for (const id of article.dataset.detailRelated?.split(' ') || []) {
+      if (id) related.add(id);
+    }
     const description = article.querySelector('p').textContent;
     patterns.set(article.id, { title, area: section.id, related, description });
     ids.push(article.id);
@@ -75,6 +78,10 @@ function pageLink(text, href) {
   link.href = href;
   link.textContent = text;
   return link;
+}
+
+function detailLink(id) {
+  return pageLink(copy.read, './patterns/' + id + '.html');
 }
 
 function mapLink(id) {
@@ -139,7 +146,7 @@ for (const [index, id] of shownIds.entries()) {
     count.textContent = countLabel(areas.get(id).ids.length, 'patterns');
     node.append(count);
   } else {
-    const entry = pageLink(copy.read, '#' + id);
+    const entry = detailLink(id);
     entry.className = 'map-node-entry';
     entry.setAttribute('aria-label', copy.read + ' · ' + patterns.get(id).title);
     node.append(entry);
@@ -178,7 +185,7 @@ if (area) {
     description.textContent = pattern.description;
     context.append(description);
   }
-  context.append(pageLink(pattern ? copy.read : copy.chapter, '#' + (pattern ? view : area.chapter)));
+  context.append(pattern ? detailLink(view) : pageLink(copy.chapter, '#' + area.chapter));
   context.hidden = false;
   intro.textContent = pattern ? copy.patternIntro : copy.areaIntro;
   map.querySelector('.map-references summary').textContent = copy.patternPairs;

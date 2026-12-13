@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Naming as Design</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thinking-developer/patterns/names-as-design.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/names-as-design.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/names-as-design.html">
+  <link rel="stylesheet" href="../book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Pattern Atlas">
+    <a href="../?map=names-as-design#pattern-map">Pattern Atlas</a>
+    <a href="../../ko/thinking-developer/patterns/names-as-design.html" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>Naming as Design</h1>
+    </header>
+    <details class="contents">
+      <summary>On this page</summary>
+      <ol>
+          <li><a href="#section-9">The Story 1: The Search for the Right Name (Programming)</a></li>
+          <li><a href="#section-43">The Story 2: The Baby&#x27;s Name (Ordinary Life)</a></li>
+          <li><a href="#section-54">Context</a></li>
+          <li><a href="#section-67">Problem</a></li>
+          <li><a href="#section-94">Solution</a></li>
+          <li><a href="#section-128">Real Examples</a></li>
+          <li><a href="#section-149">The Naming Process</a></li>
+          <li><a href="#section-167">Common Pitfalls</a></li>
+          <li><a href="#section-188">Connection to Other Patterns</a></li>
+          <li><a href="#section-198">Signs of Success</a></li>
+          <li><a href="#section-205">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p>Pattern Language for Junior Developers - How to Clarify Concepts by Treating Naming as a Design Activity</p>
+<h2 id="section-9">The Story 1: The Search for the Right Name (Programming)</h2>
+<p>Junior developer Min-su was writing the order processing system. He got stuck while naming the variables.</p>
+<pre><code>def process(data):
+    x = data[&#39;items&#39;]
+    y = 0
+    for i in x:
+        y += i[&#39;price&#39;] * i[&#39;qty&#39;]
+    return y</code></pre>
+<p>"This is ugly..." Min-su thought. After pondering for 30 minutes, he changed the name to be very long. <code>calculate_order_total_amount_including_all_items(order_data)</code>. But one person said in the code review.</p>
+<p>"Min-su, clarity comes not from length but from <strong>context</strong>. Look.</p>
+<pre><code>class Order:
+    def total(self):
+        return sum(item.subtotal() for item in self.items)
+
+class Item:
+    def subtotal(self):
+        return self.price * self.quantity
+
+# 사용할 때
+order = Order(...)
+payment.charge(order.total())</code></pre>
+<p>"Look, if you write <code>order.total()</code>, it's clear that it is the <strong>total of the Order</strong>, right? Context completes the name. And <code>Item.subtotal()</code> immediately shows the <strong>subtotal of the Item</strong>, doesn't it? A name does not exist in isolation but gains meaning <strong>in a relationship</strong>. Naming is not simply attaching a label; it is the very <strong>design activity</strong> that reflects good design.</p>
+<h2 id="section-43">The Story 2: The Baby's Name (Ordinary Life)</h2>
+<p>Min-su and Hana are contemplating the name of the baby who will be born soon.</p>
+<p><strong>Minsu’s Approach to Naming (The Functional Name):</strong> Min-su wants a practical name. "Since we are the firstborn, how about just calling him 'Min-su Junior No. 1'? Anyone can see that he is my son." For Min-su, a name was just a label for identification. However, the name 'No. 1' did not capture the child's personality or identity within the family at all.</p>
+<p><strong>Hana’s Approach to Naming (The Design Name):</strong> One thinks of the name as the first button in designing a child's life. "A child's name should harmonize with the last name, and we should also consider the feeling of being called by it when they grow up and enter society." Hana chose the name by imagining the context in which the child would be called for their entire life. "Let's put 'Yun' which means to shine brightly. It also suits our family's warm atmosphere." Once the name was decided, the 'design' of how to decorate the child's room or what clothes to dress them in naturally followed. Hana knew that the name was not just a label but the beginning of a design that defines the essence of existence.</p>
+<h2 id="section-54">Context</h2>
+<p>When writing code, you must name your variables, functions, classes, and modules. These names are in all parts of the code and are what a reader sees first when reading the code.</p>
+<p>You know the importance of creating the domain language through <a href="language-building.html">Building a Language</a>, and you know that metaphors help understanding through <a href="metaphor-thinking.html">Thinking in Metaphors</a>. Now is the stage of creating each and every "word" that constitutes that language.</p>
+<p>In everyday situations: * Name variables using general names like <code>data</code>, <code>temp</code>, <code>x</code>. * Make function names too long (<code>calculateOrderTotalAmountIncludingTax</code>). * Call the same concept by multiple names (<code>user</code> / <code>customer</code> / <code>account</code>). * Spend excessive time naming or name without much thought.</p>
+<h2 id="section-67">Problem</h2>
+<p>'Beginner programmers treat naming as simple labeling.' Some assign ugly names too quickly, while others deliberate for a long time but the result is still not good.</p>
+<h3 id="section-71">The Naming Dichotomy</h3>
+<p>Juniors oscillate between the two extremes: * <strong>Naming too quickly.</strong> It is quick to write <code>f(x)</code> or <code>y = x['a']</code>, but the names tell you nothing. A week later, even the person who chose them will struggle to understand them. * 'Too long naming:': Create names like <code>calculate_total_amount_of_order_including_all_line_items()</code> that intended to be clear but are verbose and difficult to read.</p>
+<h3 id="section-76">The Fundamental Misunderstanding</h3>
+<p>Phil Karlton said, 'There are only two difficult things in computer science: cache invalidation and naming.' Why is naming difficult? * 'Wrong beliefs:': 'A good name must be clear in itself,' and 'The longer and more detailed, the better.' * Truth: In itself, a name cannot determine good or bad. It can be evaluated when embedded in context. This is because meaning is created in relationships.</p>
+<h3 id="section-81">The Isolation Problem</h3>
+<p>Juniors think about names in isolation. However, names exist within a network of relationships. If you write <code>order.total()</code>, the parent 'Order' provides the context, making it clear enough even with a short name. The quality of a name is determined by its relationship with parents, siblings, and children.</p>
+<h3 id="section-84">The Surface of Design</h3>
+<p>A name is the surface of the design. Bad names often reflect bad designs. The difficulty in naming is a sign that the concept is unclear, responsibility is poorly distributed, or the abstraction is flawed.</p>
+<h3 id="section-87">Name as Concept</h3>
+<p>A name is not just a label but the <strong>concept itself</strong>. The moment you call <code>items</code> as <code>shopping_cart</code>, a simple list transforms into a concept with the context of shopping. Changing the name changes the thought.</p>
+<h3 id="section-90">Names vs Documentation</h3>
+<p>A good name is more valuable than a comment. "Clean code is when each function does pretty much what you expected." (Ward Cunningham). The name is what creates that expectation.</p>
+<h2 id="section-94">Solution</h2>
+<p>Treat naming as a design activity that clarifies the flow and reveals abstractions. Good names are evaluated in context and have meaning in relationships. A name is a concept, and a good name reflects a good design.</p>
+<h3 id="section-98">Principle 1: Names in Context (Embedding)</h3>
+<p><strong>A name cannot be evaluated in isolation. Evaluate it by embedding it in context.</strong> * <strong>Small Context (inside a function):</strong> In a small scope, short names like <code>total</code> and <code>items</code> are clear. * <strong>Large Context (class, module):</strong> When the class name provides context, the method name can become more concise, such as <code>Order.total()</code>.</p>
+<h3 id="section-103">Principle 2: Relational Quality (Playing Along)</h3>
+<p><strong>A good name is one that "fits well" - harmonious with siblings, parents, and children.</strong> * <strong>Siblings (sibling relationships):</strong> Names at the same level must follow a consistent pattern (<code>name()</code>, <code>age()</code>, <code>email()</code>). * Parent-Child Relationship: The parent and child should be harmonious. <code>OrderCalculator.calculate_order_total()</code> is redundant. <code>Order.total()</code> is more natural.</p>
+<h3 id="section-108">Principle 3: Two Spaces - Problem and Solution</h3>
+<p>Remember <a href="two-worlds.html">The Two Worlds of Problem and Solution</a>. A good name expresses both the problem space and the solution space well. * Problem Space Names (Domain Language): Use a ubiquitous language shared with business experts, such as <code>Order.place()</code> and <code>Customer.purchase()</code>. * Solution Space Names (Technical Language): Express technical patterns using technical terms, such as <code>OrderRepository</code> and <code>EventBus</code>.</p>
+<h3 id="section-113">Principle 4: Name as Concept (Conceptualization)</h3>
+<p>Naming is conceptualization. A clear name equals a clear concept. The process of finding a name is the process of discovering a concept. The process by which the name becomes clearer, <code>data</code> -&gt; <code>user_data</code> -&gt; <code>user_profile</code>, corresponds to the process by which the design becomes more refined.</p>
+<h3 id="section-117">Principle 5: Names &gt; Documentation</h3>
+<p>A good name makes comments unnecessary. "The proper use of comments is to compensate for our failure to express ourselves in code." (Robert C. Martin). We use comments because we failed to express ourselves through names.</p>
+<h3 id="section-121">Principle 6: Metaphor and Analogy</h3>
+<p><strong><a href="metaphor-thinking.html">Thinking in Metaphors</a></strong> - A good metaphor creates a good name. Metaphors like <code>Stack.push()</code>, <code>Queue.enqueue()</code>, <code>Stream.flush()</code> help intuitive understanding.</p>
+<h3 id="section-124">Principle 7: Semantic Network</h3>
+<p><strong><a href="language-building.html">Building a Language</a></strong> - Names form a meaning network. <code>total</code>, <code>subtotal</code>, <code>tax</code> - these words form relationships with each other, allowing one to anticipate others when looking at one.</p>
+<h2 id="section-128">Real Examples</h2>
+<h3 id="section-130">Example 1: From Generic to Specific</h3>
+<p><code>process(data)</code> -&gt; <code>process_numbers(numbers)</code> -&gt; <code>double_prices(prices)</code> -&gt; <code>apply_inflation(prices)</code>. The concept becomes clearer at each stage.</p>
+<h3 id="section-133">Example 2: Context Makes Meaning</h3>
+<p>The same <code>size()</code> means byte size, <code>File.size()</code> means "M", <code>Shirt.size()</code> means "L", and <code>List.size()</code> means the number of elements. Context makes the meaning.</p>
+<h3 id="section-136">Example 3: Siblings Harmony</h3>
+<p>A consistent pattern like <code>create</code>, <code>read</code>, <code>update</code>, and <code>delete</code> of <code>UserRepository</code> creates predictability.</p>
+<h3 id="section-139">Example 4: Real Naming Session</h3>
+<p>The process of refactoring sloppy <code>func(x, y)</code> logic into <code>find_passing_students(scores, 60)</code> is a typical example of design improvement as the name evolves.</p>
+<h3 id="section-142">Example 5: Metaphor Power</h3>
+<p>Names for design patterns such as Factory, Builder, and Observer make complex designs easily understandable through metaphor.</p>
+<h3 id="section-145">Example 6: Names Reveal Design Issues</h3>
+<p>If naming is difficult, like <code>UserManagerControllerHandlerService</code>, it is a sign of a design flaw where the class is doing too much.</p>
+<h2 id="section-149">The Naming Process</h2>
+<h3 id="section-151">Process 1: Start Concrete, Then Abstract</h3>
+<p>Do not start with the general. Start with the specific, like <code>prices</code> -&gt; <code>doubled_prices</code>.</p>
+<h3 id="section-154">Process 2: Let Context Emerge</h3>
+<p>Do not name first. Follow the <a href="working-first.html">Make It Work First</a> principle to make it work first, and then discover a better name in the usage context.</p>
+<h3 id="section-157">Process 3: Refactor Names</h3>
+<p>As understanding deepens, refactor the names. Continuously refine the vocabulary according to the <a href="living-vocabulary.html">A Living Vocabulary</a> pattern.</p>
+<h3 id="section-160">Process 4: Read Aloud Test</h3>
+<p>Read the names aloud. Check if "Order, total it" sounds natural.</p>
+<h3 id="section-163">Process 5: Consistency Check</h3>
+<p>Name similar concepts using similar patterns to check for consistency.</p>
+<h2 id="section-167">Common Pitfalls</h2>
+<h3 id="section-169">Pitfall 1: Premature Long Names</h3>
+<p>Avoid being verbose in the pursuit of clarity. Reduce length by utilizing context.</p>
+<h3 id="section-172">Pitfall 2: Abbreviations</h3>
+<p>Avoid abbreviations that hinder understanding, such as <code>proc_usr_ord</code>. Only allow common abbreviations (<code>id</code>, <code>url</code>).</p>
+<h3 id="section-175">Pitfall 3: Inconsistent Vocabulary</h3>
+<p>Do not mix <code>User</code>, <code>Customer</code>, and <code>Client</code>. Unify a single concept under a single name.</p>
+<h3 id="section-178">Pitfall 4: Type in Name</h3>
+<p>Do not include type information in the name, such as <code>strName</code>, <code>arrUsers</code>. Focus on the meaning.</p>
+<h3 id="section-181">Pitfall 5: Noise Words</h3>
+<p>Remove meaningless words (noise), such as <code>Manager</code>, <code>Processor</code>, and <code>Data</code>.</p>
+<h3 id="section-184">Pitfall 6: Naming in Isolation</h3>
+<p>Do not evaluate names without context. Whether <code>get()</code> is a good name depends on where it belongs.</p>
+<h2 id="section-188">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="language-building.html">Building a Language</a></strong> - A name is a word in a language. Good names create good language. 'Essential Relationship'</li>
+<li><strong><a href="metaphor-thinking.html">Thinking in Metaphors</a></strong> - Metaphors and analogies create intuitive names. 'Cognitive Tool'</li>
+<li><strong><a href="two-worlds.html">The Two Worlds of Problem and Solution</a></strong> - A name is needed that well expresses both the problem space and the solution space. 'Balance'</li>
+<li><strong><a href="data-as-foundation.html">Data as the Foundation</a></strong> - The name of the data structure forms the basis of the entire design. 'Foundation'</li>
+<li><strong><a href="working-first.html">Make It Work First</a></strong> - Rather than searching for a perfect name from the start, discover names in working code. 'Sequence'</li>
+<li><strong><a href="living-vocabulary.html">A Living Vocabulary</a></strong> - Names are not fixed; they evolve as understanding deepens. 'Growth'</li>
+<li><strong><a href="artisan-mind.html">The Artisan’s Mind</a></strong> - Naming is a craftsman's art where nuance is more important than logic. 'Artistry'</li>
+</ul>
+<h2 id="section-198">Signs of Success</h2>
+<ul>
+<li>Comments decrease, and the code speaks for itself.</li>
+<li>A new team member can quickly grasp the business logic just by reading the codebase.</li>
+<li>Even when you change a name, the class's responsibility becomes clearer, and the design is improved.</li>
+<li>You can use the code names exactly as they are when talking to the domain expert.</li>
+</ul>
+<h2 id="section-205">The Ultimate Insight</h2>
+<p>'A name is the most important documentation of the code, the surface of the design, and the concept itself.'</p>
+<p>Naming is not simple labeling, but a design activity that refines your thought. If you find it difficult to find a good name, review your design. Design the names. Then the code will tell you the truth.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="Nearby entries">
+        <a rel="prev" href="language-building.html">Previous · Building a Language</a>
+        <a rel="next" href="metaphor-thinking.html">Next · Thinking in Metaphors</a>
+      </nav>
+      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/NamesAsDesign">Korean wiki source</a></p>
+    </footer>
+  </main>
+</body>
+</html>

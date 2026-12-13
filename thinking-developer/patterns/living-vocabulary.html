@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Living Vocabulary</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thinking-developer/patterns/living-vocabulary.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/living-vocabulary.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/living-vocabulary.html">
+  <link rel="stylesheet" href="../book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Pattern Atlas">
+    <a href="../?map=living-vocabulary#pattern-map">Pattern Atlas</a>
+    <a href="../../ko/thinking-developer/patterns/living-vocabulary.html" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>A Living Vocabulary</h1>
+    </header>
+    <details class="contents">
+      <summary>On this page</summary>
+      <ol>
+          <li><a href="#section-8">The Story 1: The Static Dictionary vs. The Evolving Language (Programming)</a></li>
+          <li><a href="#section-19">The Story 2: The Child&#x27;s Name (Ordinary Life)</a></li>
+          <li><a href="#section-30">Context</a></li>
+          <li><a href="#section-43">Problem</a></li>
+          <li><a href="#section-51">Solution</a></li>
+          <li><a href="#section-78">Real Examples</a></li>
+          <li><a href="#section-89">Common Pitfalls</a></li>
+          <li><a href="#section-103">Connection to Other Patterns</a></li>
+          <li><a href="#section-110">Signs of Success</a></li>
+          <li><a href="#section-117">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p>Pattern Language for Junior Developers - How to Refine and Evolve the Vocabulary of Code Like a Living Organism</p>
+<h2 id="section-8">The Story 1: The Static Dictionary vs. The Evolving Language (Programming)</h2>
+<p>Two developers, Minsu and Hana, are modifying the code of a settlement system that has been running for a year.</p>
+<p><strong>Minsu’s Approach (The Static Dictionary):</strong> Minsu sticks to the term he first defined until the end. "Since we decided to call it <code>UserPoint</code> when we first designed it, even if it is now used like 'cash', we cannot change the name. It is more dangerous to fix it.". As the code failed to keep up with the changes in the business, Minsu's code became like a cipher. The new team member had to ask the senior for an explanation of why <code>UserPoint</code> plays the role of <code>Cash</code>. Knowledge was rotting outside the code.</p>
+<p><strong>Hana’s Approach (The Evolving Vocabulary):</strong> Every time she understood the business more deeply, she changed the vocabulary of the code. She thought it was <code>UserPoint</code> at first, but after using it, it is closer to <code>Balance(잔액)</code>. Let's change the name. Hana refined the terms one by one through <a href="atomic-commit.html">An Atomic Commit</a>. One year later, her code perfectly matched the way domain experts speak. Just by reading the code, the business rules entered her mind. Her vocabulary lived and grew with the system.</p>
+<h2 id="section-19">The Story 2: The Child's Name (Ordinary Life)</h2>
+<p>Minsu and Hana are watching their nephew grow up.</p>
+<p><strong>Minsu’s Choice of Name (The Fixed Label):</strong> Minsu only remembers the characteristics of when his nephew was born. Even when his nephew is 10 years old, he still calls him 'baby' or only uses baby talk from when he was an infant. Although his nephew is now attending school and has become a boy who expresses complex emotions, Minsu's address remains stuck in the past. Minsu cannot have deep conversations with his nephew and just stays on the sidelines.</p>
+<p><strong>Hana’s Choice of Name (The Evolving Name):</strong> Minsu only remembers the characteristics of when his nephew was born. Even when his nephew is ten years old, he still calls him 'baby' or uses baby talk from when he was an infant. Although his nephew has become a boy who goes to school and expresses complex emotions, Minsu's address remains stuck in the past. Minsu cannot have deep conversations with his nephew and remains on the sidelines only. He just drifts along.</p>
+<h2 id="section-30">Context</h2>
+<p>You are building the domain language through <a href="language-building.html">Building a Language</a> and extending the system with <a href="organic-growth.html">Organic Growth</a>. As time passes, your understanding of the system deepens and the business situation changes.</p>
+<p>Everyday situation: * The variable or class names you are currently using feel awkward. * The words used when talking to domain experts are different from the words in the code. * You often say, "I want to rename it, but the scope of impact is too large, so I give up." * The code contains old, outdated knowledge, which causes misunderstandings.</p>
+<p>You are trying to express a 'living system' using a 'dead language'.</p>
+<h2 id="section-43">Problem</h2>
+<p><strong>Stagnant vocabulary harms code readability and widens the gap between the developer's mental model and the actual code.</strong></p>
+<ul>
+<li><strong>Knowledge decay:</strong> If the business concepts change but the code remains the same, the code tells a lie.</li>
+<li><strong>Communication breakdown:</strong> Developers call it <code>A</code>, but if the code says <code>B</code>, mistakes become frequent.</li>
+<li><strong>Maintenance degradation:</strong> If the name does not accurately reflect the intention, energy is wasted reading the code.</li>
+</ul>
+<h2 id="section-51">Solution</h2>
+<p>As understanding deepens, continuously develop and refine the vocabulary used in the codebase.</p>
+<p>Language is not a fixed dictionary but an organism that grows through use.</p>
+<h3 id="section-57">Principle 1: Ubiquitous Language</h3>
+<p>Make the terminology of the code consistent with the language of the domain expert. * If the words used in the meeting change, the code must change immediately. * Let the code itself become the best specification.</p>
+<h3 id="section-62">Principle 2: Refactor Names Ruthlessly</h3>
+<p>If you find a more appropriate word, change it immediately. * Modern IDEs provide safe renaming functionality. * Replace the vocabulary little by little, but steadily, through <a href="baby-steps.html">Baby Steps</a>.</p>
+<h3 id="section-67">Principle 3: Vocabulary as a Seed</h3>
+<p>A good name leads to a new abstraction. * As you change the name, you realize the need for a new class or function that is appropriate for that name. * The refinement of vocabulary leads to the evolution of the design.</p>
+<h3 id="section-72">Principle 4: Share the Dictionary</h3>
+<p>Ensure that the entire team is using the same word for the same meaning. * Constantly discuss the definition of the term within <a href="technical-community.html">A Technical Community</a>. * It is also a good method to organize the glossary on Wiki.</p>
+<h2 id="section-78">Real Examples</h2>
+<h3 id="section-80">Example 1: From Technical to Domain</h3>
+<p><strong>Before:</strong> <code>StatusUpdateService</code> (Technical Perspective) <strong>After:</strong> <code>OrderWorkflow</code> (Business Perspective) Just by changing the name, it becomes clear that this class manages the order flow.</p>
+<h3 id="section-85">Example 2: Evolving Concepts</h3>
+<p>Initially, all payment methods were called <code>Card</code>, but as cash and points were added, they were integrated and evolved into a higher-level concept called <code>PaymentMethod</code>.</p>
+<h2 id="section-89">Common Pitfalls</h2>
+<h3 id="section-91">"It's just a name"</h3>
+<p>A name is the concept itself. A wrong name gives rise to wrong thinking.</p>
+<h3 id="section-94">Large-scale Renaming</h3>
+<p>Causing conflicts when trying to change thousands of names at once. * Divide and proceed using <a href="atomic-commit.html">An Atomic Commit</a>.</p>
+<h3 id="section-98">Meaning Overload</h3>
+<p>Trying to contain too many meanings in a single word. * Separate words according to the context.</p>
+<h2 id="section-103">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="names-as-design.html">Naming as Design</a></strong> - LivingVocabulary is the temporal extension of NamesAsDesign. 'Temporal Extension'</li>
+<li><strong><a href="language-building.html">Building a Language</a></strong> - This is the activity of maintaining so that the built language does not decay. 'Maintenance'</li>
+<li><strong><a href="organic-growth.html">Organic Growth</a></strong> - The language must grow along with the system when it grows. 'Parallel Growth'</li>
+<li><strong>Refactoring</strong> - Renaming is the most basic and powerful tool of refactoring. 'Technique'</li>
+</ul>
+<h2 id="section-110">Signs of Success</h2>
+<ul>
+<li>When you read the code aloud, the business scenario sounds natural.</li>
+<li>Domain experts look at the code and say, 'Ah, I understand what it means.'</li>
+<li>When new requirements come in, you can easily express them by combining existing vocabulary.</li>
+<li>Bugs caused by misunderstanding in team communication are significantly reduced.</li>
+</ul>
+<h2 id="section-117">The Ultimate Insight</h2>
+<p>'Code is not just text; it is a record of thought, and vocabulary is the vessel that contains that thought.'</p>
+<p>If your vessel is old and small, do not hesitate to break it and mold a larger, more refined vessel. Living vocabulary will make your code a vibrant forest. Do not be stingy about refining the language. That is how you cultivate the soul of the system.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="Nearby entries">
+        <a rel="prev" href="metaphor-thinking.html">Previous · Thinking in Metaphors</a>
+        <a rel="next" href="complexity-taming.html">Next · Taming Complexity</a>
+      </nav>
+      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/LivingVocabulary">Korean wiki source</a></p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flowing Feedback</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thinking-developer/patterns/flowing-feedback.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/flowing-feedback.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/flowing-feedback.html">
+  <link rel="stylesheet" href="../book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Pattern Atlas">
+    <a href="../?map=flowing-feedback#pattern-map">Pattern Atlas</a>
+    <a href="../../ko/thinking-developer/patterns/flowing-feedback.html" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>Flowing Feedback</h1>
+    </header>
+    <details class="contents">
+      <summary>On this page</summary>
+      <ol>
+          <li><a href="#section-8">The Story 1: The Dam vs. The River (Programming)</a></li>
+          <li><a href="#section-19">The Story 2: The Irrigation Canal (Ordinary Life)</a></li>
+          <li><a href="#section-30">Context</a></li>
+          <li><a href="#section-43">Problem</a></li>
+          <li><a href="#section-51">Solution</a></li>
+          <li><a href="#section-78">Real Examples</a></li>
+          <li><a href="#section-87">Common Pitfalls</a></li>
+          <li><a href="#section-96">Connection to Other Patterns</a></li>
+          <li><a href="#section-103">Signs of Success</a></li>
+          <li><a href="#section-110">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p>Pattern Language for Junior Developers - The Art of Code Review that Grows Each Other in an Unstoppable Flow</p>
+<h2 id="section-8">The Story 1: The Dam vs. The River (Programming)</h2>
+<p>Two developers, Minsu and Hana, are exchanging code reviews.</p>
+<p><strong>Minsu’s Review (The Dam):</strong> Minsu is meticulous. He pointed out every detail in his colleague's code, such as spacing, variable names, and comment styles. "This does not conform to our convention. Please fix it and bring it back." Minsu's review was like a huge dam. Because of a minor remark, the deployment of the entire work was stopped for 3 days. The colleague was exhausted, and he gradually became afraid to upload the code. The feedback became 'censorship' and growth stopped.</p>
+<p><strong>Hana’s Review (The River):</strong> Hana values the flow. "Let automated tools handle the style. What I focus on is the intention of the design." Hana marked minor issues as 'Nit (minor comments)' and moved on, instead asking questions about the core logic. "What happens if an exception occurs here? I'd like to think about it together." Hana's feedback was like a flowing river. It raised each other's skills without obstructing the flow of work.</p>
+<h2 id="section-19">The Story 2: The Irrigation Canal (Ordinary Life)</h2>
+<p>Minsu and Hana are tending a communal 'garden' in the village. There is a waterway flowing through the garden.</p>
+<p><strong>Minsu’s Management (The Blockage):</strong> Minsu could not tolerate even a little dirt on the bottom of the waterway. He blocked the water path and cleaned the bottom every time a single fallen leaf appeared. "Clean water must flow." However, while Minsu was blocking the water path, the vegetables downstream withered from thirst. Minsu's perfectionism cut off the important 'vitality'.</p>
+<p><strong>Hana’s Management (The Steady Flow):</strong> Hana focused on preventing the water from stopping. Even if small amounts of muddy water appeared, she let the water flow. "Flowing water purifies itself." While the water flowed, Hana selected only the large stones and regulated the water's speed, ensuring that water was evenly supplied to the entire garden. The vegetables grew fresh and the garden was filled with vitality. Hana knew that growth happens in an unstoppable flow.</p>
+<h2 id="section-30">Context</h2>
+<p>Members of a <a href="technical-community.html">A Technical Community</a> review each other’s code and exchange feedback. <a href="atomic-commit.html">An Atomic Commit</a> brings changes in small units, which makes it easier for teammates to review the work and improve its quality.</p>
+<p>Everyday situation: * Code reviews are delayed for several days, interrupting the development flow. * Feedback is too aggressive or defensive, causing emotional distress. * Only the consumption of unproductive debates about "right/wrong" is repeated. * Nothing is learned through the review and it degenerates into mere formality.</p>
+<p>Are you creating a <strong>bottleneck</strong> or a <strong>growth loop</strong>?</p>
+<h2 id="section-43">Problem</h2>
+<p><strong>Delayed and rigid feedback not only slows down the development speed but also dampens the team's motivation to learn.</strong></p>
+<ul>
+<li><strong>Disruption of flow:</strong> While waiting for feedback, developers have to start other tasks and the context switching cost to return is incurred.</li>
+<li><strong>Psychological defense:</strong> If feedback feels like criticism, the developer hides the code or becomes defensive.</li>
+<li><strong>Loss of core:</strong> If one focuses on trivial styles, the flaws in the actual important business logic are overlooked.</li>
+</ul>
+<h2 id="section-51">Solution</h2>
+<p>Structure feedback to maintain the development flow and accelerate learning rather than creating bottlenecks.</p>
+<p>Feedback should be a 'dialogue' not a 'check'.</p>
+<h3 id="section-57">Principle 1: Separate Styles from Substance</h3>
+<p>Let the machine do what it can. * Let Linters or Formatters handle spacing, formatting, and simple conventions. * Feedback from people should focus on 'design, logic, readability, and business value'.</p>
+<h3 id="section-62">Principle 2: Use Feedback Tiers</h3>
+<p>Control the flow by specifying the importance of the feedback. * <strong>Critical.</strong> The author must fix this, for example a bug or a security issue. * <strong>Suggestion.</strong> The change would help, but it is up to the author. * <strong>Nit.</strong> A small improvement that can wait without blocking the release. Do not block deployment because of low-importance feedback.</p>
+<h3 id="section-69">Principle 3: Ask, Don't Tell</h3>
+<p>Respect the other person's intention and lead them through the thought process. * Instead of saying "Do this," ask "What are the advantages and disadvantages of using this method instead of that one?" Questions make the other person think, and true learning occurs in that process (<a href="cognitive-microscope.html">The Cognitive Microscope</a>).</p>
+<h3 id="section-73">Principle 4: Speed is Quality</h3>
+<p>Feedback is most valuable when it is fresh. * When a review request comes, respond as quickly as possible (e.g., within 24 hours). Expand <a href="tight-loop.html">A Tight Feedback Loop</a> to the team level to increase the trust of the entire team.</p>
+<h2 id="section-78">Real Examples</h2>
+<h3 id="section-80">Example 1: Constructive Review</h3>
+<p>"Wow, this logic is really clean! But what if this query becomes slow when the data increases to 1 million records? I think it would be good to add an index, what do you think?"</p>
+<h3 id="section-83">Example 2: The Nit Marker</h3>
+<p>"Nit: It would be better if the variable names were more specific (e.g., <code>u</code> -&gt; <code>activeUser</code>). But the logic is perfect, so you can merge it right away!"</p>
+<h2 id="section-87">Common Pitfalls</h2>
+<h3 id="section-89">"The Perfectionist Trap"</h3>
+<p>Passing only when all the code meets my standards. Code can be Refactoring anytime. If there is no immediate critical issue, maintain the flow.</p>
+<h3 id="section-92">"Delayed Feedback"</h3>
+<p>Postponing a review by the excuse of being busy. Reviews should have higher priority than your own coding. This is because it is about removing the bottleneck for the entire team.</p>
+<h2 id="section-96">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="building-bridge.html">Building Bridges in Conversation</a></strong> - It is the foundation for communication to exchange constructive feedback. <em>Mutual Complementarity</em></li>
+<li><strong><a href="shared-mind.html">A Shared Mind</a></strong> - Pair programming is the fastest FlowingFeedback that happens in real-time. <em>Extension</em></li>
+<li><strong><a href="tight-loop.html">A Tight Feedback Loop</a></strong> - The goal of FlowingFeedback is to create a TightLoop for the entire team. <em>Goal</em></li>
+<li><strong><a href="technical-community.html">A Technical Community</a></strong> - A healthy feedback culture is the core of maintaining the technology community. <em>Foundation</em></li>
+</ul>
+<h2 id="section-103">Signs of Success</h2>
+<ul>
+<li>Code review is perceived as "a pleasant time to learn from each other's knowledge."</li>
+<li>Key improvements are made while keeping the number of review comments appropriate.</li>
+<li>The time taken to revise and merge after receiving feedback is shortened.</li>
+<li>Team members deeply understand each other's code style and design philosophy.</li>
+</ul>
+<h2 id="section-110">The Ultimate Insight</h2>
+<p><strong>Feedback is not criticism, but a compass for moving to a better place.</strong></p>
+<p>Water that does not flow rots, and feedback that does not flow stagnates the team. Respect each other's intentions, focus on the essence, and communicate quickly. When feedback flows like a river, your team will grow without stopping.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="Nearby entries">
+        <a rel="prev" href="building-bridge.html">Previous · Building Bridges in Conversation</a>
+        <a rel="next" href="master-apprentice.html">Next · Master and Apprentice</a>
+      </nav>
+      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/FlowingFeedback">Korean wiki source</a></p>
+    </footer>
+  </main>
+</body>
+</html>

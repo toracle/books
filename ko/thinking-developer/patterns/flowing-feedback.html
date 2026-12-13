@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>흐르는 피드백</title>
+  <link rel="canonical" href="https://toracle.github.io/books/ko/thinking-developer/patterns/flowing-feedback.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/flowing-feedback.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/flowing-feedback.html">
+  <link rel="stylesheet" href="../../../thinking-developer/book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="패턴 지도">
+    <a href="../?map=flowing-feedback#pattern-map">패턴 지도</a>
+    <a href="../../../thinking-developer/patterns/flowing-feedback.html" lang="en" hreflang="en">English</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>흐르는 피드백</h1>
+    </header>
+    <details class="contents">
+      <summary>이 글의 목차</summary>
+      <ol>
+          <li><a href="#section-8">The Story 1: The Dam vs. The River (Programming)</a></li>
+          <li><a href="#section-19">The Story 2: The Irrigation Canal (Ordinary Life)</a></li>
+          <li><a href="#section-30">Context</a></li>
+          <li><a href="#section-43">Problem</a></li>
+          <li><a href="#section-51">Solution</a></li>
+          <li><a href="#section-78">Real Examples</a></li>
+          <li><a href="#section-87">Common Pitfalls</a></li>
+          <li><a href="#section-96">Connection to Other Patterns</a></li>
+          <li><a href="#section-103">Signs of Success</a></li>
+          <li><a href="#section-110">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p><em>주니어 개발자들을 위한 패턴 언어 - 멈추지 않는 흐름 속에서 서로를 성장시키는 코드 리뷰의 기술</em></p>
+<h2 id="section-8">The Story 1: The Dam vs. The River (Programming)</h2>
+<p>두 명의 개발자, 민수와 하나가 코드 리뷰를 주고받고 있다.</p>
+<p><strong>민수의 리뷰 (The Dam):</strong> 민수는 꼼꼼하다. 그는 동료의 코드에서 띄어쓰기, 변수명, 주석 스타일 등을 하나하나 지적했다. "이건 우리 컨벤션에 맞지 않아요. 다시 고쳐오세요." 민수의 리뷰는 거대한 댐 같았다. 사소한 지적 때문에 전체 작업의 배포가 3일 동안 멈췄다. 동료는 지쳤고, 점점 코드를 올리는 것이 두려워졌다. 피드백은 '검열'이 되었고 성장은 멈췄다.</p>
+<p><strong>하나의 리뷰 (The River):</strong> 하나는 흐름을 중시한다. "스타일은 자동화 도구에 맡기죠. 제가 주목하는 건 설계의 의도입니다." 하나는 사소한 것들은 'Nit(사소한 지적)'라고 표시하며 넘어가고, 대신 로직의 핵심적인 부분에 질문을 던졌다. "이 부분에서 예외가 발생하면 어떻게 되나요? 같이 고민해보고 싶네요." 하나의 피드백은 흐르는 강물 같았다. 작업의 흐름을 방해하지 않으면서도, 대화를 통해 서로의 실력을 끌어올렸다.</p>
+<h2 id="section-19">The Story 2: The Irrigation Canal (Ordinary Life)</h2>
+<p>민수와 하나는 마을의 공동 '텃밭'을 가꾸고 있다. 텃밭에는 물이 흐르는 수로가 있다.</p>
+<p><strong>민수의 관리 (The Blockage):</strong> 민수는 수로의 바닥이 조금이라도 지저분한 것을 참지 못한다. 그는 낙엽 하나가 떨어질 때마다 물길을 막고 바닥을 닦아냈다. "깨끗한 물이 흘러야 하니까요." 하지만 민수가 물길을 막고 있는 동안 하류의 채소들은 목이 말라 시들어갔다. 민수의 완벽주의가 정작 중요한 '생명력'을 끊어버린 것이다.</p>
+<p><strong>하나의 관리 (The Steady Flow):</strong> 하나는 물이 멈추지 않게 하는 데 집중했다. 작은 흙탕물이 생기더라도 일단 물이 흐르게 두었다. "흐르는 물은 스스로 정화되는 법이니까요." 하나는 물이 흐르는 동안 큰 돌멩이만 골라내고, 물의 속도를 조절하며 텃밭 전체에 골고루 수분이 공급되게 했다. 채소들은 싱싱하게 자라났고, 텃밭은 활기로 가득 찼다. 성장은 멈추지 않는 흐름 속에서 일어남을 하나는 알고 있었다.</p>
+<h2 id="section-30">Context</h2>
+<p><a href="technical-community.html">기술 공동체</a>에서 코드 리뷰를 수행하거나 피드백을 주고받는 상황이다. <a href="atomic-commit.html">원자적 커밋</a>을 통해 작은 단위로 코드가 올라오고 있고, 이제 서로의 코드를 검토하며 품질을 높여야 한다.</p>
+<p>일상적인 상황: * 코드 리뷰가 며칠씩 지연되어 개발 흐름이 끊긴다. * 피드백이 너무 공격적이거나 방어적이어서 감정이 상한다. * "맞다/틀리다"의 소모적인 논쟁만 반복된다. * 리뷰를 통해 배우는 것이 없고 단순한 형식으로 전락한다.</p>
+<p>당신은 지금 <strong>병목(Bottleneck)</strong>을 만들고 있는가, 아니면 <strong>성장의 루프</strong>를 만들고 있는가?</p>
+<h2 id="section-43">Problem</h2>
+<p><strong>지연되고 경직된 피드백은 개발 속도를 늦출 뿐만 아니라, 팀의 학습 의욕을 꺾는다.</strong></p>
+<ul>
+<li><strong>흐름의 단절:</strong> 피드백을 기다리는 동안 개발자는 다른 작업을 시작해야 하고, 다시 돌아오는 데 컨텍스트 스위칭 비용이 듭니다.</li>
+<li><strong>심리적 방어:</strong> 피드백이 비난으로 느껴지면 개발자는 코드를 숨기거나 방어적으로 변합니다.</li>
+<li><strong>핵심의 유실:</strong> 사소한 스타일에 집중하다 보면 정작 중요한 비즈니스 로직의 결함을 놓치게 됩니다.</li>
+</ul>
+<h2 id="section-51">Solution</h2>
+<p><strong>병목을 만들기보다 개발 흐름을 유지하고 학습을 가속화하도록 피드백을 구조화하라.</strong></p>
+<p>피드백은 '검사'가 아니라 '대화'여야 합니다.</p>
+<h3 id="section-57">Principle 1: Separate Styles from Substance (스타일과 본질의 분리)</h3>
+<p>기계가 할 수 있는 일은 기계에게 맡기십시오. * 띄어쓰기, 포맷팅, 단순 컨벤션은 Linter나 Formatter가 잡게 하십시오. * 사람이 하는 피드백은 <strong>설계, 논리, 가독성, 비즈니스 가치</strong>에 집중해야 합니다.</p>
+<h3 id="section-62">Principle 2: Use Feedback Tiers (피드백 계층화)</h3>
+<p>피드백의 중요도를 명시하여 흐름을 조절하십시오. * <strong>Critical (필수):</strong> 반드시 고쳐야 함. 버그나 보안 이슈. * <strong>Suggestion (제안):</strong> 고치면 좋겠지만, 작성자의 판단에 맡김. * <strong>Nit (사소함):</strong> 아주 작은 개선 사항. 무시해도 배포에 지장 없음. 중요도가 낮은 피드백 때문에 배포가 막히게 하지 마십시오.</p>
+<h3 id="section-69">Principle 3: Ask, Don't Tell (지시하지 말고 질문하라)</h3>
+<p>상대방의 의도를 존중하며 사고 과정을 이끌어내십시오. * "이렇게 하세요" 대신 "이 방식 대신 저 방식을 쓰면 어떤 장단점이 있을까요?"라고 물으십시오. 질문은 상대방을 생각하게 만들고, 그 과정에서 진정한 학습이 일어납니다(<a href="cognitive-microscope.html">인지 현미경</a>).</p>
+<h3 id="section-73">Principle 4: Speed is Quality (속도가 곧 품질이다)</h3>
+<p>피드백은 신선할 때 가장 가치 있습니다. * 리뷰 요청이 오면 가능한 한 빨리(예: 24시간 이내) 응답하십시오. <a href="tight-loop.html">촘촘한 피드백 루프</a>를 팀 수준으로 확장하여 팀 전체의 신뢰를 높여야 합니다.</p>
+<h2 id="section-78">Real Examples</h2>
+<h3 id="section-80">Example 1: Constructive Review</h3>
+<p>"와, 이 부분 로직이 정말 깔끔하네요! 그런데 만약 데이터가 100만 건으로 늘어나면 이 쿼리가 느려지지 않을까요? 제 생각엔 인덱스를 추가하면 좋을 것 같은데 어떻게 생각하세요?"</p>
+<h3 id="section-83">Example 2: The Nit Marker</h3>
+<p>"Nit: 변수명이 조금 더 구체적이면 좋겠어요 (예: <code>u</code> -&gt; <code>activeUser</code>). 하지만 로직은 완벽하니 바로 머지하셔도 좋습니다!"</p>
+<h2 id="section-87">Common Pitfalls</h2>
+<h3 id="section-89">"The Perfectionist Trap" (완벽주의의 함정)</h3>
+<p>모든 코드가 내 마음에 들어야만 통과시키는 것. 코드는 언제든 Refactoring할 수 있습니다. 지금 당장 치명적인 문제가 없다면 흐름을 유지하십시오.</p>
+<h3 id="section-92">"Delayed Feedback" (지연된 피드백)</h3>
+<p>바쁘다는 핑계로 리뷰를 미루는 것. 리뷰는 자신의 코딩보다 우선순위가 높아야 합니다. 팀 전체의 병목을 제거하는 일이기 때문입니다.</p>
+<h2 id="section-96">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="building-bridge.html">대화의 다리 놓기</a></strong> - 건설적인 피드백을 주고받기 위한 소통의 기초가 됩니다. <em>상호 보완</em></li>
+<li><strong><a href="shared-mind.html">공유된 정신</a></strong> - 페어 프로그래밍은 실시간으로 일어나는 가장 빠른 FlowingFeedback입니다. <em>확장</em></li>
+<li><strong><a href="tight-loop.html">촘촘한 피드백 루프</a></strong> - 팀 전체의 TightLoop를 만드는 것이 FlowingFeedback의 목표입니다. <em>목표</em></li>
+<li><strong><a href="technical-community.html">기술 공동체</a></strong> - 건강한 피드백 문화는 기술 공동체를 유지하는 핵심입니다. <em>기반</em></li>
+</ul>
+<h2 id="section-103">Signs of Success</h2>
+<ul>
+<li>코드 리뷰가 "서로의 지식을 배우는 즐거운 시간"으로 인식된다.</li>
+<li>리뷰 코멘트 수가 적절히 유지되면서도 핵심적인 개선이 이루어진다.</li>
+<li>피드백을 받은 후 수정하고 머지하기까지의 시간이 단축된다.</li>
+<li>팀원들이 서로의 코드 스타일과 설계 철학을 깊이 이해하게 된다.</li>
+</ul>
+<h2 id="section-110">The Ultimate Insight</h2>
+<p><strong>피드백은 비판이 아니라, 함께 더 나은 곳으로 가기 위한 나침반이다.</strong></p>
+<p>흐르지 않는 물은 썩고, 흐르지 않는 피드백은 팀을 정체시킵니다. 서로의 의도를 존중하고, 본질에 집중하며, 빠르게 대화하십시오. 피드백이 강물처럼 흐를 때, 당신의 팀은 멈추지 않고 성장할 것입니다.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="다음 읽을 글">
+        <a rel="prev" href="building-bridge.html">이전 · 대화의 다리 놓기</a>
+        <a rel="next" href="master-apprentice.html">다음 · 스승과 제자</a>
+      </nav>
+      <p><a href="../#inventory">패턴 목록</a> · <a href="https://wiki.wooridle.net/FlowingFeedback">위키 원문</a></p>
+    </footer>
+  </main>
+</body>
+</html>

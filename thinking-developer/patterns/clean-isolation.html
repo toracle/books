@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clean Isolation</title>
+  <link rel="canonical" href="https://toracle.github.io/books/thinking-developer/patterns/clean-isolation.html">
+  <link rel="alternate" hreflang="en" href="https://toracle.github.io/books/thinking-developer/patterns/clean-isolation.html">
+  <link rel="alternate" hreflang="ko" href="https://toracle.github.io/books/ko/thinking-developer/patterns/clean-isolation.html">
+  <link rel="stylesheet" href="../book.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Pattern Atlas">
+    <a href="../?map=clean-isolation#pattern-map">Pattern Atlas</a>
+    <a href="../../ko/thinking-developer/patterns/clean-isolation.html" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+
+  <main class="container detail">
+    <header class="book-header">
+      <h1>Clean Isolation</h1>
+    </header>
+    <details class="contents">
+      <summary>On this page</summary>
+      <ol>
+          <li><a href="#section-8">The Story 1: The Tangled Web vs. The Lego Block (Programming)</a></li>
+          <li><a href="#section-19">The Story 2: The Socket and The Plug (Ordinary Life)</a></li>
+          <li><a href="#section-30">Context</a></li>
+          <li><a href="#section-43">Problem</a></li>
+          <li><a href="#section-53">Solution</a></li>
+          <li><a href="#section-81">Real Examples</a></li>
+          <li><a href="#section-90">Common Pitfalls</a></li>
+          <li><a href="#section-99">Connection to Other Patterns</a></li>
+          <li><a href="#section-106">Signs of Success</a></li>
+          <li><a href="#section-113">The Ultimate Insight</a></li>
+      </ol>
+    </details>
+
+    <article class="detail-text">
+<p>Pattern Language for Junior Developers - How to freely test and change code by breaking dependencies</p>
+<h2 id="section-8">The Story 1: The Tangled Web vs. The Lego Block (Programming)</h2>
+<p>Two developers, Minsu and Hana, are testing the 'user registration' feature.</p>
+<p><strong>Minsu’s Situation (The Tangled Web):</strong> Minsu is trying to test the <code>register()</code> method of <code>UserService</code>. "Hmm, to run this... first, the DB must be on, and email server settings are needed... ah, I also need to read the <code>GlobalConfig</code> file." It took 30 lines of setup to write the test code. It ran, but the test failed. "Why did it fail? Ah, the internal email server was temporarily under maintenance, so there was a timeout." Minsu's code is connected to everything in the world by invisible threads, so touching just one thing shakes the whole thing.</p>
+<p><strong>Hana’s Situation (The Lego Block):</strong> Hana designed <code>UserService</code> differently. She made the necessary storage or email sending functions available from the constructor. When testing, Hana did not use the real DB or email server. "Let's put a fake object (Fake) that stores data in memory instead of the DB, and an object (Stub) that pretends to have sent an email instead of the email server." Her test worked even when the internet was down, and it finished in 0.01 seconds. Her code could be fitted and removed like Lego blocks.</p>
+<h2 id="section-19">The Story 2: The Socket and The Plug (Ordinary Life)</h2>
+<p>Minsu and Hana are placing the newly bought 'air purifier' in the living room.</p>
+<p><strong>Minsu’s Connection (The Hardwired):</strong> Minsu believes that all home appliances must be directly soldered to the wires inside the wall to be safe. "There's no worry about the wires coming loose, and the electrical conductivity is good." However, whenever Minsu wanted to move the air purifier to the master bedroom, he had to tear open the wall, cut the wires, and then tear open the master bedroom wall again to reconnect them. Moving a single appliance became a major renovation of the entire house.</p>
+<p><strong>Hana’s Connection (The Plug-in):</strong> Hana uses standard specifications called 'Socket' and 'Plug' between the appliances and the wall. "You can move it anywhere just by pulling the plug, and if it breaks, you just replace that product." Moving the air purifier for Hana took only 1 second. She could even test the air purifier by plugging it into a 'substitute' called a power bank in a campsite where there is no electricity. Hana knew that the ability to separate was freedom and flexibility.</p>
+<h2 id="section-30">Context</h2>
+<p>You are designing the interface through <a href="design-through-test.html">Design Through Tests</a>, and you want to quickly check it with <a href="tight-loop.html">A Tight Feedback Loop</a>. However, something interferes every time you try to run the code.</p>
+<p>Everyday situation: * When trying to run the test, a "DB connection failed" error appears. * When trying to catch a bug that occurs only on a specific date, you cannot change the system date. * You want to test a single function, but the class that function belongs to creates too heavy objects. * The test results are different every time you run it (Flaky Test).</p>
+<p>You want to bring the code into the <strong>laboratory</strong>, but the code is fixed to the floor of the <strong>real world</strong> with cement.</p>
+<h2 id="section-43">Problem</h2>
+<p><strong>Hidden Dependencies</strong> make it impossible to verify the code in an "isolated state."</p>
+<p>If the code directly depends on external environments (DB, Network, Global State, Time): * <strong>Slow:</strong> If I/O is involved, the feedback loop slows down from milliseconds (ms) to seconds (s). * <strong>Unstable:</strong> If the test fails due to external factors (such as network failure), you cannot tell whether your logic is wrong or if the environment is the problem. * <strong>Non-reusable:</strong> Even if you want to use this code in another environment, you cannot take it due to the dependencies that come along.</p>
+<h2 id="section-53">Solution</h2>
+<p>Make a "Seam" that allows you to "cut the connection" between the code under test and the external environment.</p>
+<p>Isolation is not just for testing. It is to secure the system's ‘flexibility.’</p>
+<h3 id="section-59">Principle 1: Explicit Dependencies</h3>
+<p>Do not hide what the code needs. * <strong>Bad:</strong> Call <code>Database.getInstance()</code> or do <code>new EmailService()</code> directly inside a function. (Hidden dependencies) * <strong>Good:</strong> Receive the necessary objects as arguments or constructors. Make it shout, "I need this."</p>
+<h3 id="section-64">Principle 2: Separation of Concerns (Logic vs. I/O)</h3>
+<p>Separate "Calculation (Logic)" and "Communication (I/O)" thoroughly. * Let the business logic deal only with pure data (Pure Function). * Push I/O to the system's outermost boundary. * This way, the logic can be tested in a state that is 100% isolated.</p>
+<h3 id="section-70">Principle 3: Use Test Doubles</h3>
+<p>Replace dependencies on boundaries with <strong>Test Doubles<em>}. </em> </strong>Stub:** "Return 3 pieces of data from the DB" (Provides a pre-prepared answer) * <strong>Mock:</strong> "Verify that the email sending function was called exactly 1 time" (Verifies behavior) * <strong>Fake:</strong> "Store it in a memory list" (An implementation that acts as a fake)</p>
+<h3 id="section-76">Principle 4: Pass Data, Not Objects</h3>
+<p>Instead of passing heavy service objects, pass only the necessary **data<em>}. </em> <code>calculateDiscount(int userGrade)</code> is much easier to isolate than <code>calculateDiscount(User user)</code>.</p>
+<h2 id="section-81">Real Examples</h2>
+<h3 id="section-83">Example 1: The "Now" Problem</h3>
+<p>By receiving time as an argument instead of directly getting it from the system in the logic that checks for a discount period, you can test any date scenario in 1 second.</p>
+<h3 id="section-86">Example 2: The Network Call</h3>
+<p>Hide the function for querying exchange rates behind an interface, and inject a fake object that returns a fixed exchange rate during testing to verify the price calculation logic without a network.</p>
+<h2 id="section-90">Common Pitfalls</h2>
+<h3 id="section-92">"Isolating Everything"</h3>
+<p>Do not excessively isolate internal implementation classes by mocking them. The targets for isolation are mainly boundaries where <strong>the cost of change is expensive (DB), or it is hard to control (Time, Network)</strong>.</p>
+<h3 id="section-95">"Dependency Injection Framework Magic"</h3>
+<p>Frameworks like Spring provide DI, but isolation should be possible without it. Be careful not to end up in a state where you "cannot write tests without Spring".</p>
+<h2 id="section-99">Connection to Other Patterns</h2>
+<ul>
+<li><strong><a href="design-through-test.html">Design Through Tests</a></strong> - If you try to write tests first, you immediately know how painful the code is without isolation. Isolation is a natural result of DesignThroughTest. <em>Cause</em></li>
+<li><strong><a href="tight-loop.html">A Tight Feedback Loop</a></strong> - Code must be isolated for tests to be fast, and that is how TightLoop is possible. <em>Prerequisite</em></li>
+<li><strong><a href="direct-path.html">A Direct Path to the Problem</a></strong> - Avoid creating unnecessary layers to achieve isolation. Isolate while maintaining simplicity. <em>Balance</em></li>
+<li><strong><a href="data-as-foundation.html">Data as the Foundation</a></strong> - If the logic is written around data (without I/O), isolation is obtained for free. <em>Foundation</em></li>
+</ul>
+<h2 id="section-106">Signs of Success</h2>
+<ul>
+<li>You don't feel uneasy even when you unplug the internet to run tests.</li>
+<li>The statement "I need to install Redis locally to test this" disappears.</li>
+<li>You can create a situation with a few lines of test code without needing to stage a complex scenario to reproduce a specific bug.</li>
+<li>The code is small and solid like Lego blocks, easily fitting into any place.</li>
+</ul>
+<h2 id="section-113">The Ultimate Insight</h2>
+<p><strong>The core of software design is not "what to connect" but "what to separate".</strong></p>
+<p>CleanIsolation is a firewall that protects your code from the chaos (Side Effects) of the world. Inside this firewall, your logic can breathe safely and freely.</p>
+<hr />
+    </article>
+
+    <footer>
+      <nav class="detail-neighbors" aria-label="Nearby entries">
+        <a rel="prev" href="safety-net.html">Previous · A Safety Net</a>
+        <a rel="next" href="design-through-test.html">Next · Design Through Tests</a>
+      </nav>
+      <p><a href="../#inventory">Pattern Inventory</a> · <a href="https://wiki.wooridle.net/CleanIsolation">Korean wiki source</a></p>
+    </footer>
+  </main>
+</body>
+</html>
