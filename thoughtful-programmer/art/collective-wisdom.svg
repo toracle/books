@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Collective Wisdom symbol</title>
+  <g transform="translate(14 14)" fill="none" stroke="#454545" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36 16h28v19H55l-5 8-5-8h-9zM12 55h24v8l8 5h-8v13H12zM64 55h24v26H64V68h-8l8-5zM43 25h14M18 65h11m-11 7h11m42-7h11m-11 7h11"/>
+    <path d="M50 49c1 5 4 8 9 9-5 1-8 4-9 9-1-5-4-8-9-9 5-1 8-4 9-9Z"/>
+  </g>
+</svg>

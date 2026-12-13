@@ -221,6 +221,15 @@ p { margin: 0 0 1rem; overflow-wrap: break-word; }
 .map-bridges details { padding: 0.4rem 0; border-top: 1px solid #d3dfd4; font-size: 0.875rem; }
 .map-bridges details a { display: inline-block; min-height: 1.5rem; }
 
+.chapter-heading {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 3vw, 1.5rem);
+  margin: 1.65rem 0 0.7rem;
+}
+.chapter-heading h3 { margin: 0; overflow-wrap: anywhere; }
+.chapter-symbol { display: block; width: clamp(5rem, 18vw, 8rem); height: auto; flex: none; }
+
 .pattern { padding: 1rem 0; border-top: 1px solid var(--rule); }
 .pattern-list-entry {
   display: grid;

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Clear Perception symbol</title>
+  <g transform="translate(14 14)" fill="none" stroke="#454545" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 51c23-34 59-34 82 0-23 34-59 34-82 0Z"/>
+    <circle cx="50" cy="51" r="14"/>
+    <circle cx="50" cy="51" r="4" fill="#454545" stroke="none"/>
+    <path d="M50 18V9M31 21l-4-6m42 6 4-6M29 87h42"/>
+  </g>
+</svg>

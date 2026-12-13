@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Organic Growth symbol</title>
+  <g transform="translate(14 14)" fill="none" stroke="#454545" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M47 10c17-2 35 8 41 24 6 12 7 29-3 42-8 10-19 15-35 15-14 0-31-5-38-16C5 64 8 50 12 38c5-20 16-26 35-28Z"/>
+    <path d="M48 21c13-1 27 5 31 16 5 10 6 23-2 33-6 8-17 10-27 10-13 0-24-4-29-13-6-8-2-20 1-28 3-13 12-17 26-18Z"/>
+    <path d="M49 34c9-1 17 4 20 11 3 8 3 15-3 20-7 6-22 6-29 0-8-7-4-23 2-28 3-2 7-3 10-3Z"/>
+    <circle cx="51" cy="52" r="4" fill="#454545" stroke="none"/>
+  </g>
+</svg>
